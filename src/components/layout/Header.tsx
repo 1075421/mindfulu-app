@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 const navItems = [
   { label: "Home", href: "#home", active: true },
   { label: "Resources", href: "#resources" },
+  { label: "Campus", href: "#campus" },
   { label: "Videos", href: "#videos" },
   { label: "Tips", href: "#tips" },
   { label: "Contact", href: "#contact" },
