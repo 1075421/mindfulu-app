@@ -1,0 +1,136 @@
+import { motion } from "framer-motion";
+import { ChevronDown, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const stats = [
+  { value: "1 in 5", label: "young adults face mental health challenges" },
+  { value: "75%", label: "of mental illness begins by age 24" },
+  { value: "50%", label: "see improvement with proper support" },
+];
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+};
+
+export const HeroSection = () => {
+  return (
+    <section id="home" className="wave-bg min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+      {/* Animated Wave Background Shapes */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{
+            x: [0, 30, 0],
+            y: [0, -20, 0],
+          }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-1/4 -left-1/4 w-3/4 h-3/4 rounded-full bg-sage/10 blur-3xl"
+        />
+        <motion.div
+          animate={{
+            x: [0, -20, 0],
+            y: [0, 30, 0],
+          }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-1/4 -right-1/4 w-2/3 h-2/3 rounded-full bg-gold/10 blur-3xl"
+        />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Badge */}
+          <motion.div
+            {...fadeInUp}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="section-badge">
+              <Sparkles className="w-4 h-4" />
+              Mental Health Awareness
+            </span>
+          </motion.div>
+
+          {/* Title */}
+          <motion.h1
+            {...fadeInUp}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mt-8 text-4xl md:text-5xl lg:text-6xl font-serif font-semibold leading-tight"
+          >
+            Your Mental Health{" "}
+            <span className="text-gradient">Matters</span>
+          </motion.h1>
+
+          {/* Description */}
+          <motion.p
+            {...fadeInUp}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
+          >
+            Empowering students and young adults with resources, guidance, and support for mental well-being, effective communication, and lasting motivation.
+          </motion.p>
+
+          {/* Stats */}
+          <motion.div
+            {...fadeInUp}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8"
+          >
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.value}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                className="text-center"
+              >
+                <div className="stat-number">{stat.value}</div>
+                <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div
+            {...fadeInUp}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="mt-12 flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Button variant="hero" asChild>
+              <a href="#resources">Explore Resources</a>
+            </Button>
+            <Button variant="heroOutline" asChild>
+              <a href="#videos">Watch Videos</a>
+            </Button>
+          </motion.div>
+
+          {/* Scroll indicator */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.7 }}
+            className="mt-16 flex flex-col items-center text-muted-foreground"
+          >
+            <span className="text-sm">Scroll to explore</span>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <ChevronDown className="w-5 h-5 mt-2" />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Quote */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.8 }}
+          className="mt-20 max-w-2xl mx-auto text-center"
+        >
+          <blockquote className="text-lg italic text-muted-foreground">
+            "It's okay to not be okay. What matters is that you reach out and take the first step."
+          </blockquote>
+        </motion.div>
+      </div>
+    </section>
+  );
+};

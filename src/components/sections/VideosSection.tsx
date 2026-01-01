@@ -1,0 +1,128 @@
+import { motion } from "framer-motion";
+import { Play } from "lucide-react";
+
+const videos = [
+  {
+    id: "v-t1Z5-oPtU",
+    title: "How Stress Affects Your Body",
+    description: "Explore the science behind stress and how chronic stress can impact your physical and mental health over time.",
+    category: "Stress",
+    duration: "4:43",
+    channel: "TED-Ed",
+  },
+  {
+    id: "iCvmsMzlF7o",
+    title: "The Power of Vulnerability",
+    description: "Brené Brown shares research on human connection and why vulnerability is key to meaningful communication.",
+    category: "Communication",
+    duration: "20:49",
+    channel: "TED",
+  },
+  {
+    id: "VpHyLG-sc4g",
+    title: "How to Stay Focused",
+    description: "Practical strategies for improving concentration and eliminating distractions in our digital age.",
+    category: "Concentration",
+    duration: "10:12",
+    channel: "Matt D'Avella",
+  },
+  {
+    id: "LiMNSJtk1js",
+    title: "The Science of Motivation",
+    description: "Understanding intrinsic vs extrinsic motivation and how to harness it for long-term success.",
+    category: "Motivation",
+    duration: "4:51",
+    channel: "TED-Ed",
+  },
+  {
+    id: "F2hc2FLOdhI",
+    title: "Why We All Need to Practice Emotional First Aid",
+    description: "Psychologist Guy Winch makes the case for practicing emotional hygiene and taking care of our minds.",
+    category: "Mental Health",
+    duration: "17:26",
+    channel: "TED",
+  },
+  {
+    id: "RcGyVTAoXEU",
+    title: "How to Make Stress Your Friend",
+    description: "A new perspective on stress that could transform the way you think about and respond to pressure.",
+    category: "Stress",
+    duration: "14:28",
+    channel: "TED",
+  },
+];
+
+export const VideosSection = () => {
+  return (
+    <section id="videos" className="py-24 bg-background">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <span className="section-badge">Learn</span>
+          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+            Important Videos to Watch
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+            Educational videos from experts on mental health, communication, and personal growth.
+          </p>
+        </motion.div>
+
+        {/* Video Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {videos.map((video, index) => (
+            <motion.a
+              key={video.id}
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group card-elevated overflow-hidden"
+            >
+              {/* Thumbnail */}
+              <div className="relative aspect-video overflow-hidden">
+                <img
+                  src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                  alt={video.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-foreground/20 group-hover:bg-foreground/30 transition-colors flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Play className="w-6 h-6 text-primary-foreground ml-1" />
+                  </div>
+                </div>
+                <div className="absolute bottom-3 right-3 px-2 py-1 bg-foreground/80 rounded text-xs text-background font-medium">
+                  {video.duration}
+                </div>
+                <div className="absolute top-3 left-3 px-2 py-1 bg-sage/90 rounded text-xs text-primary-foreground font-medium">
+                  {video.category}
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-5">
+                <h3 className="font-serif font-semibold text-lg group-hover:text-sage-dark transition-colors line-clamp-2">
+                  {video.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
+                  {video.description}
+                </p>
+                <p className="mt-3 text-xs text-sage-dark font-medium">
+                  {video.channel}
+                </p>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
