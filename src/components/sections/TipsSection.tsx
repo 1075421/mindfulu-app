@@ -1,0 +1,141 @@
+import { motion } from "framer-motion";
+import { Zap, Heart, MessageSquare, Target, Focus } from "lucide-react";
+
+const quickWins = [
+  "Start each day with 3 things you're grateful for",
+  "Spend 5 minutes journaling your thoughts",
+  "Take 3 deep breaths before stressful situations",
+];
+
+const tipCategories = [
+  {
+    title: "Reducing Stress",
+    icon: Heart,
+    tips: [
+      "Practice deep breathing: Try the 4-7-8 technique (inhale 4s, hold 7s, exhale 8s)",
+      "Take regular breaks: Step away from work every 50-90 minutes",
+      "Exercise regularly: Even a 20-minute walk can reduce stress hormones",
+      "Limit caffeine and alcohol: Both can increase anxiety levels",
+      "Maintain a sleep schedule: Aim for 7-9 hours of quality sleep",
+    ],
+  },
+  {
+    title: "Better Communication",
+    icon: MessageSquare,
+    tips: [
+      "Listen actively: Focus on understanding, not just responding",
+      'Use "I" statements: Express feelings without blame',
+      "Ask open-ended questions: Encourage deeper conversations",
+      "Practice empathy: Try to see things from others' perspectives",
+      "Be present: Put away distractions during important conversations",
+    ],
+  },
+  {
+    title: "Staying Motivated",
+    icon: Target,
+    tips: [
+      "Set SMART goals: Specific, Measurable, Achievable, Relevant, Time-bound",
+      "Break big tasks into smaller ones: Celebrate small wins",
+      'Find your "why": Connect tasks to your deeper purpose',
+      "Create accountability: Share goals with a friend or mentor",
+      "Visualize success: Imagine achieving your goals daily",
+    ],
+  },
+  {
+    title: "Improving Focus",
+    icon: Focus,
+    tips: [
+      "Use the Pomodoro Technique: 25 minutes work, 5 minutes break",
+      "Eliminate distractions: Turn off notifications during deep work",
+      "Single-task: Focus on one thing at a time, avoid multitasking",
+      "Create a dedicated workspace: Environment affects concentration",
+      "Practice mindfulness: Regular meditation improves focus over time",
+    ],
+  },
+];
+
+export const TipsSection = () => {
+  return (
+    <section id="tips" className="py-24 bg-secondary/30">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <span className="section-badge">Advice</span>
+          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+            Tips & Actionable Advice
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+            Practical strategies you can start using today to improve your mental well-being.
+          </p>
+        </motion.div>
+
+        {/* Quick Wins */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mb-12"
+        >
+          <div className="card-elevated p-6 bg-gradient-to-r from-gold/10 to-sage/10">
+            <div className="flex items-center gap-2 mb-4">
+              <Zap className="w-5 h-5 text-gold" />
+              <h3 className="text-lg font-serif font-semibold">Quick Wins to Start Today</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {quickWins.map((win, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-3 p-3 bg-background/60 rounded-lg"
+                >
+                  <div className="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                    <span className="text-xs font-bold text-gold-light">✓</span>
+                  </div>
+                  <p className="text-sm text-foreground">{win}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Tip Categories */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {tipCategories.map((category, categoryIndex) => (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 + categoryIndex * 0.1 }}
+              className="card-elevated p-6"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-sage/15 flex items-center justify-center">
+                  <category.icon className="w-5 h-5 text-sage-dark" />
+                </div>
+                <h3 className="text-xl font-serif font-semibold">{category.title}</h3>
+              </div>
+
+              <ol className="space-y-3">
+                {category.tips.map((tip, tipIndex) => (
+                  <li key={tipIndex} className="flex gap-3">
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-sage/15 flex items-center justify-center text-xs font-semibold text-sage-dark">
+                      {tipIndex + 1}
+                    </span>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{tip}</p>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
