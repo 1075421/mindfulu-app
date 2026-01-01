@@ -56,7 +56,7 @@ const campuses = [
     phone: "(212) 443-9999",
     hours: "24/7 Support Available",
     url: "https://www.nyu.edu/students/health-and-wellness.html",
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=300&fit=crop",
+    image: "https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=400&h=300&fit=crop",
   },
 ];
 
