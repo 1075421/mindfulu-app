@@ -41,10 +41,10 @@ export const Footer = () => {
         <div className="mt-8 pt-6 border-t border-border text-center">
           <h3 className="text-lg font-serif font-semibold text-foreground mb-3">Connect With Us</h3>
           <p className="text-sm text-muted-foreground mb-4">
-            Follow us on our account <span className="font-semibold text-sage-dark">@yourvoicematters</span>
+            Follow us on our account <span className="font-semibold text-sage-dark">@yourvoicematters6</span>
           </p>
           <a
-            href="https://www.instagram.com/yourvoicematters/"
+            href="https://www.instagram.com/yourvoicematters6/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage/15 text-sage-dark hover:bg-sage/25 transition-colors"
