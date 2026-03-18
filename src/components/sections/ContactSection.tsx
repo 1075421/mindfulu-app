@@ -41,6 +41,7 @@ export const ContactSection = () => {
       description: "Thank you for reaching out. We'll get back to you soon.",
     });
 
+    trackContactSubmission();
     setFormData({ name: "", email: "", message: "" });
     setIsSubmitting(false);
   };
