@@ -44,7 +44,7 @@ export const Footer = () => {
             Follow us on our account <span className="font-semibold text-sage-dark">@yourvoicematters</span>
           </p>
           <a
-            href="https://instagram.com/yourvoicematters"
+            href="https://www.instagram.com/yourvoicematters/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage/15 text-sage-dark hover:bg-sage/25 transition-colors"
