@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, X } from "lucide-react";
 
 const videos = [
   {
@@ -53,6 +54,8 @@ const videos = [
 ];
 
 export const VideosSection = () => {
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+
   return (
     <section id="videos" className="py-24 bg-background">
       <div className="container mx-auto px-4">
@@ -76,42 +79,65 @@ export const VideosSection = () => {
         {/* Video Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {videos.map((video, index) => (
-            <motion.a
+            <motion.div
               key={video.id}
-              href={`https://www.youtube.com/watch?v=${video.id}`}
-              target="_blank"
-              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group card-elevated overflow-hidden"
+              className="group card-elevated overflow-hidden cursor-pointer"
+              onClick={() => setActiveVideo(video.id)}
             >
-              {/* Thumbnail */}
+              {/* Thumbnail or Embedded Player */}
               <div className="relative aspect-video overflow-hidden">
-                <img
-                  src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
-                  alt={video.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-foreground/20 group-hover:bg-foreground/30 transition-colors flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Play className="w-6 h-6 text-primary-foreground ml-1" />
-                  </div>
-                </div>
-                <div className="absolute bottom-3 right-3 px-2 py-1 bg-foreground/80 rounded text-xs text-background font-medium">
-                  {video.duration}
-                </div>
-                <div className="absolute top-3 left-3 px-2 py-1 bg-sage/90 rounded text-xs text-primary-foreground font-medium">
-                  {video.category}
-                </div>
+                {activeVideo === video.id ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
+                    title={video.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full"
+                  />
+                ) : (
+                  <>
+                    <img
+                      src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                      alt={video.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-foreground/20 group-hover:bg-foreground/30 transition-colors flex items-center justify-center">
+                      <div className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Play className="w-6 h-6 text-primary-foreground ml-1" />
+                      </div>
+                    </div>
+                    <div className="absolute bottom-3 right-3 px-2 py-1 bg-foreground/80 rounded text-xs text-background font-medium">
+                      {video.duration}
+                    </div>
+                    <div className="absolute top-3 left-3 px-2 py-1 bg-sage/90 rounded text-xs text-primary-foreground font-medium">
+                      {video.category}
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Content */}
               <div className="p-5">
-                <h3 className="font-serif font-semibold text-lg group-hover:text-sage-dark transition-colors line-clamp-2">
-                  {video.title}
-                </h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-serif font-semibold text-lg group-hover:text-sage-dark transition-colors line-clamp-2">
+                    {video.title}
+                  </h3>
+                  {activeVideo === video.id && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveVideo(null);
+                      }}
+                      className="ml-2 p-1 rounded-full hover:bg-muted transition-colors"
+                    >
+                      <X className="w-4 h-4 text-muted-foreground" />
+                    </button>
+                  )}
+                </div>
                 <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
                   {video.description}
                 </p>
@@ -119,7 +145,7 @@ export const VideosSection = () => {
                   {video.channel}
                 </p>
               </div>
-            </motion.a>
+            </motion.div>
           ))}
         </div>
       </div>
