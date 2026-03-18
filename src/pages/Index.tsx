@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -6,8 +7,28 @@ import { CampusSection } from "@/components/sections/CampusSection";
 import { VideosSection } from "@/components/sections/VideosSection";
 import { TipsSection } from "@/components/sections/TipsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
 const Index = () => {
+  useEffect(() => {
+    trackPageView();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            trackSectionView(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    const sections = document.querySelectorAll("section[id]");
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
