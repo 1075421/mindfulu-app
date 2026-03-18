@@ -82,7 +82,7 @@ const resourceCategories = [
       {
         name: "ChatGPT",
         description: "General AI assistant that can help brainstorm solutions and provide information.",
-        url: "https://chatgpt.com/",
+        url: "https://openai.com/chatgpt/",
       },
     ],
   },
