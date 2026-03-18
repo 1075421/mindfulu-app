@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { trackContactSubmission } from "@/hooks/use-analytics";
 
 const reasons = [
   {
@@ -40,6 +41,7 @@ export const ContactSection = () => {
       description: "Thank you for reaching out. We'll get back to you soon.",
     });
 
+    trackContactSubmission();
     setFormData({ name: "", email: "", message: "" });
     setIsSubmitting(false);
   };
