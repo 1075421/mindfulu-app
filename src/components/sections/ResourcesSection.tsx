@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Brain, MessageCircle, Sparkles, Bot, ExternalLink, Phone } from "lucide-react";
+import { Brain, MessageCircle, Sparkles, Bot, ExternalLink, Phone, Copy } from "lucide-react";
+import { toast } from "sonner";
 
 const resourceCategories = [
   {
@@ -82,7 +83,8 @@ const resourceCategories = [
       {
         name: "ChatGPT",
         description: "General AI assistant that can help brainstorm solutions and provide information.",
-        url: "https://openai.com/chatgpt/",
+        url: "https://chatgpt.com/",
+        copyOnly: true,
       },
     ],
   },
@@ -128,27 +130,60 @@ export const ResourcesSection = () => {
               </div>
 
               <div className="space-y-4">
-                {category.resources.map((resource, resourceIndex) => (
-                  <a
-                    key={resource.name}
-                    href={resource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block p-4 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h4 className="font-semibold text-foreground group-hover:text-sage-dark transition-colors">
-                          {resource.name}
-                        </h4>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {resource.description}
-                        </p>
+                {category.resources.map((resource) =>
+                  resource.copyOnly ? (
+                    <div
+                      key={resource.name}
+                      className="block p-4 rounded-lg bg-background border border-border/50"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h4 className="font-semibold text-foreground">{resource.name}</h4>
+                          <p className="mt-1 text-sm text-muted-foreground">{resource.description}</p>
+                          <p className="mt-2 text-xs text-muted-foreground">
+                            If this opens a blocked page in preview, copy the URL and open it directly in your browser.
+                          </p>
+                        </div>
+                        <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
                       </div>
-                      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-sage-dark transition-colors flex-shrink-0 mt-1" />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(resource.url);
+                            toast.success("ChatGPT URL copied.");
+                          } catch {
+                            toast.error("Copy failed. Please copy the URL shown below.");
+                          }
+                        }}
+                        className="mt-3 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                      >
+                        Copy ChatGPT URL
+                      </button>
+                      <p className="mt-2 text-xs text-muted-foreground break-all">{resource.url}</p>
                     </div>
-                  </a>
-                ))}
+                  ) : (
+                    <a
+                      key={resource.name}
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block p-4 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h4 className="font-semibold text-foreground group-hover:text-sage-dark transition-colors">
+                            {resource.name}
+                          </h4>
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            {resource.description}
+                          </p>
+                        </div>
+                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-sage-dark transition-colors flex-shrink-0 mt-1" />
+                      </div>
+                    </a>
+                  ),
+                )}
               </div>
             </motion.div>
           ))}
