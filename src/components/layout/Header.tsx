@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Heart, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
   { label: "Home", href: "#home", active: true },
@@ -46,7 +47,12 @@ export const Header = () => {
                 <a href={item.href}>{item.label}</a>
               </Button>
             ))}
-          </nav>
+            </nav>
+
+            {/* Theme Toggle */}
+            <div className="hidden md:flex">
+              <ThemeToggle />
+            </div>
 
           {/* Mobile Menu Toggle */}
           <Button
