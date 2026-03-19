@@ -146,20 +146,30 @@ export const ResourcesSection = () => {
                         </div>
                         <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
                       </div>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(resource.url);
-                            toast.success("ChatGPT URL copied.");
-                          } catch {
-                            toast.error("Copy failed. Please copy the URL shown below.");
-                          }
-                        }}
-                        className="mt-3 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                      >
-                        Copy ChatGPT URL
-                      </button>
+                      <div className="mt-3 flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(resource.url);
+                              toast.success("ChatGPT URL copied.");
+                            } catch {
+                              toast.error("Copy failed. Please copy the URL shown below.");
+                            }
+                          }}
+                          className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                        >
+                          Copy URL
+                        </button>
+                        <a
+                          href={resource.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium text-sage-dark hover:text-sage-dark/80 transition-colors"
+                        >
+                          Try opening →
+                        </a>
+                      </div>
                       <p className="mt-2 text-xs text-muted-foreground break-all">{resource.url}</p>
                     </div>
                   ) : (
