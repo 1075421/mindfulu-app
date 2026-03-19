@@ -48,7 +48,12 @@ export const Header = () => {
                 <a href={item.href}>{item.label}</a>
               </Button>
             ))}
-          </nav>
+            </nav>
+
+            {/* Theme Toggle */}
+            <div className="hidden md:flex">
+              <ThemeToggle />
+            </div>
 
           {/* Mobile Menu Toggle */}
           <Button
