@@ -1,96 +1,30 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Brain, MessageCircle, Sparkles, Bot, ExternalLink, Phone, Copy } from "lucide-react";
-import { toast } from "sonner";
-
-const resourceCategories = [
-  {
-    title: "Mental Health",
-    icon: Brain,
-    resources: [
-      {
-        name: "National Institute of Mental Health",
-        description: "Science-backed information on mental disorders, research, and treatment options.",
-        url: "https://www.nimh.nih.gov/",
-      },
-      {
-        name: "Mental Health America",
-        description: "Resources for understanding mental health conditions and finding local support.",
-        url: "https://www.mhanational.org/",
-      },
-      {
-        name: "SAMHSA National Helpline",
-        description: "24/7 free, confidential helpline for mental health and substance abuse.",
-        url: "https://www.samhsa.gov/find-help/national-helpline",
-      },
-    ],
-  },
-  {
-    title: "Communication",
-    icon: MessageCircle,
-    resources: [
-      {
-        name: "HelpGuide - Communication Skills",
-        description: "Tips for improving communication in relationships and reducing conflict.",
-        url: "https://www.helpguide.org/articles/relationships-communication/effective-communication.htm",
-      },
-      {
-        name: "Verywell Mind",
-        description: "Expert advice on improving mental wellness and interpersonal skills.",
-        url: "https://www.verywellmind.com/",
-      },
-      {
-        name: "Psychology Today",
-        description: "Articles on social skills, therapy resources, and finding mental health professionals.",
-        url: "https://www.psychologytoday.com/",
-      },
-    ],
-  },
-  {
-    title: "Motivation",
-    icon: Sparkles,
-    resources: [
-      {
-        name: "Headspace",
-        description: "Guided meditation and mindfulness exercises for focus and motivation.",
-        url: "https://www.headspace.com/",
-      },
-      {
-        name: "TED Talks - Motivation",
-        description: "Inspiring talks from experts on motivation, productivity, and personal growth.",
-        url: "https://www.ted.com/topics/motivation",
-      },
-      {
-        name: "Mindful.org",
-        description: "Practical guides for mindfulness, stress reduction, and staying motivated.",
-        url: "https://www.mindful.org/",
-      },
-    ],
-  },
-  {
-    title: "AI Support",
-    icon: Bot,
-    resources: [
-      {
-        name: "Woebot",
-        description: "AI-powered mental health companion using cognitive behavioral therapy techniques.",
-        url: "https://woebothealth.com/",
-      },
-      {
-        name: "Wysa",
-        description: "Emotionally intelligent AI chatbot for anxiety, stress, and emotional support.",
-        url: "https://www.wysa.io/",
-      },
-      {
-        name: "ChatGPT",
-        description: "General AI assistant that can help brainstorm solutions and provide information.",
-        url: "https://chatgpt.com/",
-        copyOnly: true,
-      },
-    ],
-  },
-];
+import { Phone } from "lucide-react";
+import { ResourceCategoryCard } from "@/components/resources/ResourceCategoryCard";
+import { ResourceTagFilter } from "@/components/resources/ResourceTagFilter";
+import { resourceCategories, ALL_TAGS } from "@/components/resources/resourceData";
 
 export const ResourcesSection = () => {
+  const [activeTags, setActiveTags] = useState<string[]>([]);
+
+  const toggleTag = (tag: string) => {
+    setActiveTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  };
+
+  const filteredCategories = activeTags.length === 0
+    ? resourceCategories
+    : resourceCategories
+        .map((cat) => ({
+          ...cat,
+          resources: cat.resources.filter((r) =>
+            r.tags?.some((t) => activeTags.includes(t))
+          ),
+        }))
+        .filter((cat) => cat.resources.length > 0);
+
   return (
     <section id="resources" className="py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
@@ -100,7 +34,7 @@ export const ResourcesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <span className="section-badge">Resources</span>
           <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
@@ -111,93 +45,30 @@ export const ResourcesSection = () => {
           </p>
         </motion.div>
 
+        {/* Tag Filters */}
+        <ResourceTagFilter
+          tags={ALL_TAGS}
+          activeTags={activeTags}
+          onToggle={toggleTag}
+          onClear={() => setActiveTags([])}
+        />
+
         {/* Resource Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {resourceCategories.map((category, categoryIndex) => (
-            <motion.div
+          {filteredCategories.map((category, categoryIndex) => (
+            <ResourceCategoryCard
               key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
-              className="card-elevated p-6"
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/15 flex items-center justify-center">
-                  <category.icon className="w-5 h-5 text-sage-dark" />
-                </div>
-                <h3 className="text-xl font-serif font-semibold">{category.title}</h3>
-              </div>
-
-              <div className="space-y-4">
-                {category.resources.map((resource) =>
-                  resource.copyOnly ? (
-                    <div
-                      key={resource.name}
-                      className="block p-4 rounded-lg bg-background border border-border/50"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h4 className="font-semibold text-foreground">{resource.name}</h4>
-                          <p className="mt-1 text-sm text-muted-foreground">{resource.description}</p>
-                          <p className="mt-2 text-xs text-muted-foreground">
-                            If this opens a blocked page in preview, copy the URL and open it directly in your browser.
-                          </p>
-                        </div>
-                        <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
-                      </div>
-                      <div className="mt-3 flex items-center gap-4">
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            try {
-                              await navigator.clipboard.writeText(resource.url);
-                              toast.success("ChatGPT URL copied.");
-                            } catch {
-                              toast.error("Copy failed. Please copy the URL shown below.");
-                            }
-                          }}
-                          className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                        >
-                          Copy URL
-                        </button>
-                        <a
-                          href={resource.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm font-medium text-sage-dark hover:text-sage-dark/80 transition-colors"
-                        >
-                          Try opening →
-                        </a>
-                      </div>
-                      <p className="mt-2 text-xs text-muted-foreground break-all">{resource.url}</p>
-                    </div>
-                  ) : (
-                    <a
-                      key={resource.name}
-                      href={resource.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block p-4 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h4 className="font-semibold text-foreground group-hover:text-sage-dark transition-colors">
-                            {resource.name}
-                          </h4>
-                          <p className="mt-1 text-sm text-muted-foreground">
-                            {resource.description}
-                          </p>
-                        </div>
-                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-sage-dark transition-colors flex-shrink-0 mt-1" />
-                      </div>
-                    </a>
-                  ),
-                )}
-              </div>
-            </motion.div>
+              category={category}
+              delay={categoryIndex * 0.1}
+            />
           ))}
         </div>
+
+        {filteredCategories.length === 0 && (
+          <p className="text-center text-muted-foreground mt-12">
+            No resources match the selected tags. Try removing some filters.
+          </p>
+        )}
 
         {/* Crisis Hotline */}
         <motion.div
