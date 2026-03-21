@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { BarChart3, Eye, MousePointerClick, Send, Calendar, TrendingUp, ArrowLeft } from "lucide-react";
+import { BarChart3, Eye, MousePointerClick, Send, Calendar, TrendingUp, ArrowLeft, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAnalytics } from "@/hooks/use-analytics";
 import { Card } from "@/components/ui/card";
+import { getWeekMoods } from "@/hooks/use-mood";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
 const Dashboard = () => {
   const [analytics, setAnalytics] = useState(getAnalytics());
+  const weekMoods = getWeekMoods();
 
   useEffect(() => {
     setAnalytics(getAnalytics());
@@ -23,6 +26,20 @@ const Dashboard = () => {
     { label: "Contact Submissions", value: analytics.contactSubmissions, icon: Send, color: "bg-amber-100 text-amber-700" },
     { label: "Unique Days Visited", value: uniqueDays, icon: Calendar, color: "bg-purple-100 text-purple-700" },
   ];
+
+  const dayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const moodChartData = weekMoods.map((entry, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    return {
+      day: dayLabels[d.getDay()],
+      mood: entry?.mood || 0,
+      emoji: entry?.emoji || "",
+      label: entry?.label || "No data",
+    };
+  });
+
+  const moodEmojiMap: Record<number, string> = { 1: "😢", 2: "😟", 3: "😐", 4: "🙂", 5: "😊" };
 
   return (
     <div className="min-h-screen bg-background">
@@ -68,6 +85,67 @@ const Dashboard = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Mood History Chart */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mb-12"
+        >
+          <Card className="p-6 bg-card border-border">
+            <div className="flex items-center gap-2 mb-6">
+              <Heart className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-serif font-semibold text-foreground">Weekly Mood History</h3>
+            </div>
+            {weekMoods.some((m) => m !== null) ? (
+              <ResponsiveContainer width="100%" height={220}>
+                <AreaChart data={moodChartData}>
+                  <defs>
+                    <linearGradient id="moodGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(152, 28%, 48%)" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="hsl(152, 28%, 48%)" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="hsl(150, 10%, 45%)" />
+                  <YAxis
+                    domain={[0, 5]}
+                    ticks={[1, 2, 3, 4, 5]}
+                    tickFormatter={(v) => moodEmojiMap[v] || ""}
+                    tick={{ fontSize: 16 }}
+                    width={40}
+                  />
+                  <Tooltip
+                    content={({ active, payload }) => {
+                      if (active && payload?.[0]) {
+                        const data = payload[0].payload;
+                        return (
+                          <div className="bg-card border border-border rounded-lg p-3 shadow-md">
+                            <p className="text-sm font-medium text-foreground">{data.day}</p>
+                            <p className="text-lg">{data.emoji} {data.label}</p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="mood"
+                    stroke="hsl(152, 28%, 48%)"
+                    strokeWidth={2}
+                    fill="url(#moodGradient)"
+                    connectNulls={false}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="text-muted-foreground text-sm text-center py-8">
+                No mood data yet. Use the check-in on the main page to start tracking! 💚
+              </p>
+            )}
+          </Card>
+        </motion.div>
 
         {/* Section Breakdown */}
         <motion.div

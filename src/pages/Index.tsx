@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { MoodCheckIn } from "@/components/sections/MoodCheckIn";
 import { ResourcesSection } from "@/components/sections/ResourcesSection";
 import { CampusSection } from "@/components/sections/CampusSection";
 import { VideosSection } from "@/components/sections/VideosSection";
@@ -35,6 +36,7 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <MoodCheckIn />
         <BreathingSection />
         <ResourcesSection />
         <CampusSection />
