@@ -36,6 +36,7 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <MoodCheckIn />
         <BreathingSection />
         <ResourcesSection />
         <CampusSection />
