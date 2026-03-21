@@ -63,7 +63,7 @@ export const HeroSection = () => {
           <motion.p
             {...fadeInUp}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
+            className="mt-6 text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto"
           >
             Empowering students and young adults with resources, guidance, and support for mental well-being, effective communication, and lasting motivation.
           </motion.p>
