@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, HelpCircle, MessageSquare } from "lucide-react";
+import { Send, HelpCircle, MessageSquare, ShieldCheck, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { trackContactSubmission } from "@/hooks/use-analytics";
 
@@ -20,6 +21,15 @@ const reasons = [
   },
 ];
 
+const quickPrompts = [
+  "I feel overwhelmed",
+  "I need help finding resources",
+  "I'm struggling with anxiety",
+  "I want to talk to someone",
+  "I need help with stress management",
+  "I'm looking for campus support",
+];
+
 export const ContactSection = () => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -27,22 +37,32 @@ export const ContactSection = () => {
     email: "",
     message: "",
   });
+  const [isAnonymous, setIsAnonymous] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handlePromptClick = (prompt: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      message: prev.message ? `${prev.message}\n${prompt}` : prompt,
+    }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     toast({
       title: "Message sent!",
-      description: "Thank you for reaching out. We'll get back to you soon.",
+      description: isAnonymous
+        ? "Your anonymous message has been received. Thank you for reaching out."
+        : "Thank you for reaching out. We'll get back to you soon.",
     });
 
     trackContactSubmission();
     setFormData({ name: "", email: "", message: "" });
+    setIsAnonymous(false);
     setIsSubmitting(false);
   };
 
@@ -68,7 +88,7 @@ export const ContactSection = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Left Column - Reasons */}
+            {/* Left Column */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -77,7 +97,7 @@ export const ContactSection = () => {
             >
               <h3 className="text-xl font-serif font-semibold mb-6">Why Reach Out?</h3>
               <div className="space-y-4">
-                {reasons.map((reason, index) => (
+                {reasons.map((reason) => (
                   <div
                     key={reason.title}
                     className="flex gap-4 p-4 rounded-lg bg-secondary/50"
@@ -91,6 +111,25 @@ export const ContactSection = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* Quick Prompts */}
+              <div className="mt-8">
+                <h4 className="text-sm font-medium text-foreground mb-3">
+                  Not sure what to say? Try one of these:
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {quickPrompts.map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      onClick={() => handlePromptClick(prompt)}
+                      className="px-3 py-1.5 text-sm rounded-full border border-sage/30 bg-sage/5 text-foreground hover:bg-sage/15 hover:border-sage/50 transition-all"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-8 p-4 bg-muted/50 rounded-lg border border-border">
@@ -113,35 +152,64 @@ export const ContactSection = () => {
               onSubmit={handleSubmit}
               className="space-y-6"
             >
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                  Your Name
-                </label>
-                <Input
-                  id="name"
-                  type="text"
-                  placeholder="Enter your name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  required
-                  className="bg-card"
+              {/* Anonymous Toggle */}
+              <div className="flex items-center justify-between p-4 rounded-lg bg-secondary/50 border border-border/50">
+                <div className="flex items-center gap-3">
+                  {isAnonymous ? (
+                    <EyeOff className="w-5 h-5 text-sage-dark" />
+                  ) : (
+                    <ShieldCheck className="w-5 h-5 text-sage-dark" />
+                  )}
+                  <div>
+                    <p className="text-sm font-medium text-foreground">
+                      {isAnonymous ? "Anonymous Mode" : "Share Your Identity"}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {isAnonymous
+                        ? "Your name and email won't be shared"
+                        : "Toggle to send anonymously"}
+                    </p>
+                  </div>
+                </div>
+                <Switch
+                  checked={isAnonymous}
+                  onCheckedChange={setIsAnonymous}
                 />
               </div>
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email Address
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="Enter your email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  required
-                  className="bg-card"
-                />
-              </div>
+              {!isAnonymous && (
+                <>
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                      Your Name
+                    </label>
+                    <Input
+                      id="name"
+                      type="text"
+                      placeholder="Enter your name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required={!isAnonymous}
+                      className="bg-card"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                      Email Address
+                    </label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="Enter your email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      required={!isAnonymous}
+                      className="bg-card"
+                    />
+                  </div>
+                </>
+              )}
 
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
@@ -173,7 +241,7 @@ export const ContactSection = () => {
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    Send Message
+                    {isAnonymous ? "Send Anonymously" : "Send Message"}
                   </>
                 )}
               </Button>
