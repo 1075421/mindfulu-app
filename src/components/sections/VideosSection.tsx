@@ -20,12 +20,12 @@ const videos = [
     channel: "TED",
   },
   {
-    id: "VpHyLG-sc4g",
-    title: "How to Stay Focused",
-    description: "Practical strategies for improving concentration and eliminating distractions in our digital age.",
-    category: "Concentration",
-    duration: "10:12",
-    channel: "Matt D'Avella",
+    id: "Hu4Yvq-g7_Y",
+    title: "How to Practice Mindfulness",
+    description: "A simple guide to mindfulness meditation that can help reduce stress, improve focus, and boost well-being.",
+    category: "Mindfulness",
+    duration: "6:27",
+    channel: "Goodful",
   },
   {
     id: "LiMNSJtk1js",
