@@ -1,15 +1,90 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { BarChart3, Eye, MousePointerClick, Send, Calendar, TrendingUp, ArrowLeft, Heart } from "lucide-react";
+import {
+  BarChart3, Eye, MousePointerClick, Send, Calendar, TrendingUp,
+  ArrowLeft, Heart, BookOpen, Flame, Star, Bookmark,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAnalytics } from "@/hooks/use-analytics";
 import { Card } from "@/components/ui/card";
-import { getWeekMoods } from "@/hooks/use-mood";
+import { getMoodEntries, getWeekMoods, type MoodEntry } from "@/hooks/use-mood";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+
+const JOURNAL_KEY = "mindfulu-journal";
+
+interface JournalEntry {
+  date: string;
+  text: string;
+  timestamp: number;
+}
+
+function getJournalEntries(): JournalEntry[] {
+  try {
+    return JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function getStreaks() {
+  const moodEntries = getMoodEntries();
+  const journalEntries = getJournalEntries();
+
+  // Combine all activity dates
+  const allDates = new Set<string>();
+  moodEntries.forEach((e) => allDates.add(e.date));
+  journalEntries.forEach((e) => allDates.add(e.date));
+
+  const sorted = Array.from(allDates).sort().reverse();
+  if (sorted.length === 0) return { current: 0, longest: 0, totalDays: 0 };
+
+  // Current streak
+  let current = 0;
+  const today = new Date();
+  const check = new Date(today);
+  for (let i = 0; i < 365; i++) {
+    const key = check.toISOString().split("T")[0];
+    if (allDates.has(key)) {
+      current++;
+      check.setDate(check.getDate() - 1);
+    } else if (i === 0) {
+      // Today not logged yet, check from yesterday
+      check.setDate(check.getDate() - 1);
+      continue;
+    } else {
+      break;
+    }
+  }
+
+  // Longest streak
+  let longest = 0;
+  let run = 0;
+  let prev: Date | null = null;
+  for (const d of sorted) {
+    const cur = new Date(d + "T12:00:00");
+    if (prev) {
+      const diff = Math.round((prev.getTime() - cur.getTime()) / 86400000);
+      if (diff === 1) {
+        run++;
+      } else {
+        longest = Math.max(longest, run);
+        run = 1;
+      }
+    } else {
+      run = 1;
+    }
+    prev = cur;
+  }
+  longest = Math.max(longest, run);
+
+  return { current, longest, totalDays: allDates.size };
+}
 
 const Dashboard = () => {
   const [analytics, setAnalytics] = useState(getAnalytics());
   const weekMoods = getWeekMoods();
+  const journalEntries = getJournalEntries();
+  const streaks = getStreaks();
 
   useEffect(() => {
     setAnalytics(getAnalytics());
@@ -22,9 +97,9 @@ const Dashboard = () => {
 
   const statCards = [
     { label: "Total Page Views", value: analytics.pageViews, icon: Eye, color: "bg-sage/15 text-sage-dark" },
-    { label: "Section Interactions", value: totalSectionViews, icon: MousePointerClick, color: "bg-blue-100 text-blue-700" },
-    { label: "Contact Submissions", value: analytics.contactSubmissions, icon: Send, color: "bg-amber-100 text-amber-700" },
-    { label: "Unique Days Visited", value: uniqueDays, icon: Calendar, color: "bg-purple-100 text-purple-700" },
+    { label: "Section Interactions", value: totalSectionViews, icon: MousePointerClick, color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300" },
+    { label: "Contact Submissions", value: analytics.contactSubmissions, icon: Send, color: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300" },
+    { label: "Unique Days Visited", value: uniqueDays, icon: Calendar, color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300" },
   ];
 
   const dayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -41,6 +116,18 @@ const Dashboard = () => {
 
   const moodEmojiMap: Record<number, string> = { 1: "😢", 2: "😟", 3: "😐", 4: "🙂", 5: "😊" };
 
+  // Recent journal entries (last 5)
+  const recentJournals = [...journalEntries]
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .slice(0, 5);
+
+  const formatDate = (d: string) =>
+    new Date(d + "T12:00:00").toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
@@ -50,8 +137,8 @@ const Dashboard = () => {
             Back to site
           </Link>
           <div className="flex items-center gap-2 ml-auto">
-            <BarChart3 className="w-5 h-5 text-sage-dark" />
-            <h1 className="text-lg font-serif font-semibold text-foreground">Metrics Dashboard</h1>
+            <BarChart3 className="w-5 h-5 text-primary" />
+            <h1 className="text-lg font-serif font-semibold text-foreground">Wellness Dashboard</h1>
           </div>
         </div>
       </header>
@@ -62,25 +149,29 @@ const Dashboard = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl font-serif font-semibold text-foreground mb-2">Website Performance</h2>
-          <p className="text-muted-foreground mb-8">Track how visitors interact with your mental health resources.</p>
+          <h2 className="text-3xl font-serif font-semibold text-foreground mb-2">Your Wellness Overview</h2>
+          <p className="text-muted-foreground mb-8">Track your mental wellness journey — moods, journal entries, and streaks.</p>
         </motion.div>
 
-        {/* Stat Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          {statCards.map((stat, i) => (
+        {/* Wellness Streaks */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+          {[
+            { label: "Current Streak", value: `${streaks.current} day${streaks.current !== 1 ? "s" : ""}`, icon: Flame, color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-300" },
+            { label: "Longest Streak", value: `${streaks.longest} day${streaks.longest !== 1 ? "s" : ""}`, icon: Star, color: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300" },
+            { label: "Total Active Days", value: streaks.totalDays, icon: Calendar, color: "bg-primary/15 text-primary" },
+          ].map((s, i) => (
             <motion.div
-              key={stat.label}
+              key={s.label}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
             >
               <Card className="p-6 bg-card border-border hover:shadow-md transition-shadow">
-                <div className={`w-10 h-10 rounded-lg ${stat.color} flex items-center justify-center mb-4`}>
-                  <stat.icon className="w-5 h-5" />
+                <div className={`w-10 h-10 rounded-lg ${s.color} flex items-center justify-center mb-4`}>
+                  <s.icon className="w-5 h-5" />
                 </div>
-                <p className="text-3xl font-serif font-bold text-foreground">{stat.value}</p>
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
+                <p className="text-3xl font-serif font-bold text-foreground">{s.value}</p>
+                <p className="text-sm text-muted-foreground mt-1">{s.label}</p>
               </Card>
             </motion.div>
           ))}
@@ -147,48 +238,104 @@ const Dashboard = () => {
           </Card>
         </motion.div>
 
-        {/* Section Breakdown */}
+        {/* Two-column: Journal + Analytics */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+          {/* Recent Journal Entries */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <Card className="p-6 bg-card border-border h-full">
+              <div className="flex items-center gap-2 mb-6">
+                <BookOpen className="w-5 h-5 text-primary" />
+                <h3 className="text-lg font-serif font-semibold text-foreground">Recent Journal Entries</h3>
+              </div>
+              {recentJournals.length > 0 ? (
+                <div className="space-y-4">
+                  {recentJournals.map((entry) => (
+                    <div key={entry.date} className="border-l-2 border-primary/30 pl-4">
+                      <p className="text-xs font-medium text-muted-foreground mb-1">
+                        {formatDate(entry.date)}
+                      </p>
+                      <p className="text-sm text-foreground line-clamp-2">
+                        {entry.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-muted-foreground text-sm text-center py-8">
+                  No journal entries yet. Start writing on the main page! ✍️
+                </p>
+              )}
+            </Card>
+          </motion.div>
+
+          {/* Section Engagement */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+          >
+            <Card className="p-6 bg-card border-border h-full">
+              <div className="flex items-center gap-2 mb-6">
+                <TrendingUp className="w-5 h-5 text-primary" />
+                <h3 className="text-lg font-serif font-semibold text-foreground">Section Engagement</h3>
+              </div>
+              {topSections.length > 0 ? (
+                <div className="space-y-4">
+                  {topSections.map(([section, views]) => {
+                    const max = topSections[0]?.[1] || 1;
+                    const pct = Math.round((views / max) * 100);
+                    return (
+                      <div key={section}>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-foreground font-medium capitalize">{section}</span>
+                          <span className="text-muted-foreground">{views} views</span>
+                        </div>
+                        <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                          <motion.div
+                            className="h-full bg-primary rounded-full"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${pct}%` }}
+                            transition={{ duration: 0.8, delay: 0.5 }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-muted-foreground text-sm">No section data yet. Visit the main site to start tracking.</p>
+              )}
+            </Card>
+          </motion.div>
+        </div>
+
+        {/* Site Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="mb-8"
         >
-          <Card className="p-6 bg-card border-border">
-            <div className="flex items-center gap-2 mb-6">
-              <TrendingUp className="w-5 h-5 text-sage-dark" />
-              <h3 className="text-lg font-serif font-semibold text-foreground">Section Engagement</h3>
-            </div>
-            {topSections.length > 0 ? (
-              <div className="space-y-4">
-                {topSections.map(([section, views]) => {
-                  const max = topSections[0]?.[1] || 1;
-                  const pct = Math.round((views / max) * 100);
-                  return (
-                    <div key={section}>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="text-foreground font-medium capitalize">{section}</span>
-                        <span className="text-muted-foreground">{views} views</span>
-                      </div>
-                      <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                        <motion.div
-                          className="h-full bg-sage rounded-full"
-                          initial={{ width: 0 }}
-                          animate={{ width: `${pct}%` }}
-                          transition={{ duration: 0.8, delay: 0.5 }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="text-muted-foreground text-sm">No section data yet. Visit the main site to start tracking.</p>
-            )}
-          </Card>
+          <h3 className="text-xl font-serif font-semibold text-foreground mb-4">Site Analytics</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {statCards.map((stat, i) => (
+              <Card key={stat.label} className="p-4 bg-card border-border">
+                <div className={`w-8 h-8 rounded-lg ${stat.color} flex items-center justify-center mb-3`}>
+                  <stat.icon className="w-4 h-4" />
+                </div>
+                <p className="text-2xl font-serif font-bold text-foreground">{stat.value}</p>
+                <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+              </Card>
+            ))}
+          </div>
         </motion.div>
 
         <p className="text-xs text-muted-foreground text-center mt-8">
-          Data is stored locally in your browser. Connect a database for persistent analytics.
+          All data is stored locally in your browser for privacy. Nothing leaves your device.
         </p>
       </main>
     </div>
