@@ -9,6 +9,7 @@ import { VideosSection } from "@/components/sections/VideosSection";
 import { TipsSection } from "@/components/sections/TipsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { BreathingSection } from "@/components/sections/BreathingSection";
+import { GroundingSection } from "@/components/sections/GroundingSection";
 import { JournalSection } from "@/components/sections/JournalSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
@@ -39,6 +40,7 @@ const Index = () => {
         <HeroSection />
         <MoodCheckIn />
         <BreathingSection />
+        <GroundingSection />
         <JournalSection />
         <ResourcesSection />
         <CampusSection />
