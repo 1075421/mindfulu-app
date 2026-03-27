@@ -1,14 +1,39 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Copy } from "lucide-react";
+import { ExternalLink, Copy, Bookmark } from "lucide-react";
 import { toast } from "sonner";
 import type { ResourceCategory } from "./resourceData";
 
 interface ResourceCategoryCardProps {
   category: ResourceCategory;
   delay: number;
+  isSaved: (name: string) => boolean;
+  onToggleSave: (name: string, url: string, category: string) => void;
 }
 
-export const ResourceCategoryCard = ({ category, delay }: ResourceCategoryCardProps) => {
+export const ResourceCategoryCard = ({ category, delay, isSaved, onToggleSave }: ResourceCategoryCardProps) => {
+  const BookmarkButton = ({ name, url }: { name: string; url: string }) => {
+    const saved = isSaved(name);
+    return (
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onToggleSave(name, url, category.title);
+          toast.success(saved ? "Removed from saved" : "Saved to dashboard!");
+        }}
+        className="p-1.5 rounded-md hover:bg-sage/10 transition-colors flex-shrink-0"
+        title={saved ? "Remove from saved" : "Save to dashboard"}
+      >
+        <Bookmark
+          className={`w-4 h-4 transition-colors ${
+            saved ? "fill-primary text-primary" : "text-muted-foreground hover:text-primary"
+          }`}
+        />
+      </button>
+    );
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -32,7 +57,7 @@ export const ResourceCategoryCard = ({ category, delay }: ResourceCategoryCardPr
               className="block p-4 rounded-lg bg-background border border-border/50"
             >
               <div className="flex items-start justify-between gap-2">
-                <div>
+                <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <h4 className="font-semibold text-foreground">{resource.name}</h4>
                     {resource.tags && (
@@ -50,7 +75,10 @@ export const ResourceCategoryCard = ({ category, delay }: ResourceCategoryCardPr
                     If this opens a blocked page in preview, copy the URL and open it directly in your browser.
                   </p>
                 </div>
-                <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
+                <div className="flex items-center gap-1">
+                  <BookmarkButton name={resource.name} url={resource.url} />
+                  <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                </div>
               </div>
               <div className="mt-3 flex items-center gap-4">
                 <button
@@ -79,36 +107,39 @@ export const ResourceCategoryCard = ({ category, delay }: ResourceCategoryCardPr
               <p className="mt-2 text-xs text-muted-foreground break-all">{resource.url}</p>
             </div>
           ) : (
-            <a
+            <div
               key={resource.name}
-              href={resource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block p-4 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
+              className="flex items-start gap-2 p-4 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-semibold text-foreground group-hover:text-sage-dark transition-colors">
-                      {resource.name}
-                    </h4>
-                    {resource.tags && (
-                      <div className="flex gap-1">
-                        {resource.tags.slice(0, 2).map((tag) => (
-                          <span key={tag} className="text-[10px] px-1.5 py-0.5 rounded-full bg-sage/10 text-sage-dark">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {resource.description}
-                  </p>
+              <a
+                href={resource.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-0"
+              >
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="font-semibold text-foreground group-hover:text-sage-dark transition-colors">
+                    {resource.name}
+                  </h4>
+                  {resource.tags && (
+                    <div className="flex gap-1">
+                      {resource.tags.slice(0, 2).map((tag) => (
+                        <span key={tag} className="text-[10px] px-1.5 py-0.5 rounded-full bg-sage/10 text-sage-dark">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-sage-dark transition-colors flex-shrink-0 mt-1" />
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {resource.description}
+                </p>
+              </a>
+              <div className="flex items-center gap-1 mt-1">
+                <BookmarkButton name={resource.name} url={resource.url} />
+                <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-sage-dark transition-colors flex-shrink-0" />
               </div>
-            </a>
+            </div>
           )
         )}
       </div>
