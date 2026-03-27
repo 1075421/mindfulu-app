@@ -85,6 +85,7 @@ const Dashboard = () => {
   const [analytics, setAnalytics] = useState(getAnalytics());
   const weekMoods = getWeekMoods();
   const journalEntries = getJournalEntries();
+  const savedResources = getSavedResources();
   const streaks = getStreaks();
 
   useEffect(() => {
