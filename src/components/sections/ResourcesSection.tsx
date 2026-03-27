@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import { ResourceCategoryCard } from "@/components/resources/ResourceCategoryCard";
 import { ResourceTagFilter } from "@/components/resources/ResourceTagFilter";
 import { resourceCategories, ALL_TAGS } from "@/components/resources/resourceData";
+import { useSavedResources } from "@/hooks/use-saved-resources";
 
 export const ResourcesSection = () => {
   const [activeTags, setActiveTags] = useState<string[]>([]);
