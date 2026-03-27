@@ -62,6 +62,8 @@ export const ResourcesSection = () => {
               key={category.title}
               category={category}
               delay={categoryIndex * 0.1}
+              isSaved={isSaved}
+              onToggleSave={toggle}
             />
           ))}
         </div>
