@@ -40,6 +40,7 @@ const Index = () => {
         <HeroSection />
         <MoodCheckIn />
         <BreathingSection />
+        <GroundingSection />
         <JournalSection />
         <ResourcesSection />
         <CampusSection />
