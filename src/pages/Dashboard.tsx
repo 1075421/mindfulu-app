@@ -315,7 +315,54 @@ const Dashboard = () => {
           </motion.div>
         </div>
 
-        {/* Site Stats */}
+        {/* Saved Resources */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.55 }}
+          className="mb-12"
+        >
+          <Card className="p-6 bg-card border-border">
+            <div className="flex items-center gap-2 mb-6">
+              <Bookmark className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-serif font-semibold text-foreground">Saved Resources</h3>
+              {savedResources.length > 0 && (
+                <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-medium">
+                  {savedResources.length} saved
+                </span>
+              )}
+            </div>
+            {savedResources.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {savedResources
+                  .sort((a, b) => b.savedAt - a.savedAt)
+                  .map((r) => (
+                    <a
+                      key={r.name}
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-3 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
+                    >
+                      <Bookmark className="w-4 h-4 fill-primary text-primary flex-shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground group-hover:text-sage-dark transition-colors truncate">
+                          {r.name}
+                        </p>
+                        <p className="text-xs text-muted-foreground">{r.category}</p>
+                      </div>
+                    </a>
+                  ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-sm text-center py-8">
+                No saved resources yet. Bookmark resources on the main page to see them here! 🔖
+              </p>
+            )}
+          </Card>
+        </motion.div>
+
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
