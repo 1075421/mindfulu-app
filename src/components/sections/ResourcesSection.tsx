@@ -8,6 +8,7 @@ import { useSavedResources } from "@/hooks/use-saved-resources";
 
 export const ResourcesSection = () => {
   const [activeTags, setActiveTags] = useState<string[]>([]);
+  const { isSaved, toggle } = useSavedResources();
 
   const toggleTag = (tag: string) => {
     setActiveTags((prev) =>
