@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { getAnalytics } from "@/hooks/use-analytics";
 import { Card } from "@/components/ui/card";
 import { getMoodEntries, getWeekMoods, type MoodEntry } from "@/hooks/use-mood";
+import { getSavedResources, type SavedResource } from "@/hooks/use-saved-resources";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
 const JOURNAL_KEY = "mindfulu-journal";
