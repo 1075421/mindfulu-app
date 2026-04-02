@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   BarChart3, Eye, MousePointerClick, Send, Calendar, TrendingUp,
-  ArrowLeft, Heart, BookOpen, Flame, Star, Bookmark,
+  ArrowLeft, Heart, BookOpen, Flame, Star, Bookmark, X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAnalytics } from "@/hooks/use-analytics";
