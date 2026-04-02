@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   BarChart3, Eye, MousePointerClick, Send, Calendar, TrendingUp,
-  ArrowLeft, Heart, BookOpen, Flame, Star, Bookmark,
+  ArrowLeft, Heart, BookOpen, Flame, Star, Bookmark, X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAnalytics } from "@/hooks/use-analytics";
 import { Card } from "@/components/ui/card";
 import { getMoodEntries, getWeekMoods, type MoodEntry } from "@/hooks/use-mood";
-import { getSavedResources, type SavedResource } from "@/hooks/use-saved-resources";
+import { useSavedResources } from "@/hooks/use-saved-resources";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
 const JOURNAL_KEY = "mindfulu-journal";
@@ -85,7 +85,7 @@ const Dashboard = () => {
   const [analytics, setAnalytics] = useState(getAnalytics());
   const weekMoods = getWeekMoods();
   const journalEntries = getJournalEntries();
-  const savedResources = getSavedResources();
+  const { saved: savedResources, toggle: toggleSave } = useSavedResources();
   const streaks = getStreaks();
 
   useEffect(() => {
@@ -337,21 +337,31 @@ const Dashboard = () => {
                 {savedResources
                   .sort((a, b) => b.savedAt - a.savedAt)
                   .map((r) => (
-                    <a
+                    <div
                       key={r.name}
-                      href={r.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="flex items-center gap-3 p-3 rounded-lg bg-background hover:bg-sage/5 border border-border/50 hover:border-sage/30 transition-all group"
                     >
                       <Bookmark className="w-4 h-4 fill-primary text-primary flex-shrink-0" />
-                      <div className="min-w-0">
+                      <a
+                        href={r.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-w-0 flex-1"
+                      >
                         <p className="text-sm font-medium text-foreground group-hover:text-sage-dark transition-colors truncate">
                           {r.name}
                         </p>
                         <p className="text-xs text-muted-foreground">{r.category}</p>
-                      </div>
-                    </a>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => toggleSave(r.name, r.url, r.category)}
+                        className="p-1 rounded-md hover:bg-destructive/10 transition-colors flex-shrink-0"
+                        title="Remove from saved"
+                      >
+                        <X className="w-4 h-4 text-muted-foreground hover:text-destructive transition-colors" />
+                      </button>
+                    </div>
                   ))}
               </div>
             ) : (
