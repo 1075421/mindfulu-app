@@ -36,6 +36,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <CrisisBanner />
       <Header />
       <main>
         <HeroSection />
