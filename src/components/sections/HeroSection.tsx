@@ -15,7 +15,7 @@ const fadeInUp = {
 
 export const HeroSection = () => {
   return (
-    <section id="home" className="wave-bg min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+    <section id="home" className="wave-bg min-h-screen flex items-center justify-center pt-28 relative overflow-hidden">
       {/* Animated Wave Background Shapes */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
