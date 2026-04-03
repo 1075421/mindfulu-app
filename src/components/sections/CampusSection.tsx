@@ -208,7 +208,7 @@ export const CampusSection = () => {
   };
 
   return (
-    <section id="campus" className="py-24 bg-background">
+    <section id="campus" className="py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -216,16 +216,16 @@ export const CampusSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <span className="section-badge">
             <GraduationCap className="w-4 h-4" />
             Campus Support
           </span>
-          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
             Mental Health on Campus
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Find your college's counseling center, emergency contacts, and office hours — all in one place.
           </p>
         </motion.div>
