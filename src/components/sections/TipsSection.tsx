@@ -56,7 +56,7 @@ const tipCategories = [
 
 export const TipsSection = () => {
   return (
-    <section id="tips" className="py-24 bg-secondary/30">
+    <section id="tips" className="py-16 sm:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -64,13 +64,13 @@ export const TipsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <span className="section-badge">Advice</span>
-          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
             Tips & Actionable Advice
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Practical strategies you can start using today to improve your mental well-being.
           </p>
         </motion.div>
@@ -81,14 +81,14 @@ export const TipsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         >
-          <div className="card-elevated p-6 bg-gradient-to-r from-gold/10 to-sage/10">
+          <div className="card-elevated p-4 sm:p-6 bg-gradient-to-r from-gold/10 to-sage/10">
             <div className="flex items-center gap-2 mb-4">
               <Zap className="w-5 h-5 text-gold" />
-              <h3 className="text-lg font-serif font-semibold">Quick Wins to Start Today</h3>
+              <h3 className="text-base sm:text-lg font-serif font-semibold">Quick Wins to Start Today</h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               {quickWins.map((win, index) => (
                 <div
                   key={index}
@@ -97,7 +97,7 @@ export const TipsSection = () => {
                   <div className="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
                     <span className="text-xs font-bold text-gold-light">✓</span>
                   </div>
-                  <p className="text-sm text-foreground">{win}</p>
+                  <p className="text-xs sm:text-sm text-foreground">{win}</p>
                 </div>
               ))}
             </div>
@@ -105,7 +105,7 @@ export const TipsSection = () => {
         </motion.div>
 
         {/* Tip Categories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
           {tipCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
@@ -113,22 +113,22 @@ export const TipsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 + categoryIndex * 0.1 }}
-              className="card-elevated p-6"
+              className="card-elevated p-4 sm:p-6"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/15 flex items-center justify-center">
-                  <category.icon className="w-5 h-5 text-sage-dark" />
+              <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-sage/15 flex items-center justify-center">
+                  <category.icon className="w-4 h-4 sm:w-5 sm:h-5 text-sage-dark" />
                 </div>
-                <h3 className="text-xl font-serif font-semibold">{category.title}</h3>
+                <h3 className="text-lg sm:text-xl font-serif font-semibold">{category.title}</h3>
               </div>
 
-              <ol className="space-y-3">
+              <ol className="space-y-2.5 sm:space-y-3">
                 {category.tips.map((tip, tipIndex) => (
-                  <li key={tipIndex} className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-sage/15 flex items-center justify-center text-xs font-semibold text-sage-dark">
+                  <li key={tipIndex} className="flex gap-2.5 sm:gap-3">
+                    <span className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sage/15 flex items-center justify-center text-[10px] sm:text-xs font-semibold text-sage-dark">
                       {tipIndex + 1}
                     </span>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{tip}</p>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{tip}</p>
                   </li>
                 ))}
               </ol>

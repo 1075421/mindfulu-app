@@ -264,7 +264,7 @@ export const CampusSection = () => {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mb-10"
         >
-          <h3 className="text-xl font-serif font-semibold text-center mb-6">
+          <h3 className="text-lg sm:text-xl font-serif font-semibold text-center mb-4 sm:mb-6">
             Find Your Campus Counseling Center
           </h3>
           <div className="flex flex-col sm:flex-row items-center gap-3 max-w-xl mx-auto">

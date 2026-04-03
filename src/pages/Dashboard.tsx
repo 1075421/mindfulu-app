@@ -380,7 +380,7 @@ const Dashboard = () => {
           className="mb-8"
         >
           <h3 className="text-xl font-serif font-semibold text-foreground mb-4">Site Analytics</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {statCards.map((stat, i) => (
               <Card key={stat.label} className="p-4 bg-card border-border">
                 <div className={`w-8 h-8 rounded-lg ${stat.color} flex items-center justify-center mb-3`}>

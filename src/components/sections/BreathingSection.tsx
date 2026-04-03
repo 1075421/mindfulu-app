@@ -62,23 +62,23 @@ export const BreathingSection = () => {
   };
 
   return (
-    <section id="breathing" className="py-24 bg-background">
+    <section id="breathing" className="py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <span className="section-badge">
             <Wind className="w-4 h-4" />
             Wellness Tool
           </span>
-          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
             Box Breathing Exercise
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             A simple technique used by Navy SEALs and therapists to calm anxiety and improve focus. 
             Follow the circle — 4 seconds each: inhale, hold, exhale, hold.
           </p>
@@ -91,18 +91,16 @@ export const BreathingSection = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="max-w-lg mx-auto"
         >
-          <div className="card-elevated p-8 md:p-12 flex flex-col items-center">
+          <div className="card-elevated p-6 sm:p-8 md:p-12 flex flex-col items-center">
             {/* Breathing circle */}
-            <div className="relative w-48 h-48 md:w-56 md:h-56 flex items-center justify-center mb-8">
-              {/* Outer ring */}
+            <div className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 flex items-center justify-center mb-6 sm:mb-8">
               <div className="absolute inset-0 rounded-full border-2 border-sage/20" />
               
-              {/* Animated circle */}
               <motion.div
                 className="rounded-full flex items-center justify-center"
                 style={{
-                  width: "80px",
-                  height: "80px",
+                  width: "70px",
+                  height: "70px",
                   background: `radial-gradient(circle, hsl(var(--sage-light) / 0.6) 0%, hsl(var(--sage) / 0.3) 100%)`,
                   boxShadow: isActive ? `0 0 60px hsl(var(--sage) / 0.3)` : `0 0 20px hsl(var(--sage) / 0.1)`,
                 }}
@@ -110,7 +108,6 @@ export const BreathingSection = () => {
                 transition={{ duration: 0.05, ease: "linear" }}
               />
 
-              {/* Phase label */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={isActive ? phase.label + phase.index : "ready"}
@@ -119,11 +116,11 @@ export const BreathingSection = () => {
                   exit={{ opacity: 0 }}
                   className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
                 >
-                  <span className="text-lg font-serif font-semibold text-foreground">
+                  <span className="text-base sm:text-lg font-serif font-semibold text-foreground">
                     {isActive ? phase.label : "Ready?"}
                   </span>
                   {isActive && (
-                    <span className="text-3xl font-serif font-bold text-sage-dark mt-1">
+                    <span className="text-2xl sm:text-3xl font-serif font-bold text-sage-dark mt-1">
                       {phase.remaining}
                     </span>
                   )}
@@ -156,7 +153,6 @@ export const BreathingSection = () => {
               )}
             </div>
 
-            {/* Cycle counter */}
             {cycles > 0 && (
               <motion.p
                 initial={{ opacity: 0 }}
