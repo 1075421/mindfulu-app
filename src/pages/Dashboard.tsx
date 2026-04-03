@@ -156,7 +156,7 @@ const Dashboard = () => {
         </motion.div>
 
         {/* Wellness Streaks */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-12">
           {[
             { label: "Current Streak", value: `${streaks.current} day${streaks.current !== 1 ? "s" : ""}`, icon: Flame, color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-300" },
             { label: "Longest Streak", value: `${streaks.longest} day${streaks.longest !== 1 ? "s" : ""}`, icon: Star, color: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300" },
