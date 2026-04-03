@@ -250,8 +250,8 @@ export const CampusSection = () => {
               <div className="w-12 h-12 mx-auto rounded-full bg-sage/15 flex items-center justify-center mb-4">
                 <feature.icon className="w-6 h-6 text-sage-dark" />
               </div>
-              <h3 className="font-serif font-semibold text-lg mb-2">{feature.title}</h3>
-              <p className="text-sm text-muted-foreground">{feature.description}</p>
+              <h3 className="font-serif font-semibold text-sm sm:text-lg mb-1 sm:mb-2">{feature.title}</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground hidden sm:block">{feature.description}</p>
             </motion.div>
           ))}
         </motion.div>
