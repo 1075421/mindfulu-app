@@ -151,7 +151,7 @@ const Dashboard = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl font-serif font-semibold text-foreground mb-2">Your Wellness Overview</h2>
+          <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-foreground mb-2">Your Wellness Overview</h2>
           <p className="text-muted-foreground mb-8">Track your mental wellness journey — moods, journal entries, and streaks.</p>
         </motion.div>
 
