@@ -67,7 +67,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-background">
+    <section id="contact" className="py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -76,18 +76,18 @@ export const ContactSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-center mb-16"
+            className="text-center mb-10 sm:mb-16"
           >
             <span className="section-badge">Connect</span>
-            <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+            <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
               Share Your Story
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground">
               Have questions, feedback, or want to share your experience? We'd love to hear from you.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
             {/* Left Column */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -95,26 +95,26 @@ export const ContactSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <h3 className="text-xl font-serif font-semibold mb-6">Why Reach Out?</h3>
-              <div className="space-y-4">
+              <h3 className="text-lg sm:text-xl font-serif font-semibold mb-4 sm:mb-6">Why Reach Out?</h3>
+              <div className="space-y-3 sm:space-y-4">
                 {reasons.map((reason) => (
                   <div
                     key={reason.title}
-                    className="flex gap-4 p-4 rounded-lg bg-secondary/50"
+                    className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg bg-secondary/50"
                   >
                     <div className="w-10 h-10 rounded-lg bg-sage/15 flex items-center justify-center flex-shrink-0">
                       <reason.icon className="w-5 h-5 text-sage-dark" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-foreground">{reason.title}</h4>
-                      <p className="text-sm text-muted-foreground">{reason.description}</p>
+                      <h4 className="font-semibold text-foreground text-sm sm:text-base">{reason.title}</h4>
+                      <p className="text-xs sm:text-sm text-muted-foreground">{reason.description}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Quick Prompts */}
-              <div className="mt-8">
+              <div className="mt-6 sm:mt-8">
                 <h4 className="text-sm font-medium text-foreground mb-3">
                   Not sure what to say? Try one of these:
                 </h4>
@@ -124,7 +124,7 @@ export const ContactSection = () => {
                       key={prompt}
                       type="button"
                       onClick={() => handlePromptClick(prompt)}
-                      className="px-3 py-1.5 text-sm rounded-full border border-sage/30 bg-sage/5 text-foreground hover:bg-sage/15 hover:border-sage/50 transition-all"
+                      className="px-3 py-1.5 text-xs sm:text-sm rounded-full border border-sage/30 bg-sage/5 text-foreground hover:bg-sage/15 hover:border-sage/50 transition-all"
                     >
                       {prompt}
                     </button>
@@ -132,8 +132,8 @@ export const ContactSection = () => {
                 </div>
               </div>
 
-              <div className="mt-8 p-4 bg-muted/50 rounded-lg border border-border">
-                <p className="text-sm text-muted-foreground">
+              <div className="mt-6 sm:mt-8 p-3 sm:p-4 bg-muted/50 rounded-lg border border-border">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   <strong>Note:</strong> This form is for general inquiries. For urgent mental health support, please contact the{" "}
                   <a href="tel:988" className="text-sage-dark hover:underline font-medium">
                     988 Lifeline
@@ -150,10 +150,10 @@ export const ContactSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               onSubmit={handleSubmit}
-              className="space-y-6"
+              className="space-y-5 sm:space-y-6"
             >
               {/* Anonymous Toggle */}
-              <div className="flex items-center justify-between p-4 rounded-lg bg-secondary/50 border border-border/50">
+              <div className="flex items-center justify-between p-3 sm:p-4 rounded-lg bg-secondary/50 border border-border/50">
                 <div className="flex items-center gap-3">
                   {isAnonymous ? (
                     <EyeOff className="w-5 h-5 text-sage-dark" />

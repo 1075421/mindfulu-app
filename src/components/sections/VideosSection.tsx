@@ -57,7 +57,7 @@ export const VideosSection = () => {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
   return (
-    <section id="videos" className="py-24 bg-background">
+    <section id="videos" className="py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -65,19 +65,19 @@ export const VideosSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <span className="section-badge">Learn</span>
-          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
             Important Videos to Watch
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Educational videos from experts on mental health, communication, and personal growth.
           </p>
         </motion.div>
 
         {/* Video Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {videos.map((video, index) => (
             <motion.div
               key={video.id}
@@ -106,14 +106,14 @@ export const VideosSection = () => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-foreground/20 group-hover:bg-foreground/30 transition-colors flex items-center justify-center">
-                      <div className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <Play className="w-6 h-6 text-primary-foreground ml-1" />
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Play className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground ml-0.5" />
                       </div>
                     </div>
-                    <div className="absolute bottom-3 right-3 px-2 py-1 bg-foreground/80 rounded text-xs text-background font-medium">
+                    <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 px-2 py-1 bg-foreground/80 rounded text-xs text-background font-medium">
                       {video.duration}
                     </div>
-                    <div className="absolute top-3 left-3 px-2 py-1 bg-sage/90 rounded text-xs text-primary-foreground font-medium">
+                    <div className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-1 bg-sage/90 rounded text-xs text-primary-foreground font-medium">
                       {video.category}
                     </div>
                   </>
@@ -121,9 +121,9 @@ export const VideosSection = () => {
               </div>
 
               {/* Content */}
-              <div className="p-5">
+              <div className="p-4 sm:p-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif font-semibold text-lg group-hover:text-sage-dark transition-colors line-clamp-2">
+                  <h3 className="font-serif font-semibold text-base sm:text-lg group-hover:text-sage-dark transition-colors line-clamp-2">
                     {video.title}
                   </h3>
                   {activeVideo === video.id && (
@@ -138,10 +138,10 @@ export const VideosSection = () => {
                     </button>
                   )}
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground line-clamp-2">
                   {video.description}
                 </p>
-                <p className="mt-3 text-xs text-sage-dark font-medium">
+                <p className="mt-2 sm:mt-3 text-xs text-sage-dark font-medium">
                   {video.channel}
                 </p>
               </div>

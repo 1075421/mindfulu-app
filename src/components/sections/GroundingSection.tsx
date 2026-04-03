@@ -51,23 +51,23 @@ export const GroundingSection = () => {
   const progress = isActive ? ((step.duration - timeLeft) / step.duration) * 100 : 0;
 
   return (
-    <section id="grounding" className="py-24 bg-secondary/30">
+    <section id="grounding" className="py-16 sm:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <span className="section-badge">
             <Eye className="w-4 h-4" />
             Grounding Tool
           </span>
-          <h2 className="mt-6 text-3xl md:text-4xl font-serif font-semibold">
+          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
             5-4-3-2-1 Grounding Exercise
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             A one-minute sensory exercise to bring you back to the present moment.
             Focus on each sense, one step at a time.
           </p>
@@ -80,9 +80,9 @@ export const GroundingSection = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="max-w-lg mx-auto"
         >
-          <div className="card-elevated p-8 md:p-12 flex flex-col items-center">
+          <div className="card-elevated p-6 sm:p-8 md:p-12 flex flex-col items-center">
             {/* Step indicators */}
-            <div className="flex items-center gap-2 mb-8">
+            <div className="flex items-center gap-1.5 sm:gap-2 mb-6 sm:mb-8">
               {STEPS.map((s, i) => {
                 const Icon = s.icon;
                 const isDone = completed || (isActive && i < currentStep);
@@ -90,7 +90,7 @@ export const GroundingSection = () => {
                 return (
                   <motion.div
                     key={i}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition-colors duration-300 ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition-colors duration-300 ${
                       isDone
                         ? "bg-primary border-primary text-primary-foreground"
                         : isCurrent
@@ -100,7 +100,7 @@ export const GroundingSection = () => {
                     animate={isCurrent ? { scale: [1, 1.1, 1] } : {}}
                     transition={{ duration: 1, repeat: Infinity }}
                   >
-                    {isDone ? <CheckCircle2 className="w-4 h-4" /> : <Icon className="w-4 h-4" />}
+                    {isDone ? <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                   </motion.div>
                 );
               })}
@@ -114,10 +114,10 @@ export const GroundingSection = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="text-center mb-8"
+                  className="text-center mb-6 sm:mb-8"
                 >
-                  <p className="text-5xl font-serif font-bold text-primary mb-2">5-4-3-2-1</p>
-                  <p className="text-muted-foreground">Tap start to begin the exercise</p>
+                  <p className="text-4xl sm:text-5xl font-serif font-bold text-primary mb-2">5-4-3-2-1</p>
+                  <p className="text-sm sm:text-base text-muted-foreground">Tap start to begin the exercise</p>
                 </motion.div>
               )}
 
@@ -128,20 +128,20 @@ export const GroundingSection = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4 }}
-                  className="text-center mb-8 w-full"
+                  className="text-center mb-6 sm:mb-8 w-full"
                 >
                   <motion.div
-                    className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 sm:mb-4"
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <step.icon className="w-8 h-8 text-primary" />
+                    <step.icon className="w-7 h-7 sm:w-8 sm:h-8 text-primary" />
                   </motion.div>
-                  <p className="text-4xl font-serif font-bold text-primary mb-1">{step.count}</p>
-                  <p className="text-lg font-serif font-semibold text-foreground mb-2">
+                  <p className="text-3xl sm:text-4xl font-serif font-bold text-primary mb-1">{step.count}</p>
+                  <p className="text-base sm:text-lg font-serif font-semibold text-foreground mb-2">
                     Things You Can {step.sense}
                   </p>
-                  <p className="text-muted-foreground text-sm mb-4">{step.prompt}</p>
+                  <p className="text-muted-foreground text-xs sm:text-sm mb-4">{step.prompt}</p>
 
                   {/* Timer bar */}
                   <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
@@ -161,20 +161,20 @@ export const GroundingSection = () => {
                   key="done"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="text-center mb-8"
+                  className="text-center mb-6 sm:mb-8"
                 >
                   <motion.div
-                    className="w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-4"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-3 sm:mb-4"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", damping: 10 }}
                   >
-                    <CheckCircle2 className="w-10 h-10 text-primary" />
+                    <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-primary" />
                   </motion.div>
-                  <p className="text-2xl font-serif font-semibold text-foreground mb-2">
+                  <p className="text-xl sm:text-2xl font-serif font-semibold text-foreground mb-2">
                     You're grounded ✨
                   </p>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-muted-foreground text-xs sm:text-sm">
                     Great job. Take a deep breath and carry this calm with you.
                   </p>
                 </motion.div>

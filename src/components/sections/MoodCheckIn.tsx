@@ -19,7 +19,7 @@ export const MoodCheckIn = () => {
   };
 
   return (
-    <section className="py-16 bg-background">
+    <section className="py-12 sm:py-16 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -32,14 +32,14 @@ export const MoodCheckIn = () => {
             <Heart className="w-4 h-4" />
             Daily Check-In
           </span>
-          <h2 className="mt-4 text-3xl md:text-4xl font-serif font-semibold text-foreground">
+          <h2 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold text-foreground">
             How are you feeling today?
           </h2>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-3 text-sm sm:text-base text-muted-foreground">
             Take a moment to check in with yourself. Your feelings are valid.
           </p>
 
-          <div className="mt-10 flex justify-center gap-4 md:gap-6">
+          <div className="mt-8 sm:mt-10 flex justify-center gap-2 sm:gap-4 md:gap-6">
             {moods.map((mood) => {
               const isSelected = todayMood?.mood === mood.value;
               return (
@@ -48,14 +48,14 @@ export const MoodCheckIn = () => {
                   whileHover={{ scale: 1.15 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleSelect(mood)}
-                  className={`flex flex-col items-center gap-2 p-3 md:p-4 rounded-2xl transition-colors ${
+                  className={`flex flex-col items-center gap-1.5 sm:gap-2 p-2 sm:p-3 md:p-4 rounded-2xl transition-colors ${
                     isSelected
                       ? "bg-primary/15 ring-2 ring-primary"
                       : "hover:bg-secondary"
                   }`}
                 >
-                  <span className="text-3xl md:text-4xl">{mood.emoji}</span>
-                  <span className={`text-xs md:text-sm font-medium ${
+                  <span className="text-2xl sm:text-3xl md:text-4xl">{mood.emoji}</span>
+                  <span className={`text-[10px] sm:text-xs md:text-sm font-medium ${
                     isSelected ? "text-primary" : "text-muted-foreground"
                   }`}>
                     {mood.label}

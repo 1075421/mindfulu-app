@@ -145,18 +145,18 @@ const Dashboard = () => {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-12 max-w-5xl">
+      <main className="container mx-auto px-4 py-6 sm:py-12 max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl font-serif font-semibold text-foreground mb-2">Your Wellness Overview</h2>
+          <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-foreground mb-2">Your Wellness Overview</h2>
           <p className="text-muted-foreground mb-8">Track your mental wellness journey — moods, journal entries, and streaks.</p>
         </motion.div>
 
         {/* Wellness Streaks */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-12">
           {[
             { label: "Current Streak", value: `${streaks.current} day${streaks.current !== 1 ? "s" : ""}`, icon: Flame, color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-300" },
             { label: "Longest Streak", value: `${streaks.longest} day${streaks.longest !== 1 ? "s" : ""}`, icon: Star, color: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300" },
@@ -380,7 +380,7 @@ const Dashboard = () => {
           className="mb-8"
         >
           <h3 className="text-xl font-serif font-semibold text-foreground mb-4">Site Analytics</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {statCards.map((stat, i) => (
               <Card key={stat.label} className="p-4 bg-card border-border">
                 <div className={`w-8 h-8 rounded-lg ${stat.color} flex items-center justify-center mb-3`}>
