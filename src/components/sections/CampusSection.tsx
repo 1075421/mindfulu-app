@@ -245,7 +245,7 @@ export const CampusSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 + index * 0.1 }}
-              className="text-center p-6 rounded-xl bg-secondary/50 border border-border/50 hover:border-sage/30 hover:bg-sage/5 transition-all"
+              className="text-center p-4 sm:p-6 rounded-xl bg-secondary/50 border border-border/50 hover:border-sage/30 hover:bg-sage/5 transition-all"
             >
               <div className="w-12 h-12 mx-auto rounded-full bg-sage/15 flex items-center justify-center mb-4">
                 <feature.icon className="w-6 h-6 text-sage-dark" />
