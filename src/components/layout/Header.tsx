@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Heart, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
-  { label: "Home", href: "#home", active: true },
+  { label: "Home", href: "#home" },
   { label: "Resources", href: "#resources" },
   { label: "Campus", href: "#campus" },
   { label: "Videos", href: "#videos" },
@@ -13,8 +13,32 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
+const sectionIds = navItems.map((item) => item.href.slice(1));
+
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { threshold: 0.3, rootMargin: "-80px 0px 0px 0px" }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <motion.header
@@ -40,7 +64,7 @@ export const Header = () => {
             {navItems.map((item) => (
               <Button
                 key={item.label}
-                variant={item.active ? "navActive" : "nav"}
+                variant={activeSection === item.href.slice(1) ? "navActive" : "nav"}
                 size="sm"
                 asChild
               >
@@ -77,7 +101,7 @@ export const Header = () => {
               {navItems.map((item) => (
                 <Button
                   key={item.label}
-                  variant={item.active ? "navActive" : "nav"}
+                  variant={activeSection === item.href.slice(1) ? "navActive" : "nav"}
                   className="justify-start h-11"
                   asChild
                   onClick={() => setMobileMenuOpen(false)}
