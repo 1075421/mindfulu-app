@@ -64,7 +64,7 @@ export const Header = () => {
             {navItems.map((item) => (
               <Button
                 key={item.label}
-                variant={item.active ? "navActive" : "nav"}
+                variant={activeSection === item.href.slice(1) ? "navActive" : "nav"}
                 size="sm"
                 asChild
               >
@@ -101,7 +101,7 @@ export const Header = () => {
               {navItems.map((item) => (
                 <Button
                   key={item.label}
-                  variant={item.active ? "navActive" : "nav"}
+                  variant={activeSection === item.href.slice(1) ? "navActive" : "nav"}
                   className="justify-start h-11"
                   asChild
                   onClick={() => setMobileMenuOpen(false)}
