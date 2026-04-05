@@ -1,17 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Heart, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
-  { label: "Home", href: "#home", active: true },
+  { label: "Home", href: "#home" },
   { label: "Resources", href: "#resources" },
   { label: "Campus", href: "#campus" },
   { label: "Videos", href: "#videos" },
   { label: "Tips", href: "#tips" },
   { label: "Contact", href: "#contact" },
 ];
+
+const sectionIds = navItems.map((item) => item.href.slice(1));
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
