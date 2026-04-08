@@ -1,4 +1,5 @@
 import { Heart, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const Footer = () => {
   return (
