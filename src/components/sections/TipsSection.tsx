@@ -111,7 +111,7 @@ export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
               <h3 className="text-base sm:text-lg font-serif font-semibold">Quick Wins to Start Today</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-              {quickWins.map((win, index) => (
+              {filteredQuickWins.map((win, index) => (
                 <div
                   key={index}
                   className="flex items-center gap-3 p-3 bg-background/60 rounded-lg"
@@ -128,7 +128,7 @@ export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
 
         {/* Tip Categories */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
-          {tipCategories.map((category, categoryIndex) => (
+          {filteredCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 20 }}
