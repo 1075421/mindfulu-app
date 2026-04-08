@@ -19,7 +19,7 @@ const pageVariants = {
 
 const pageTransition = {
   duration: 0.3,
-  ease: "easeInOut",
+  ease: "easeInOut" as const,
 };
 
 const AnimatedRoutes = () => {
