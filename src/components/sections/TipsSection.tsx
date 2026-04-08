@@ -54,7 +54,29 @@ const tipCategories = [
   },
 ];
 
-export const TipsSection = () => {
+interface TipsSectionProps {
+  searchQuery?: string;
+}
+
+export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
+  const query = searchQuery.toLowerCase().trim();
+
+  const filteredCategories = query
+    ? tipCategories
+        .map((cat) => ({
+          ...cat,
+          tips: cat.tips.filter((tip) =>
+            tip.toLowerCase().includes(query) ||
+            cat.title.toLowerCase().includes(query)
+          ),
+        }))
+        .filter((cat) => cat.tips.length > 0)
+    : tipCategories;
+
+  const filteredQuickWins = query
+    ? quickWins.filter((w) => w.toLowerCase().includes(query))
+    : quickWins;
+
   return (
     <section id="tips" className="py-16 sm:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
@@ -76,37 +98,39 @@ export const TipsSection = () => {
         </motion.div>
 
         {/* Quick Wins */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-8 sm:mb-12"
-        >
-          <div className="card-elevated p-4 sm:p-6 bg-gradient-to-r from-gold/10 to-sage/10">
-            <div className="flex items-center gap-2 mb-4">
-              <Zap className="w-5 h-5 text-gold" />
-              <h3 className="text-base sm:text-lg font-serif font-semibold">Quick Wins to Start Today</h3>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-              {quickWins.map((win, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-3 p-3 bg-background/60 rounded-lg"
-                >
-                  <div className="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
-                    <span className="text-xs font-bold text-gold-light">✓</span>
+        {filteredQuickWins.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mb-8 sm:mb-12"
+          >
+            <div className="card-elevated p-4 sm:p-6 bg-gradient-to-r from-gold/10 to-sage/10">
+              <div className="flex items-center gap-2 mb-4">
+                <Zap className="w-5 h-5 text-gold" />
+                <h3 className="text-base sm:text-lg font-serif font-semibold">Quick Wins to Start Today</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                {filteredQuickWins.map((win, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-3 p-3 bg-background/60 rounded-lg"
+                  >
+                    <div className="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                      <span className="text-xs font-bold text-gold-light">✓</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-foreground">{win}</p>
                   </div>
-                  <p className="text-xs sm:text-sm text-foreground">{win}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        )}
 
         {/* Tip Categories */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
-          {tipCategories.map((category, categoryIndex) => (
+          {filteredCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 20 }}
@@ -135,6 +159,12 @@ export const TipsSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {filteredCategories.length === 0 && filteredQuickWins.length === 0 && (
+          <p className="text-center text-muted-foreground mt-12">
+            No tips match your search.
+          </p>
+        )}
       </div>
     </section>
   );

@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { CrisisBanner } from "@/components/layout/CrisisBanner";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { SearchBar } from "@/components/SearchBar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { MoodCheckIn } from "@/components/sections/MoodCheckIn";
 import { ResourcesSection } from "@/components/sections/ResourcesSection";
@@ -16,6 +17,8 @@ import { JournalSection } from "@/components/sections/JournalSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
 const Index = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+
   useEffect(() => {
     trackPageView();
 
@@ -41,14 +44,17 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <div className="py-6 bg-background sticky top-[64px] z-30">
+          <SearchBar value={searchQuery} onChange={setSearchQuery} />
+        </div>
         <MoodCheckIn />
         <BreathingSection />
         <GroundingSection />
         <JournalSection />
-        <ResourcesSection />
+        <ResourcesSection searchQuery={searchQuery} />
         <CampusSection />
-        <VideosSection />
-        <TipsSection />
+        <VideosSection searchQuery={searchQuery} />
+        <TipsSection searchQuery={searchQuery} />
         <ContactSection />
       </main>
       <Footer />
