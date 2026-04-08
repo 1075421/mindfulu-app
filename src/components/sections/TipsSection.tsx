@@ -159,6 +159,12 @@ export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
             </motion.div>
           ))}
         </div>
+
+        {filteredCategories.length === 0 && filteredQuickWins.length === 0 && (
+          <p className="text-center text-muted-foreground mt-12">
+            No tips match your search.
+          </p>
+        )}
       </div>
     </section>
   );
