@@ -6,7 +6,11 @@ import { ResourceTagFilter } from "@/components/resources/ResourceTagFilter";
 import { resourceCategories, ALL_TAGS } from "@/components/resources/resourceData";
 import { useSavedResources } from "@/hooks/use-saved-resources";
 
-export const ResourcesSection = () => {
+interface ResourcesSectionProps {
+  searchQuery?: string;
+}
+
+export const ResourcesSection = ({ searchQuery = "" }: ResourcesSectionProps) => {
   const [activeTags, setActiveTags] = useState<string[]>([]);
   const { isSaved, toggle } = useSavedResources();
 
@@ -16,16 +20,21 @@ export const ResourcesSection = () => {
     );
   };
 
-  const filteredCategories = activeTags.length === 0
-    ? resourceCategories
-    : resourceCategories
-        .map((cat) => ({
-          ...cat,
-          resources: cat.resources.filter((r) =>
-            r.tags?.some((t) => activeTags.includes(t))
-          ),
-        }))
-        .filter((cat) => cat.resources.length > 0);
+  const query = searchQuery.toLowerCase().trim();
+
+  const filteredCategories = resourceCategories
+    .map((cat) => ({
+      ...cat,
+      resources: cat.resources.filter((r) => {
+        const matchesTag = activeTags.length === 0 || r.tags?.some((t) => activeTags.includes(t));
+        const matchesSearch = !query ||
+          r.name.toLowerCase().includes(query) ||
+          r.description.toLowerCase().includes(query) ||
+          r.tags?.some((t) => t.toLowerCase().includes(query));
+        return matchesTag && matchesSearch;
+      }),
+    }))
+    .filter((cat) => cat.resources.length > 0);
 
   return (
     <section id="resources" className="py-24 bg-secondary/30">

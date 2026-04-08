@@ -54,7 +54,29 @@ const tipCategories = [
   },
 ];
 
-export const TipsSection = () => {
+interface TipsSectionProps {
+  searchQuery?: string;
+}
+
+export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
+  const query = searchQuery.toLowerCase().trim();
+
+  const filteredCategories = query
+    ? tipCategories
+        .map((cat) => ({
+          ...cat,
+          tips: cat.tips.filter((tip) =>
+            tip.toLowerCase().includes(query) ||
+            cat.title.toLowerCase().includes(query)
+          ),
+        }))
+        .filter((cat) => cat.tips.length > 0)
+    : tipCategories;
+
+  const filteredQuickWins = query
+    ? quickWins.filter((w) => w.toLowerCase().includes(query))
+    : quickWins;
+
   return (
     <section id="tips" className="py-16 sm:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">

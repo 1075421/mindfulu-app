@@ -53,8 +53,23 @@ const videos = [
   },
 ];
 
-export const VideosSection = () => {
+interface VideosSectionProps {
+  searchQuery?: string;
+}
+
+export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+
+  const query = searchQuery.toLowerCase().trim();
+  const filteredVideos = query
+    ? videos.filter(
+        (v) =>
+          v.title.toLowerCase().includes(query) ||
+          v.description.toLowerCase().includes(query) ||
+          v.category.toLowerCase().includes(query) ||
+          v.channel.toLowerCase().includes(query)
+      )
+    : videos;
 
   return (
     <section id="videos" className="py-16 sm:py-24 bg-background">
@@ -78,7 +93,7 @@ export const VideosSection = () => {
 
         {/* Video Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {videos.map((video, index) => (
+          {filteredVideos.map((video, index) => (
             <motion.div
               key={video.id}
               initial={{ opacity: 0, y: 20 }}
@@ -147,6 +162,11 @@ export const VideosSection = () => {
               </div>
             </motion.div>
           ))}
+          {filteredVideos.length === 0 && (
+            <p className="col-span-full text-center text-muted-foreground py-8">
+              No videos match your search.
+            </p>
+          )}
         </div>
       </div>
     </section>
