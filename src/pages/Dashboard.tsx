@@ -327,9 +327,9 @@ const Dashboard = () => {
               <Bookmark className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-serif font-semibold text-foreground">Saved Resources</h3>
               {savedResources.length > 0 && (
-                <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-medium">
-                  {savedResources.length} saved
-                </span>
+                <Link to="/saved" className="ml-auto text-xs text-primary hover:underline font-medium">
+                  View all →
+                </Link>
               )}
             </div>
             {savedResources.length > 0 ? (

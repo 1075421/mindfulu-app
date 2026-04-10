@@ -7,6 +7,7 @@ import { ThemeProvider } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
 import Dashboard from "./pages/Dashboard";
+import SavedResources from "./pages/SavedResources";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ const AnimatedRoutes = () => {
         <Routes location={location}>
           <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/saved" element={<SavedResources />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
