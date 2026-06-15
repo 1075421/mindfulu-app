@@ -36,6 +36,9 @@ export const Footer = () => {
             <Link to="/saved" className="text-muted-foreground hover:text-foreground transition-colors">
               Saved
             </Link>
+            <Link to="/community" className="text-muted-foreground hover:text-foreground transition-colors">
+              Community
+            </Link>
           </nav>
 
           {/* Copyright */}

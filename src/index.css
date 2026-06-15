@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
 
 html {
   scroll-behavior: smooth;
@@ -226,4 +226,33 @@ html {
   .delay-300 { animation-delay: 300ms; }
   .delay-400 { animation-delay: 400ms; }
   .delay-500 { animation-delay: 500ms; }
+}
+
+/* Accessibility preferences */
+html[data-text-size="sm"]   { font-size: 14px; }
+html[data-text-size="base"] { font-size: 16px; }
+html[data-text-size="lg"]   { font-size: 18px; }
+html[data-text-size="xl"]   { font-size: 20px; }
+
+html[data-readable-font="true"] body,
+html[data-readable-font="true"] p,
+html[data-readable-font="true"] span,
+html[data-readable-font="true"] a,
+html[data-readable-font="true"] li,
+html[data-readable-font="true"] button,
+html[data-readable-font="true"] input,
+html[data-readable-font="true"] textarea,
+html[data-readable-font="true"] label {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif !important;
+  letter-spacing: 0.02em;
+  word-spacing: 0.05em;
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
 }
