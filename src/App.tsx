@@ -8,7 +8,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
 import Dashboard from "./pages/Dashboard";
 import SavedResources from "./pages/SavedResources";
+import Community from "./pages/Community";
 import NotFound from "./pages/NotFound";
+import { AccessibilityProvider } from "./hooks/use-accessibility";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +42,7 @@ const AnimatedRoutes = () => {
           <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/saved" element={<SavedResources />} />
+          <Route path="/community" element={<Community />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
@@ -49,15 +52,17 @@ const AnimatedRoutes = () => {
 
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <AnimatedRoutes />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <AccessibilityProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <AnimatedRoutes />
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </AccessibilityProvider>
   </ThemeProvider>
 );
 
