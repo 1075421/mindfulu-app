@@ -1,5 +1,6 @@
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Brain, Sparkles, BookOpen, ExternalLink, Lightbulb } from "lucide-react";
+import { Brain, Sparkles, BookOpen, ExternalLink, Lightbulb, Search } from "lucide-react";
 
 type Resource = { name: string; description: string; url: string };
 type Category = { title: string; icon: typeof Brain; blurb: string; guidance: string; resources: Resource[] };
