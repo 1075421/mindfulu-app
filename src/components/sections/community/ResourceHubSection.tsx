@@ -85,14 +85,20 @@ export const ResourceHubSection = () => {
   const filteredCategories = useMemo(() => {
     if (!query) return categories;
     return categories
-      .map((cat) => ({
-        ...cat,
-        resources: cat.resources.filter(
-          (r) =>
-            r.name.toLowerCase().includes(query) ||
-            r.description.toLowerCase().includes(query)
-        ),
-      }))
+      .map((cat) => {
+        const categoryMatches =
+          cat.title.toLowerCase().includes(query) ||
+          cat.blurb.toLowerCase().includes(query) ||
+          cat.guidance.toLowerCase().includes(query);
+        const resources = categoryMatches
+          ? cat.resources
+          : cat.resources.filter(
+              (r) =>
+                r.name.toLowerCase().includes(query) ||
+                r.description.toLowerCase().includes(query)
+            );
+        return { ...cat, resources };
+      })
       .filter((cat) => cat.resources.length > 0);
   }, [query]);
 
