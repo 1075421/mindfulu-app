@@ -78,6 +78,26 @@ const categories: Category[] = [
 ];
 
 export const ResourceHubSection = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const query = searchQuery.trim().toLowerCase();
+
+  const filteredCategories = useMemo(() => {
+    if (!query) return categories;
+    return categories
+      .map((cat) => ({
+        ...cat,
+        resources: cat.resources.filter(
+          (r) =>
+            r.name.toLowerCase().includes(query) ||
+            r.description.toLowerCase().includes(query)
+        ),
+      }))
+      .filter((cat) => cat.resources.length > 0);
+  }, [query]);
+
+  const hasResults = filteredCategories.length > 0;
+
   return (
     <section id="resource-hub" className="py-20 bg-secondary/30">
       <div className="container mx-auto px-4">
@@ -98,8 +118,32 @@ export const ResourceHubSection = () => {
           </p>
         </motion.div>
 
+        <div className="max-w-xl mx-auto mb-10">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search resources by keyword..."
+              className="w-full pl-10 pr-10 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sage/50 focus:border-sage/50 transition-all"
+              aria-label="Search community resources"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                aria-label="Clear search"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {categories.map((cat, i) => (
+          {filteredCategories.map((cat, i) => (
             <motion.article
               key={cat.title}
               initial={{ opacity: 0, y: 20 }}
@@ -145,6 +189,14 @@ export const ResourceHubSection = () => {
             </motion.article>
           ))}
         </div>
+
+        {!hasResults && (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">
+              No resources match "<strong className="text-foreground">{searchQuery}</strong>". Try a different keyword.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
