@@ -1,14 +1,15 @@
 import { motion } from "framer-motion";
-import { Brain, Sparkles, BookOpen, ExternalLink } from "lucide-react";
+import { Brain, Sparkles, BookOpen, ExternalLink, Lightbulb } from "lucide-react";
 
 type Resource = { name: string; description: string; url: string };
-type Category = { title: string; icon: typeof Brain; blurb: string; resources: Resource[] };
+type Category = { title: string; icon: typeof Brain; blurb: string; guidance: string; resources: Resource[] };
 
 const categories: Category[] = [
   {
     title: "Mental Health Support for Students",
     icon: Brain,
     blurb: "Trusted organizations that focus on young adult and college mental health.",
+    guidance: "Start with JED for campus-focused tools, Active Minds for peer-led events, or the Steve Fund for culturally specific support.",
     resources: [
       {
         name: "The JED Foundation",
@@ -31,6 +32,7 @@ const categories: Category[] = [
     title: "Neurodiversity & Autism Support",
     icon: Sparkles,
     blurb: "Resources written by and for neurodivergent students and allies.",
+    guidance: "Understood.org covers ADHD and dyslexia; ASAN is autistic-led advocacy; Embrace Autism offers research-based self-exploration.",
     resources: [
       {
         name: "Autistic Self Advocacy Network",
@@ -53,6 +55,7 @@ const categories: Category[] = [
     title: "Stress, Anxiety & Academic Pressure",
     icon: BookOpen,
     blurb: "Help for the everyday weight of deadlines, exams, and burnout.",
+    guidance: "Try the UNC Learning Center for study skills, ADAA for anxiety information, and GGIE for quick, research-backed wellbeing practices.",
     resources: [
       {
         name: "Anxiety & Depression Association of America",
@@ -111,7 +114,7 @@ export const ResourceHubSection = () => {
                 <h3 className="text-lg font-serif font-semibold leading-tight">{cat.title}</h3>
               </div>
               <p className="text-sm text-muted-foreground mb-5">{cat.blurb}</p>
-              <ul className="space-y-3 mt-auto">
+              <ul className="space-y-3">
                 {cat.resources.map((r) => (
                   <li
                     key={r.name}
@@ -134,6 +137,10 @@ export const ResourceHubSection = () => {
                   </li>
                 ))}
               </ul>
+              <div className="mt-auto pt-5 flex items-start gap-2 text-sm text-muted-foreground">
+                <Lightbulb className="w-4 h-4 text-sage-dark flex-shrink-0 mt-0.5" />
+                <p>{cat.guidance}</p>
+              </div>
             </motion.article>
           ))}
         </div>
