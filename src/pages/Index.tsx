@@ -42,6 +42,14 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>MindfulU — Student Wellness, Mental Health & Community Resources</title>
+        <meta name="description" content="Guided practices, mental health resources, neurodiversity support, and a peer community — built for students." />
+        <link rel="canonical" href="https://calm-inner-light.lovable.app/" />
+        <meta property="og:title" content="MindfulU — Student Wellness & Mental Health Resources" />
+        <meta property="og:description" content="Guided practices, mental health resources, neurodiversity support, and a peer community — built for students." />
+        <meta property="og:url" content="https://calm-inner-light.lovable.app/" />
+      </Helmet>
       <CrisisBanner />
       <Header />
       <main>

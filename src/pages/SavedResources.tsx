@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, Bookmark, ExternalLink, Search, X, SlidersHorizontal,
@@ -53,6 +54,14 @@ const SavedResources = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Saved Resources — MindfulU</title>
+        <meta name="description" content="Your bookmarked mental health and wellness resources, searchable and filterable in one place." />
+        <link rel="canonical" href="https://calm-inner-light.lovable.app/saved" />
+        <meta property="og:title" content="Saved Resources — MindfulU" />
+        <meta property="og:description" content="Your bookmarked wellness resources, all in one place." />
+        <meta property="og:url" content="https://calm-inner-light.lovable.app/saved" />
+      </Helmet>
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center gap-4">
           <Link
@@ -149,7 +158,10 @@ const SavedResources = () => {
 
               <div className="ml-auto flex items-center gap-1.5">
                 <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground" />
+                <label htmlFor="saved-sort" className="sr-only">Sort saved resources</label>
                 <select
+                  id="saved-sort"
+                  aria-label="Sort saved resources"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortOption)}
                   className="text-xs bg-transparent text-muted-foreground border-none outline-none cursor-pointer"
