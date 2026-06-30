@@ -147,6 +147,7 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
                         e.stopPropagation();
                         setActiveVideo(null);
                       }}
+                      aria-label="Close video"
                       className="ml-2 p-1 rounded-full hover:bg-muted transition-colors"
                     >
                       <X className="w-4 h-4 text-muted-foreground" />

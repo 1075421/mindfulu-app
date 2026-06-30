@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/layout/Header";
 import { CrisisBanner } from "@/components/layout/CrisisBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -15,6 +16,7 @@ import { BreathingSection } from "@/components/sections/BreathingSection";
 import { GroundingSection } from "@/components/sections/GroundingSection";
 import { JournalSection } from "@/components/sections/JournalSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
+
 
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,6 +42,14 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>MindfulU — Student Wellness, Mental Health & Community Resources</title>
+        <meta name="description" content="Guided practices, mental health resources, neurodiversity support, and a peer community — built for students." />
+        <link rel="canonical" href="https://calm-inner-light.lovable.app/" />
+        <meta property="og:title" content="MindfulU — Student Wellness & Mental Health Resources" />
+        <meta property="og:description" content="Guided practices, mental health resources, neurodiversity support, and a peer community — built for students." />
+        <meta property="og:url" content="https://calm-inner-light.lovable.app/" />
+      </Helmet>
       <CrisisBanner />
       <Header />
       <main>
