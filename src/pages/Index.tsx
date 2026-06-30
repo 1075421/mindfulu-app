@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/layout/Header";
 import { CrisisBanner } from "@/components/layout/CrisisBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -15,6 +16,7 @@ import { BreathingSection } from "@/components/sections/BreathingSection";
 import { GroundingSection } from "@/components/sections/GroundingSection";
 import { JournalSection } from "@/components/sections/JournalSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
+
 
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
