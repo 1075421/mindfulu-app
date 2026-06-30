@@ -206,6 +206,7 @@ const SavedResources = () => {
                             toggle(resource.name, resource.url, resource.category)
                           }
                           className="p-1.5 rounded-md hover:bg-destructive/10 transition-colors flex-shrink-0"
+                          aria-label={`Remove ${resource.name} from saved`}
                           title="Remove from saved"
                         >
                           <Trash2 className="w-4 h-4 text-muted-foreground hover:text-destructive transition-colors" />
