@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { getMoodEntries, getWeekMoods, type MoodEntry } from "@/hooks/use-mood";
 import { useSavedResources } from "@/hooks/use-saved-resources";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import GSCPerformancePanel from "@/components/GSCPerformancePanel";
 
 const JOURNAL_KEY = "mindfulu-journal";
 
@@ -402,8 +403,10 @@ const Dashboard = () => {
           </div>
         </motion.div>
 
+        <GSCPerformancePanel />
+
         <p className="text-xs text-muted-foreground text-center mt-8">
-          All data is stored locally in your browser for privacy. Nothing leaves your device.
+          Wellness data stays in your browser. Search performance is fetched securely from Google Search Console.
         </p>
       </main>
     </div>
