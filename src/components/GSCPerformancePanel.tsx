@@ -1,0 +1,254 @@
+import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { MousePointerClick, Eye, TrendingUp, RefreshCw, AlertCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Row {
+  keys: string[];
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface Site {
+  siteUrl: string;
+  permissionLevel?: string;
+}
+
+const STORAGE_KEY = "mindfulu-gsc-site";
+
+const GSCPerformancePanel = () => {
+  const [sites, setSites] = useState<Site[]>([]);
+  const [siteUrl, setSiteUrl] = useState<string>(() => localStorage.getItem(STORAGE_KEY) || "");
+  const [days, setDays] = useState<number>(28);
+  const [rows, setRows] = useState<Row[]>([]);
+  const [topQueries, setTopQueries] = useState<Row[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadSites = async () => {
+    setError(null);
+    const { data, error } = await supabase.functions.invoke("gsc-performance", {
+      body: { action: "sites" },
+    });
+    if (error) { setError(error.message); return; }
+    const entries: Site[] = data?.siteEntry ?? [];
+    setSites(entries);
+    if (!siteUrl && entries.length) {
+      const first = entries[0].siteUrl;
+      setSiteUrl(first);
+      localStorage.setItem(STORAGE_KEY, first);
+    }
+  };
+
+  const loadData = async () => {
+    if (!siteUrl) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const [byDate, byQuery] = await Promise.all([
+        supabase.functions.invoke("gsc-performance", {
+          body: { siteUrl, days, dimensions: ["date"] },
+        }),
+        supabase.functions.invoke("gsc-performance", {
+          body: { siteUrl, days, dimensions: ["query"], rowLimit: 10 },
+        }),
+      ]);
+      if (byDate.error) throw new Error(byDate.error.message);
+      if (byQuery.error) throw new Error(byQuery.error.message);
+      setRows(byDate.data?.rows ?? []);
+      setTopQueries((byQuery.data?.rows ?? []).slice(0, 10));
+    } catch (e: any) {
+      setError(e.message || "Failed to load Search Console data.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { loadSites(); }, []);
+  useEffect(() => { if (siteUrl) loadData(); /* eslint-disable-next-line */ }, [siteUrl, days]);
+
+  const totals = useMemo(() => {
+    return rows.reduce(
+      (acc, r) => ({
+        clicks: acc.clicks + r.clicks,
+        impressions: acc.impressions + r.impressions,
+      }),
+      { clicks: 0, impressions: 0 },
+    );
+  }, [rows]);
+
+  const avgCtr = totals.impressions ? (totals.clicks / totals.impressions) * 100 : 0;
+
+  const chartData = rows.map((r) => ({
+    date: r.keys[0],
+    clicks: r.clicks,
+    impressions: r.impressions,
+  }));
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="mb-8"
+    >
+      <Card className="p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-xl font-serif font-bold text-foreground">Search Performance</h2>
+            <p className="text-sm text-muted-foreground">Google Search Console — clicks & impressions</p>
+          </div>
+          <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+            <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
+            Refresh
+          </Button>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 mb-6">
+          <div>
+            <Label htmlFor="gsc-site" className="text-xs">Site</Label>
+            {sites.length > 0 ? (
+              <Select
+                value={siteUrl}
+                onValueChange={(v) => { setSiteUrl(v); localStorage.setItem(STORAGE_KEY, v); }}
+              >
+                <SelectTrigger id="gsc-site"><SelectValue placeholder="Select a site" /></SelectTrigger>
+                <SelectContent>
+                  {sites.map((s) => (
+                    <SelectItem key={s.siteUrl} value={s.siteUrl}>{s.siteUrl}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <Input
+                id="gsc-site"
+                value={siteUrl}
+                placeholder="https://example.com/"
+                onChange={(e) => setSiteUrl(e.target.value)}
+                onBlur={() => localStorage.setItem(STORAGE_KEY, siteUrl)}
+              />
+            )}
+          </div>
+          <div>
+            <Label htmlFor="gsc-range" className="text-xs">Range</Label>
+            <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
+              <SelectTrigger id="gsc-range"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="7">Last 7 days</SelectItem>
+                <SelectItem value="28">Last 28 days</SelectItem>
+                <SelectItem value="90">Last 90 days</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {error && (
+          <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <div>
+              <p className="font-medium">Couldn't load Search Console data.</p>
+              <p className="text-xs opacity-80 mt-1">{error}</p>
+              <p className="text-xs opacity-80 mt-1">
+                Make sure the site is verified in your Google Search Console account.
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-3 gap-3 mb-6">
+          <Card className="p-4">
+            <MousePointerClick className="w-4 h-4 text-primary mb-2" />
+            <p className="text-2xl font-serif font-bold">{totals.clicks.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">Clicks</p>
+          </Card>
+          <Card className="p-4">
+            <Eye className="w-4 h-4 text-primary mb-2" />
+            <p className="text-2xl font-serif font-bold">{totals.impressions.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">Impressions</p>
+          </Card>
+          <Card className="p-4">
+            <TrendingUp className="w-4 h-4 text-primary mb-2" />
+            <p className="text-2xl font-serif font-bold">{avgCtr.toFixed(2)}%</p>
+            <p className="text-xs text-muted-foreground">Avg CTR</p>
+          </Card>
+        </div>
+
+        <div className="h-64 w-full mb-6">
+          {chartData.length > 0 ? (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData}>
+                <defs>
+                  <linearGradient id="gClicks" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                  </linearGradient>
+                  <linearGradient id="gImps" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="hsl(var(--muted-foreground))" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="hsl(var(--muted-foreground))" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="left" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    background: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: 8,
+                    fontSize: 12,
+                  }}
+                />
+                <Area yAxisId="right" type="monotone" dataKey="impressions" stroke="hsl(var(--muted-foreground))" fill="url(#gImps)" />
+                <Area yAxisId="left" type="monotone" dataKey="clicks" stroke="hsl(var(--primary))" fill="url(#gClicks)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
+              {loading ? "Loading…" : "No data yet for this range."}
+            </div>
+          )}
+        </div>
+
+        {topQueries.length > 0 && (
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-3">Top queries</h3>
+            <div className="overflow-hidden rounded-lg border border-border">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/50 text-xs text-muted-foreground">
+                  <tr>
+                    <th className="text-left p-2 font-medium">Query</th>
+                    <th className="text-right p-2 font-medium">Clicks</th>
+                    <th className="text-right p-2 font-medium">Impr.</th>
+                    <th className="text-right p-2 font-medium">CTR</th>
+                    <th className="text-right p-2 font-medium">Pos.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {topQueries.map((q) => (
+                    <tr key={q.keys[0]} className="border-t border-border">
+                      <td className="p-2 truncate max-w-[200px]">{q.keys[0]}</td>
+                      <td className="p-2 text-right">{q.clicks}</td>
+                      <td className="p-2 text-right">{q.impressions}</td>
+                      <td className="p-2 text-right">{(q.ctr * 100).toFixed(1)}%</td>
+                      <td className="p-2 text-right">{q.position.toFixed(1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </Card>
+    </motion.div>
+  );
+};
+
+export default GSCPerformancePanel;
