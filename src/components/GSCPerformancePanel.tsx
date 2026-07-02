@@ -165,7 +165,7 @@ const GSCPerformancePanel = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
           <Card className="p-4">
             <MousePointerClick className="w-4 h-4 text-primary mb-2" />
             <p className="text-2xl font-serif font-bold">{totals.clicks.toLocaleString()}</p>
@@ -180,6 +180,11 @@ const GSCPerformancePanel = () => {
             <TrendingUp className="w-4 h-4 text-primary mb-2" />
             <p className="text-2xl font-serif font-bold">{avgCtr.toFixed(2)}%</p>
             <p className="text-xs text-muted-foreground">Avg CTR</p>
+          </Card>
+          <Card className="p-4">
+            <ArrowUpDown className="w-4 h-4 text-primary mb-2" />
+            <p className="text-2xl font-serif font-bold">{avgPosition ? avgPosition.toFixed(1) : "—"}</p>
+            <p className="text-xs text-muted-foreground">Avg Position</p>
           </Card>
         </div>
 
