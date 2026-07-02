@@ -80,17 +80,20 @@ const GSCPerformancePanel = () => {
       (acc, r) => ({
         clicks: acc.clicks + r.clicks,
         impressions: acc.impressions + r.impressions,
+        positionWeighted: acc.positionWeighted + (r.position || 0) * r.impressions,
       }),
-      { clicks: 0, impressions: 0 },
+      { clicks: 0, impressions: 0, positionWeighted: 0 },
     );
   }, [rows]);
 
   const avgCtr = totals.impressions ? (totals.clicks / totals.impressions) * 100 : 0;
+  const avgPosition = totals.impressions ? totals.positionWeighted / totals.impressions : 0;
 
   const chartData = rows.map((r) => ({
     date: r.keys[0],
     clicks: r.clicks,
     impressions: r.impressions,
+    position: r.position ? Number(r.position.toFixed(2)) : null,
   }));
 
   return (
