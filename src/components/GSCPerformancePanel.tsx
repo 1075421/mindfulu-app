@@ -191,7 +191,7 @@ const GSCPerformancePanel = () => {
         <div className="h-64 w-full mb-6">
           {chartData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData}>
+              <ComposedChart data={chartData}>
                 <defs>
                   <linearGradient id="gClicks" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
@@ -206,6 +206,7 @@ const GSCPerformancePanel = () => {
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
                 <YAxis yAxisId="left" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
                 <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="pos" orientation="right" reversed domain={[1, "dataMax + 5"]} hide />
                 <Tooltip
                   contentStyle={{
                     background: "hsl(var(--card))",
@@ -213,10 +214,15 @@ const GSCPerformancePanel = () => {
                     borderRadius: 8,
                     fontSize: 12,
                   }}
+                  formatter={(value: any, name: string) =>
+                    name === "position" ? [Number(value).toFixed(1), "Avg position"] : [value, name]
+                  }
                 />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Area yAxisId="right" type="monotone" dataKey="impressions" stroke="hsl(var(--muted-foreground))" fill="url(#gImps)" />
                 <Area yAxisId="left" type="monotone" dataKey="clicks" stroke="hsl(var(--primary))" fill="url(#gClicks)" />
-              </AreaChart>
+                <Line yAxisId="pos" type="monotone" dataKey="position" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} connectNulls />
+              </ComposedChart>
             </ResponsiveContainer>
           ) : (
             <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
