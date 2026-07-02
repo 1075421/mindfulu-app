@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { MousePointerClick, Eye, TrendingUp, RefreshCw, AlertCircle } from "lucide-react";
+import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
+import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Row {
@@ -80,17 +80,20 @@ const GSCPerformancePanel = () => {
       (acc, r) => ({
         clicks: acc.clicks + r.clicks,
         impressions: acc.impressions + r.impressions,
+        positionWeighted: acc.positionWeighted + (r.position || 0) * r.impressions,
       }),
-      { clicks: 0, impressions: 0 },
+      { clicks: 0, impressions: 0, positionWeighted: 0 },
     );
   }, [rows]);
 
   const avgCtr = totals.impressions ? (totals.clicks / totals.impressions) * 100 : 0;
+  const avgPosition = totals.impressions ? totals.positionWeighted / totals.impressions : 0;
 
   const chartData = rows.map((r) => ({
     date: r.keys[0],
     clicks: r.clicks,
     impressions: r.impressions,
+    position: r.position ? Number(r.position.toFixed(2)) : null,
   }));
 
   return (
@@ -162,7 +165,7 @@ const GSCPerformancePanel = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
           <Card className="p-4">
             <MousePointerClick className="w-4 h-4 text-primary mb-2" />
             <p className="text-2xl font-serif font-bold">{totals.clicks.toLocaleString()}</p>
@@ -178,12 +181,17 @@ const GSCPerformancePanel = () => {
             <p className="text-2xl font-serif font-bold">{avgCtr.toFixed(2)}%</p>
             <p className="text-xs text-muted-foreground">Avg CTR</p>
           </Card>
+          <Card className="p-4">
+            <ArrowUpDown className="w-4 h-4 text-primary mb-2" />
+            <p className="text-2xl font-serif font-bold">{avgPosition ? avgPosition.toFixed(1) : "—"}</p>
+            <p className="text-xs text-muted-foreground">Avg Position</p>
+          </Card>
         </div>
 
         <div className="h-64 w-full mb-6">
           {chartData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData}>
+              <ComposedChart data={chartData}>
                 <defs>
                   <linearGradient id="gClicks" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
@@ -198,6 +206,7 @@ const GSCPerformancePanel = () => {
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
                 <YAxis yAxisId="left" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
                 <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="pos" orientation="right" reversed domain={[1, "dataMax + 5"]} hide />
                 <Tooltip
                   contentStyle={{
                     background: "hsl(var(--card))",
@@ -205,10 +214,15 @@ const GSCPerformancePanel = () => {
                     borderRadius: 8,
                     fontSize: 12,
                   }}
+                  formatter={(value: any, name: string) =>
+                    name === "position" ? [Number(value).toFixed(1), "Avg position"] : [value, name]
+                  }
                 />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Area yAxisId="right" type="monotone" dataKey="impressions" stroke="hsl(var(--muted-foreground))" fill="url(#gImps)" />
                 <Area yAxisId="left" type="monotone" dataKey="clicks" stroke="hsl(var(--primary))" fill="url(#gClicks)" />
-              </AreaChart>
+                <Line yAxisId="pos" type="monotone" dataKey="position" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} connectNulls />
+              </ComposedChart>
             </ResponsiveContainer>
           ) : (
             <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
