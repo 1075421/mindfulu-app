@@ -33,14 +33,24 @@ const GSCPerformancePanel = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [sitesError, setSitesError] = useState<string | null>(null);
+
   const loadSites = async () => {
     setError(null);
+    setSitesError(null);
     const { data, error } = await supabase.functions.invoke("gsc-performance", {
       body: { action: "sites" },
     });
-    if (error) { setError(error.message); return; }
+    if (error) {
+      setSitesError(error.message);
+      return;
+    }
     const entries: Site[] = data?.siteEntry ?? [];
     setSites(entries);
+    if (!entries.length) {
+      setSitesError("No verified sites found in this Google Search Console account.");
+      return;
+    }
     if (!siteUrl && entries.length) {
       const first = entries[0].siteUrl;
       setSiteUrl(first);
@@ -152,6 +162,19 @@ const GSCPerformancePanel = () => {
           </div>
         </div>
 
+        {sitesError && !sites.length && (
+          <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <div>
+              <p className="font-medium">No Search Console sites connected.</p>
+              <p className="text-xs opacity-80 mt-1">{sitesError}</p>
+              <p className="text-xs opacity-80 mt-1">
+                Verify a site in Google Search Console, then refresh.
+              </p>
+            </div>
+          </div>
+        )}
+
         {error && (
           <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
@@ -159,7 +182,7 @@ const GSCPerformancePanel = () => {
               <p className="font-medium">Couldn't load Search Console data.</p>
               <p className="text-xs opacity-80 mt-1">{error}</p>
               <p className="text-xs opacity-80 mt-1">
-                Make sure the site is verified in your Google Search Console account.
+                Make sure the site is verified in your Google Search Console account and the selected date range includes data.
               </p>
             </div>
           </div>
