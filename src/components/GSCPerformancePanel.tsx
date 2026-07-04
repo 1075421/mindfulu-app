@@ -165,26 +165,34 @@ const GSCPerformancePanel = () => {
         {sitesError && !sites.length && (
           <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <div>
+            <div className="flex-1">
               <p className="font-medium">No Search Console sites connected.</p>
               <p className="text-xs opacity-80 mt-1">{sitesError}</p>
               <p className="text-xs opacity-80 mt-1">
-                Verify a site in Google Search Console, then refresh.
+                Verify a site in Google Search Console, then retry.
               </p>
             </div>
+            <Button onClick={loadSites} variant="outline" size="sm" disabled={loading}>
+              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
+              Retry
+            </Button>
           </div>
         )}
 
         {error && (
           <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <div>
+            <div className="flex-1">
               <p className="font-medium">Couldn't load Search Console data.</p>
               <p className="text-xs opacity-80 mt-1">{error}</p>
               <p className="text-xs opacity-80 mt-1">
                 Make sure the site is verified in your Google Search Console account and the selected date range includes data.
               </p>
             </div>
+            <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
+              Retry
+            </Button>
           </div>
         )}
 
