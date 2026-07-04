@@ -248,27 +248,30 @@ const GSCPerformancePanel = () => {
               </ComposedChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-full flex flex-col items-center justify-center text-sm text-muted-foreground gap-2">
+            <Card className="h-full flex flex-col items-center justify-center gap-3 p-6 border border-dashed border-border bg-muted/20">
               {loading ? (
                 <>
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                  <span>Loading Search Console data…</span>
+                  <RefreshCw className="w-6 h-6 text-muted-foreground animate-spin" />
+                  <p className="text-sm text-muted-foreground">Loading Search Console data…</p>
                 </>
               ) : error ? (
                 <>
-                  <AlertCircle className="w-5 h-5" />
-                  <span>Unable to load chart data.</span>
+                  <AlertCircle className="w-6 h-6 text-destructive" />
+                  <p className="text-sm text-destructive font-medium">Unable to load chart data</p>
+                  <p className="text-xs text-muted-foreground max-w-xs text-center">
+                    Fix the error above and try again.
+                  </p>
                 </>
               ) : (
                 <>
-                  <SearchX className="w-5 h-5" />
-                  <span>No performance data for this range.</span>
-                  <span className="text-xs max-w-xs text-center">
+                  <Database className="w-6 h-6 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground font-medium">No performance data for this range</p>
+                  <p className="text-xs text-muted-foreground max-w-xs text-center">
                     Try selecting a different date range or verify that the site has indexed search traffic.
-                  </span>
+                  </p>
                 </>
               )}
-            </div>
+            </Card>
           )}
         </div>
 
@@ -301,10 +304,13 @@ const GSCPerformancePanel = () => {
             </div>
           </div>
         ) : !loading && !error && sites.length > 0 ? (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <SearchX className="w-4 h-4" />
-            <span>No top queries for this range.</span>
-          </div>
+          <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
+            <SearchX className="w-5 h-5 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground font-medium">No top queries for this range</p>
+            <p className="text-xs text-muted-foreground max-w-xs text-center">
+              Search queries will appear once the site starts getting impressions.
+            </p>
+          </Card>
         ) : null}
       </Card>
     </motion.div>
