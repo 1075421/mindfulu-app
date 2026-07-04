@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
-import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle } from "lucide-react";
+import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle, SearchX, Database } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Row {
@@ -33,14 +33,24 @@ const GSCPerformancePanel = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [sitesError, setSitesError] = useState<string | null>(null);
+
   const loadSites = async () => {
     setError(null);
+    setSitesError(null);
     const { data, error } = await supabase.functions.invoke("gsc-performance", {
       body: { action: "sites" },
     });
-    if (error) { setError(error.message); return; }
+    if (error) {
+      setSitesError(error.message);
+      return;
+    }
     const entries: Site[] = data?.siteEntry ?? [];
     setSites(entries);
+    if (!entries.length) {
+      setSitesError("No verified sites found in this Google Search Console account.");
+      return;
+    }
     if (!siteUrl && entries.length) {
       const first = entries[0].siteUrl;
       setSiteUrl(first);
@@ -152,6 +162,19 @@ const GSCPerformancePanel = () => {
           </div>
         </div>
 
+        {sitesError && !sites.length && (
+          <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <div>
+              <p className="font-medium">No Search Console sites connected.</p>
+              <p className="text-xs opacity-80 mt-1">{sitesError}</p>
+              <p className="text-xs opacity-80 mt-1">
+                Verify a site in Google Search Console, then refresh.
+              </p>
+            </div>
+          </div>
+        )}
+
         {error && (
           <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 text-destructive text-sm mb-4">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
@@ -159,7 +182,7 @@ const GSCPerformancePanel = () => {
               <p className="font-medium">Couldn't load Search Console data.</p>
               <p className="text-xs opacity-80 mt-1">{error}</p>
               <p className="text-xs opacity-80 mt-1">
-                Make sure the site is verified in your Google Search Console account.
+                Make sure the site is verified in your Google Search Console account and the selected date range includes data.
               </p>
             </div>
           </div>
@@ -225,13 +248,31 @@ const GSCPerformancePanel = () => {
               </ComposedChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
-              {loading ? "Loading…" : "No data yet for this range."}
+            <div className="h-full flex flex-col items-center justify-center text-sm text-muted-foreground gap-2">
+              {loading ? (
+                <>
+                  <RefreshCw className="w-5 h-5 animate-spin" />
+                  <span>Loading Search Console data…</span>
+                </>
+              ) : error ? (
+                <>
+                  <AlertCircle className="w-5 h-5" />
+                  <span>Unable to load chart data.</span>
+                </>
+              ) : (
+                <>
+                  <SearchX className="w-5 h-5" />
+                  <span>No performance data for this range.</span>
+                  <span className="text-xs max-w-xs text-center">
+                    Try selecting a different date range or verify that the site has indexed search traffic.
+                  </span>
+                </>
+              )}
             </div>
           )}
         </div>
 
-        {topQueries.length > 0 && (
+        {topQueries.length > 0 ? (
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-3">Top queries</h3>
             <div className="overflow-hidden rounded-lg border border-border">
@@ -259,7 +300,12 @@ const GSCPerformancePanel = () => {
               </table>
             </div>
           </div>
-        )}
+        ) : !loading && !error && sites.length > 0 ? (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <SearchX className="w-4 h-4" />
+            <span>No top queries for this range.</span>
+          </div>
+        ) : null}
       </Card>
     </motion.div>
   );
