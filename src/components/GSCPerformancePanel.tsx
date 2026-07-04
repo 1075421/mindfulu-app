@@ -133,7 +133,7 @@ const GSCPerformancePanel = () => {
             <h2 className="text-xl font-serif font-bold text-foreground">Search Performance</h2>
             <p className="text-sm text-muted-foreground">Google Search Console — clicks & impressions</p>
           </div>
-          <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+          <Button onClick={() => loadData()} variant="outline" size="sm" disabled={loading || !siteUrl}>
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
@@ -187,7 +187,7 @@ const GSCPerformancePanel = () => {
                 Verify a site in Google Search Console, then retry.
               </p>
             </div>
-            <Button onClick={loadSites} variant="outline" size="sm" disabled={loading}>
+            <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading}>
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
               Retry
             </Button>
@@ -204,7 +204,7 @@ const GSCPerformancePanel = () => {
                 Make sure the site is verified in your Google Search Console account and the selected date range includes data.
               </p>
             </div>
-            <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+            <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
               Retry
             </Button>
