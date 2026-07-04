@@ -300,7 +300,12 @@ const GSCPerformancePanel = () => {
               </table>
             </div>
           </div>
-        )}
+        ) : !loading && !error && sites.length > 0 ? (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <SearchX className="w-4 h-4" />
+            <span>No top queries for this range.</span>
+          </div>
+        ) : null}
       </Card>
     </motion.div>
   );
