@@ -272,7 +272,7 @@ const GSCPerformancePanel = () => {
           )}
         </div>
 
-        {topQueries.length > 0 && (
+        {topQueries.length > 0 ? (
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-3">Top queries</h3>
             <div className="overflow-hidden rounded-lg border border-border">
