@@ -284,7 +284,7 @@ const GSCPerformancePanel = () => {
                   <p className="text-xs text-muted-foreground max-w-xs text-center">
                     Fix the error above and try again.
                   </p>
-                  <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+                  <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
                     <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
                     Retry
                   </Button>
@@ -296,7 +296,7 @@ const GSCPerformancePanel = () => {
                   <p className="text-xs text-muted-foreground max-w-xs text-center">
                     Try selecting a different date range or verify that the site has indexed search traffic.
                   </p>
-                  <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+                  <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
                     <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
                     Retry
                   </Button>
@@ -341,7 +341,7 @@ const GSCPerformancePanel = () => {
             <p className="text-xs text-muted-foreground max-w-xs text-center">
               Search queries will appear once the site starts getting impressions.
             </p>
-            <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+            <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
               Retry
             </Button>
