@@ -326,6 +326,10 @@ const GSCPerformancePanel = () => {
             <p className="text-xs text-muted-foreground max-w-xs text-center">
               Search queries will appear once the site starts getting impressions.
             </p>
+            <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
+              Retry
+            </Button>
           </Card>
         ) : null}
       </Card>
