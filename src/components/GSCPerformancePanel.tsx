@@ -304,10 +304,13 @@ const GSCPerformancePanel = () => {
             </div>
           </div>
         ) : !loading && !error && sites.length > 0 ? (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <SearchX className="w-4 h-4" />
-            <span>No top queries for this range.</span>
-          </div>
+          <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
+            <SearchX className="w-5 h-5 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground font-medium">No top queries for this range</p>
+            <p className="text-xs text-muted-foreground max-w-xs text-center">
+              Search queries will appear once the site starts getting impressions.
+            </p>
+          </Card>
         ) : null}
       </Card>
     </motion.div>
