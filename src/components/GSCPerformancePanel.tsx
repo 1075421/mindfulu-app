@@ -35,7 +35,7 @@ const GSCPerformancePanel = () => {
 
   const [sitesError, setSitesError] = useState<string | null>(null);
 
-  const loadSites = async () => {
+  const loadSites = async (): Promise<Site[]> => {
     setError(null);
     setSitesError(null);
     const { data, error } = await supabase.functions.invoke("gsc-performance", {
@@ -43,32 +43,34 @@ const GSCPerformancePanel = () => {
     });
     if (error) {
       setSitesError(error.message);
-      return;
+      return [];
     }
     const entries: Site[] = data?.siteEntry ?? [];
     setSites(entries);
     if (!entries.length) {
       setSitesError("No verified sites found in this Google Search Console account.");
-      return;
+      return [];
     }
     if (!siteUrl && entries.length) {
       const first = entries[0].siteUrl;
       setSiteUrl(first);
       localStorage.setItem(STORAGE_KEY, first);
     }
+    return entries;
   };
 
-  const loadData = async () => {
-    if (!siteUrl) return;
+  const loadData = async (targetSiteUrl?: string) => {
+    const target = targetSiteUrl || siteUrl;
+    if (!target) return;
     setLoading(true);
     setError(null);
     try {
       const [byDate, byQuery] = await Promise.all([
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl, days, dimensions: ["date"] },
+          body: { siteUrl: target, days, dimensions: ["date"] },
         }),
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl, days, dimensions: ["query"], rowLimit: 10 },
+          body: { siteUrl: target, days, dimensions: ["query"], rowLimit: 10 },
         }),
       ]);
       if (byDate.error) throw new Error(byDate.error.message);
@@ -79,6 +81,19 @@ const GSCPerformancePanel = () => {
       setError(e.message || "Failed to load Search Console data.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleRetry = async () => {
+    if (sitesError || sites.length === 0) {
+      const entries = await loadSites();
+      if (entries.length > 0) {
+        await loadData(entries[0].siteUrl);
+      }
+      return;
+    }
+    if (siteUrl) {
+      await loadData();
     }
   };
 
@@ -118,7 +133,7 @@ const GSCPerformancePanel = () => {
             <h2 className="text-xl font-serif font-bold text-foreground">Search Performance</h2>
             <p className="text-sm text-muted-foreground">Google Search Console — clicks & impressions</p>
           </div>
-          <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+          <Button onClick={() => loadData()} variant="outline" size="sm" disabled={loading || !siteUrl}>
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
@@ -172,7 +187,7 @@ const GSCPerformancePanel = () => {
                 Verify a site in Google Search Console, then retry.
               </p>
             </div>
-            <Button onClick={loadSites} variant="outline" size="sm" disabled={loading}>
+            <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading}>
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
               Retry
             </Button>
@@ -189,7 +204,7 @@ const GSCPerformancePanel = () => {
                 Make sure the site is verified in your Google Search Console account and the selected date range includes data.
               </p>
             </div>
-            <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+            <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
               Retry
             </Button>
@@ -269,7 +284,7 @@ const GSCPerformancePanel = () => {
                   <p className="text-xs text-muted-foreground max-w-xs text-center">
                     Fix the error above and try again.
                   </p>
-                  <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+                  <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
                     <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
                     Retry
                   </Button>
@@ -281,7 +296,7 @@ const GSCPerformancePanel = () => {
                   <p className="text-xs text-muted-foreground max-w-xs text-center">
                     Try selecting a different date range or verify that the site has indexed search traffic.
                   </p>
-                  <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+                  <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
                     <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
                     Retry
                   </Button>
@@ -326,7 +341,7 @@ const GSCPerformancePanel = () => {
             <p className="text-xs text-muted-foreground max-w-xs text-center">
               Search queries will appear once the site starts getting impressions.
             </p>
-            <Button onClick={loadData} variant="outline" size="sm" disabled={loading || !siteUrl}>
+            <Button onClick={handleRetry} variant="outline" size="sm" disabled={loading || !siteUrl}>
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
               Retry
             </Button>
