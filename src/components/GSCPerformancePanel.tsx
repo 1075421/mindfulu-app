@@ -35,7 +35,7 @@ const GSCPerformancePanel = () => {
 
   const [sitesError, setSitesError] = useState<string | null>(null);
 
-  const loadSites = async () => {
+  const loadSites = async (): Promise<Site[]> => {
     setError(null);
     setSitesError(null);
     const { data, error } = await supabase.functions.invoke("gsc-performance", {
@@ -43,32 +43,34 @@ const GSCPerformancePanel = () => {
     });
     if (error) {
       setSitesError(error.message);
-      return;
+      return [];
     }
     const entries: Site[] = data?.siteEntry ?? [];
     setSites(entries);
     if (!entries.length) {
       setSitesError("No verified sites found in this Google Search Console account.");
-      return;
+      return [];
     }
     if (!siteUrl && entries.length) {
       const first = entries[0].siteUrl;
       setSiteUrl(first);
       localStorage.setItem(STORAGE_KEY, first);
     }
+    return entries;
   };
 
-  const loadData = async () => {
-    if (!siteUrl) return;
+  const loadData = async (targetSiteUrl?: string) => {
+    const target = targetSiteUrl || siteUrl;
+    if (!target) return;
     setLoading(true);
     setError(null);
     try {
       const [byDate, byQuery] = await Promise.all([
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl, days, dimensions: ["date"] },
+          body: { siteUrl: target, days, dimensions: ["date"] },
         }),
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl, days, dimensions: ["query"], rowLimit: 10 },
+          body: { siteUrl: target, days, dimensions: ["query"], rowLimit: 10 },
         }),
       ]);
       if (byDate.error) throw new Error(byDate.error.message);
@@ -79,6 +81,19 @@ const GSCPerformancePanel = () => {
       setError(e.message || "Failed to load Search Console data.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleRetry = async () => {
+    if (sitesError || sites.length === 0) {
+      const entries = await loadSites();
+      if (entries.length > 0) {
+        await loadData(entries[0].siteUrl);
+      }
+      return;
+    }
+    if (siteUrl) {
+      await loadData();
     }
   };
 
