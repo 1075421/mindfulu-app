@@ -248,8 +248,26 @@ const GSCPerformancePanel = () => {
               </ComposedChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
-              {loading ? "Loading…" : "No data yet for this range."}
+            <div className="h-full flex flex-col items-center justify-center text-sm text-muted-foreground gap-2">
+              {loading ? (
+                <>
+                  <RefreshCw className="w-5 h-5 animate-spin" />
+                  <span>Loading Search Console data…</span>
+                </>
+              ) : error ? (
+                <>
+                  <AlertCircle className="w-5 h-5" />
+                  <span>Unable to load chart data.</span>
+                </>
+              ) : (
+                <>
+                  <SearchX className="w-5 h-5" />
+                  <span>No performance data for this range.</span>
+                  <span className="text-xs max-w-xs text-center">
+                    Try selecting a different date range or verify that the site has indexed search traffic.
+                  </span>
+                </>
+              )}
             </div>
           )}
         </div>
