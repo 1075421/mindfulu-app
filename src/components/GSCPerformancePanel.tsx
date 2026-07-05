@@ -94,15 +94,20 @@ const GSCPerformancePanel = () => {
 
   const handleRetry = async () => {
     if (loadingRef.current) return;
-    if (sitesError || sites.length === 0) {
-      const entries = await loadSites();
-      if (entries.length > 0) {
-        await loadData(entries[0].siteUrl);
+    loadingRef.current = true;
+    try {
+      if (sitesError || sites.length === 0) {
+        const entries = await loadSites();
+        if (entries.length > 0) {
+          await loadData(entries[0].siteUrl);
+        }
+        return;
       }
-      return;
-    }
-    if (siteUrl) {
-      await loadData();
+      if (siteUrl) {
+        await loadData();
+      }
+    } finally {
+      loadingRef.current = false;
     }
   };
 
