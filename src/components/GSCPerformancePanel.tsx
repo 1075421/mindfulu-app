@@ -188,7 +188,7 @@ const GSCPerformancePanel = () => {
           </div>
           <div>
             <Label htmlFor="gsc-range" className="text-xs">Range</Label>
-            <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
+            <Select value={String(days)} onValueChange={(v) => setDays(Number(v))} disabled={loading}>
               <SelectTrigger id="gsc-range"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="7">Last 7 days</SelectItem>
