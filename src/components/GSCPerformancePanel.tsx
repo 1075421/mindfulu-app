@@ -70,8 +70,6 @@ const GSCPerformancePanel = () => {
   const loadData = async (targetSiteUrl?: string) => {
     const target = targetSiteUrl || siteUrl;
     if (!target) return;
-    if (loadingRef.current) return;
-    loadingRef.current = true;
     setLoading(true);
     setError(null);
     try {
@@ -91,7 +89,6 @@ const GSCPerformancePanel = () => {
       setError(e.message || "Failed to load Search Console data.");
     } finally {
       setLoading(false);
-      loadingRef.current = false;
     }
   };
 
