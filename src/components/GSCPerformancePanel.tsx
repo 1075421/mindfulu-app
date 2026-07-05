@@ -36,8 +36,6 @@ const GSCPerformancePanel = () => {
   const loadingRef = useRef(false);
 
   const loadSites = async (): Promise<Site[]> => {
-    if (loadingRef.current) return sites;
-    loadingRef.current = true;
     setLoading(true);
     setError(null);
     setSitesError(null);
@@ -66,7 +64,6 @@ const GSCPerformancePanel = () => {
       return [];
     } finally {
       setLoading(false);
-      loadingRef.current = false;
     }
   };
 
