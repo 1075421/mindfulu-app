@@ -36,27 +36,35 @@ const GSCPerformancePanel = () => {
   const [sitesError, setSitesError] = useState<string | null>(null);
 
   const loadSites = async (): Promise<Site[]> => {
+    setLoading(true);
     setError(null);
     setSitesError(null);
-    const { data, error } = await supabase.functions.invoke("gsc-performance", {
-      body: { action: "sites" },
-    });
-    if (error) {
-      setSitesError(error.message);
+    try {
+      const { data, error } = await supabase.functions.invoke("gsc-performance", {
+        body: { action: "sites" },
+      });
+      if (error) {
+        setSitesError(error.message);
+        return [];
+      }
+      const entries: Site[] = data?.siteEntry ?? [];
+      setSites(entries);
+      if (!entries.length) {
+        setSitesError("No verified sites found in this Google Search Console account.");
+        return [];
+      }
+      if (!siteUrl && entries.length) {
+        const first = entries[0].siteUrl;
+        setSiteUrl(first);
+        localStorage.setItem(STORAGE_KEY, first);
+      }
+      return entries;
+    } catch (e: any) {
+      setSitesError(e.message || "Failed to load sites.");
       return [];
+    } finally {
+      setLoading(false);
     }
-    const entries: Site[] = data?.siteEntry ?? [];
-    setSites(entries);
-    if (!entries.length) {
-      setSitesError("No verified sites found in this Google Search Console account.");
-      return [];
-    }
-    if (!siteUrl && entries.length) {
-      const first = entries[0].siteUrl;
-      setSiteUrl(first);
-      localStorage.setItem(STORAGE_KEY, first);
-    }
-    return entries;
   };
 
   const loadData = async (targetSiteUrl?: string) => {
@@ -141,11 +149,17 @@ const GSCPerformancePanel = () => {
 
         <div className="grid gap-3 sm:grid-cols-2 mb-6">
           <div>
-            <Label htmlFor="gsc-site" className="text-xs">Site</Label>
+            <Label htmlFor="gsc-site" className="text-xs flex items-center gap-2">
+              Site
+              {loading && sites.length === 0 && (
+                <RefreshCw className="w-3 h-3 text-muted-foreground animate-spin" />
+              )}
+            </Label>
             {sites.length > 0 ? (
               <Select
                 value={siteUrl}
                 onValueChange={(v) => { setSiteUrl(v); localStorage.setItem(STORAGE_KEY, v); }}
+                disabled={loading}
               >
                 <SelectTrigger id="gsc-site"><SelectValue placeholder="Select a site" /></SelectTrigger>
                 <SelectContent>
@@ -161,6 +175,7 @@ const GSCPerformancePanel = () => {
                 placeholder="https://example.com/"
                 onChange={(e) => setSiteUrl(e.target.value)}
                 onBlur={() => localStorage.setItem(STORAGE_KEY, siteUrl)}
+                disabled={loading}
               />
             )}
           </div>
@@ -334,7 +349,12 @@ const GSCPerformancePanel = () => {
               </table>
             </div>
           </div>
-        ) : !loading && !error && sites.length > 0 ? (
+        ) : loading ? (
+          <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
+            <RefreshCw className="w-5 h-5 text-muted-foreground animate-spin" />
+            <p className="text-sm text-muted-foreground">Loading top queries…</p>
+          </Card>
+        ) : !error && sites.length > 0 ? (
           <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
             <SearchX className="w-5 h-5 text-muted-foreground" />
             <p className="text-sm text-muted-foreground font-medium">No top queries for this range</p>
