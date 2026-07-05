@@ -94,10 +94,12 @@ const GSCPerformancePanel = () => {
       setError(e.message || "Failed to load Search Console data.");
     } finally {
       setLoading(false);
+      loadingRef.current = false;
     }
   };
 
   const handleRetry = async () => {
+    if (loadingRef.current) return;
     if (sitesError || sites.length === 0) {
       const entries = await loadSites();
       if (entries.length > 0) {
