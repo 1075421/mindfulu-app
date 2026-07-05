@@ -32,8 +32,8 @@ const GSCPerformancePanel = () => {
   const [topQueries, setTopQueries] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
   const [sitesError, setSitesError] = useState<string | null>(null);
+  const loadingRef = useRef(false);
 
   const loadSites = async (): Promise<Site[]> => {
     setLoading(true);
