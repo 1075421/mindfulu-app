@@ -72,18 +72,19 @@ const GSCPerformancePanel = () => {
     }
   };
 
-  const loadData = async (targetSiteUrl?: string) => {
+  const loadData = async (targetSiteUrl?: string, targetDays?: number) => {
     const target = targetSiteUrl || siteUrl;
+    const rangeDays = targetDays ?? days;
     if (!target) return;
     setLoading(true);
     setError(null);
     try {
       const [byDate, byQuery] = await Promise.all([
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl: target, days, dimensions: ["date"] },
+          body: { siteUrl: target, days: rangeDays, dimensions: ["date"] },
         }),
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl: target, days, dimensions: ["query"], rowLimit: 10 },
+          body: { siteUrl: target, days: rangeDays, dimensions: ["query"], rowLimit: 10 },
         }),
       ]);
       if (byDate.error) throw new Error(byDate.error.message);
