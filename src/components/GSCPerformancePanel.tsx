@@ -158,7 +158,7 @@ const GSCPerformancePanel = () => {
             <h2 className="text-xl font-serif font-bold text-foreground">Search Performance</h2>
             <p className="text-sm text-muted-foreground">Google Search Console — clicks & impressions</p>
           </div>
-          <Button onClick={() => loadData()} variant="outline" size="sm" disabled={loading || !siteUrl}>
+          <Button onClick={() => loadData(siteUrl, days)} variant="outline" size="sm" disabled={loading || !siteUrl}>
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
