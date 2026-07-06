@@ -295,10 +295,27 @@ const GSCPerformancePanel = () => {
           ) : (
             <Card className="h-full flex flex-col items-center justify-center gap-3 p-6 border border-dashed border-border bg-muted/20">
               {loading ? (
-                <>
-                  <RefreshCw className="w-6 h-6 text-muted-foreground animate-spin" />
-                  <p className="text-sm text-muted-foreground">Loading Search Console data…</p>
-                </>
+                <div className="w-full h-full p-4 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <Skeleton className="h-3 w-16 rounded" />
+                    <Skeleton className="h-3 w-16 rounded" />
+                    <Skeleton className="h-3 w-16 rounded" />
+                  </div>
+                  <div className="flex-1 flex items-end justify-between gap-2 px-2">
+                    {Array.from({ length: 12 }).map((_, i) => (
+                      <Skeleton
+                        key={i}
+                        className="w-full rounded-t"
+                        style={{ height: `${20 + Math.random() * 60}%`, opacity: 0.4 + (i % 3) * 0.2 }}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <Skeleton key={i} className="h-2 w-12 rounded" />
+                    ))}
+                  </div>
+                </div>
               ) : error ? (
                 <>
                   <AlertCircle className="w-6 h-6 text-destructive" />
