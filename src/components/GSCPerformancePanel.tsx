@@ -24,11 +24,15 @@ interface Site {
 }
 
 const STORAGE_KEY = "mindfulu-gsc-site";
+const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
 
 const GSCPerformancePanel = () => {
   const [sites, setSites] = useState<Site[]>([]);
   const [siteUrl, setSiteUrl] = useState<string>(() => localStorage.getItem(STORAGE_KEY) || "");
-  const [days, setDays] = useState<number>(28);
+  const [days, setDays] = useState<number>(() => {
+    const saved = localStorage.getItem(DAYS_STORAGE_KEY);
+    return saved ? Number(saved) : 28;
+  });
   const [rows, setRows] = useState<Row[]>([]);
   const [topQueries, setTopQueries] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
@@ -100,7 +104,12 @@ const GSCPerformancePanel = () => {
       if (sitesError || sites.length === 0) {
         const entries = await loadSites();
         if (entries.length > 0) {
-          await loadData(entries[0].siteUrl);
+          const current = entries.find((s) => s.siteUrl === siteUrl)?.siteUrl || entries[0].siteUrl;
+          if (current !== siteUrl) {
+            setSiteUrl(current);
+            localStorage.setItem(STORAGE_KEY, current);
+          }
+          await loadData(current);
         }
         return;
       }
@@ -188,7 +197,7 @@ const GSCPerformancePanel = () => {
           </div>
           <div>
             <Label htmlFor="gsc-range" className="text-xs">Range</Label>
-            <Select value={String(days)} onValueChange={(v) => setDays(Number(v))} disabled={loading}>
+            <Select value={String(days)} onValueChange={(v) => { const n = Number(v); setDays(n); localStorage.setItem(DAYS_STORAGE_KEY, String(n)); }} disabled={loading}>
               <SelectTrigger id="gsc-range"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="7">Last 7 days</SelectItem>
