@@ -123,7 +123,7 @@ const GSCPerformancePanel = () => {
   };
 
   useEffect(() => { loadSites(); }, []);
-  useEffect(() => { if (siteUrl) loadData(); /* eslint-disable-next-line */ }, [siteUrl, days]);
+  useEffect(() => { if (siteUrl) loadData(siteUrl, days); /* eslint-disable-next-line */ }, [siteUrl, days]);
 
   const totals = useMemo(() => {
     return rows.reduce(
