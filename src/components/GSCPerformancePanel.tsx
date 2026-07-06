@@ -24,11 +24,15 @@ interface Site {
 }
 
 const STORAGE_KEY = "mindfulu-gsc-site";
+const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
 
 const GSCPerformancePanel = () => {
   const [sites, setSites] = useState<Site[]>([]);
   const [siteUrl, setSiteUrl] = useState<string>(() => localStorage.getItem(STORAGE_KEY) || "");
-  const [days, setDays] = useState<number>(28);
+  const [days, setDays] = useState<number>(() => {
+    const saved = localStorage.getItem(DAYS_STORAGE_KEY);
+    return saved ? Number(saved) : 28;
+  });
   const [rows, setRows] = useState<Row[]>([]);
   const [topQueries, setTopQueries] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
