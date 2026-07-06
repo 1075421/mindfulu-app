@@ -104,7 +104,12 @@ const GSCPerformancePanel = () => {
       if (sitesError || sites.length === 0) {
         const entries = await loadSites();
         if (entries.length > 0) {
-          await loadData(entries[0].siteUrl);
+          const current = entries.find((s) => s.siteUrl === siteUrl)?.siteUrl || entries[0].siteUrl;
+          if (current !== siteUrl) {
+            setSiteUrl(current);
+            localStorage.setItem(STORAGE_KEY, current);
+          }
+          await loadData(current);
         }
         return;
       }
