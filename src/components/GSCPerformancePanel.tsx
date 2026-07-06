@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle, SearchX, Database } from "lucide-react";
@@ -294,10 +295,27 @@ const GSCPerformancePanel = () => {
           ) : (
             <Card className="h-full flex flex-col items-center justify-center gap-3 p-6 border border-dashed border-border bg-muted/20">
               {loading ? (
-                <>
-                  <RefreshCw className="w-6 h-6 text-muted-foreground animate-spin" />
-                  <p className="text-sm text-muted-foreground">Loading Search Console data…</p>
-                </>
+                <div className="w-full h-full p-4 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <Skeleton className="h-3 w-16 rounded" />
+                    <Skeleton className="h-3 w-16 rounded" />
+                    <Skeleton className="h-3 w-16 rounded" />
+                  </div>
+                  <div className="flex-1 flex items-end justify-between gap-2 px-2">
+                    {[35, 55, 25, 70, 45, 60, 30, 80, 50, 40, 65, 35].map((h, i) => (
+                      <Skeleton
+                        key={i}
+                        className="w-full rounded-t"
+                        style={{ height: `${h}%`, opacity: 0.4 + (i % 3) * 0.2 }}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <Skeleton key={i} className="h-2 w-12 rounded" />
+                    ))}
+                  </div>
+                </div>
               ) : error ? (
                 <>
                   <AlertCircle className="w-6 h-6 text-destructive" />
@@ -356,9 +374,26 @@ const GSCPerformancePanel = () => {
             </div>
           </div>
         ) : loading ? (
-          <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
-            <RefreshCw className="w-5 h-5 text-muted-foreground animate-spin" />
-            <p className="text-sm text-muted-foreground">Loading top queries…</p>
+          <Card className="flex flex-col gap-3 p-4 border border-dashed border-border bg-muted/20">
+            <Skeleton className="h-4 w-32 rounded" />
+            <div className="rounded-lg border border-border overflow-hidden">
+              <div className="grid grid-cols-5 gap-2 p-2 bg-muted/50">
+                <Skeleton className="h-3 w-full rounded" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+              </div>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className="grid grid-cols-5 gap-2 p-2 border-t border-border items-center">
+                  <Skeleton className="h-3 w-full rounded" />
+                  <Skeleton className="h-3 w-8 rounded justify-self-end" />
+                  <Skeleton className="h-3 w-8 rounded justify-self-end" />
+                  <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                  <Skeleton className="h-3 w-6 rounded justify-self-end" />
+                </div>
+              ))}
+            </div>
           </Card>
         ) : !error && sites.length > 0 ? (
           <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
