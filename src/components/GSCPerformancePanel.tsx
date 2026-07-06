@@ -110,12 +110,12 @@ const GSCPerformancePanel = () => {
             setSiteUrl(current);
             localStorage.setItem(STORAGE_KEY, current);
           }
-          await loadData(current);
+          await loadData(current, days);
         }
         return;
       }
       if (siteUrl) {
-        await loadData();
+        await loadData(siteUrl, days);
       }
     } finally {
       loadingRef.current = false;
