@@ -302,11 +302,11 @@ const GSCPerformancePanel = () => {
                     <Skeleton className="h-3 w-16 rounded" />
                   </div>
                   <div className="flex-1 flex items-end justify-between gap-2 px-2">
-                    {Array.from({ length: 12 }).map((_, i) => (
+                    {[35, 55, 25, 70, 45, 60, 30, 80, 50, 40, 65, 35].map((h, i) => (
                       <Skeleton
                         key={i}
                         className="w-full rounded-t"
-                        style={{ height: `${20 + Math.random() * 60}%`, opacity: 0.4 + (i % 3) * 0.2 }}
+                        style={{ height: `${h}%`, opacity: 0.4 + (i % 3) * 0.2 }}
                       />
                     ))}
                   </div>
