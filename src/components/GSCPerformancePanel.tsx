@@ -72,18 +72,19 @@ const GSCPerformancePanel = () => {
     }
   };
 
-  const loadData = async (targetSiteUrl?: string) => {
+  const loadData = async (targetSiteUrl?: string, targetDays?: number) => {
     const target = targetSiteUrl || siteUrl;
+    const rangeDays = targetDays ?? days;
     if (!target) return;
     setLoading(true);
     setError(null);
     try {
       const [byDate, byQuery] = await Promise.all([
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl: target, days, dimensions: ["date"] },
+          body: { siteUrl: target, days: rangeDays, dimensions: ["date"] },
         }),
         supabase.functions.invoke("gsc-performance", {
-          body: { siteUrl: target, days, dimensions: ["query"], rowLimit: 10 },
+          body: { siteUrl: target, days: rangeDays, dimensions: ["query"], rowLimit: 10 },
         }),
       ]);
       if (byDate.error) throw new Error(byDate.error.message);
@@ -109,12 +110,12 @@ const GSCPerformancePanel = () => {
             setSiteUrl(current);
             localStorage.setItem(STORAGE_KEY, current);
           }
-          await loadData(current);
+          await loadData(current, days);
         }
         return;
       }
       if (siteUrl) {
-        await loadData();
+        await loadData(siteUrl, days);
       }
     } finally {
       loadingRef.current = false;
@@ -122,7 +123,7 @@ const GSCPerformancePanel = () => {
   };
 
   useEffect(() => { loadSites(); }, []);
-  useEffect(() => { if (siteUrl) loadData(); /* eslint-disable-next-line */ }, [siteUrl, days]);
+  useEffect(() => { if (siteUrl) loadData(siteUrl, days); /* eslint-disable-next-line */ }, [siteUrl, days]);
 
   const totals = useMemo(() => {
     return rows.reduce(
@@ -157,7 +158,7 @@ const GSCPerformancePanel = () => {
             <h2 className="text-xl font-serif font-bold text-foreground">Search Performance</h2>
             <p className="text-sm text-muted-foreground">Google Search Console — clicks & impressions</p>
           </div>
-          <Button onClick={() => loadData()} variant="outline" size="sm" disabled={loading || !siteUrl}>
+          <Button onClick={() => loadData(siteUrl, days)} variant="outline" size="sm" disabled={loading || !siteUrl}>
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
