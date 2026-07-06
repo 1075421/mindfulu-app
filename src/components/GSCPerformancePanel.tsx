@@ -374,9 +374,26 @@ const GSCPerformancePanel = () => {
             </div>
           </div>
         ) : loading ? (
-          <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
-            <RefreshCw className="w-5 h-5 text-muted-foreground animate-spin" />
-            <p className="text-sm text-muted-foreground">Loading top queries…</p>
+          <Card className="flex flex-col gap-3 p-4 border border-dashed border-border bg-muted/20">
+            <Skeleton className="h-4 w-32 rounded" />
+            <div className="rounded-lg border border-border overflow-hidden">
+              <div className="grid grid-cols-5 gap-2 p-2 bg-muted/50">
+                <Skeleton className="h-3 w-full rounded" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                <Skeleton className="h-3 w-10 rounded justify-self-end" />
+              </div>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className="grid grid-cols-5 gap-2 p-2 border-t border-border items-center">
+                  <Skeleton className="h-3 w-full rounded" />
+                  <Skeleton className="h-3 w-8 rounded justify-self-end" />
+                  <Skeleton className="h-3 w-8 rounded justify-self-end" />
+                  <Skeleton className="h-3 w-10 rounded justify-self-end" />
+                  <Skeleton className="h-3 w-6 rounded justify-self-end" />
+                </div>
+              ))}
+            </div>
           </Card>
         ) : !error && sites.length > 0 ? (
           <Card className="flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-border bg-muted/20">
