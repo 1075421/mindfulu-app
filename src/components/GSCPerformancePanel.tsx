@@ -78,7 +78,7 @@ const GSCPerformancePanel = () => {
       if (!siteUrl && entries.length) {
         const first = entries[0].siteUrl;
         setSiteUrl(first);
-        localStorage.setItem(STORAGE_KEY, first);
+        safeSet(STORAGE_KEY, first);
       }
       return entries;
     } catch (e: any) {
