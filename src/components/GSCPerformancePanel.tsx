@@ -125,6 +125,22 @@ const GSCPerformancePanel = () => {
   useEffect(() => { loadSites(); }, []);
   useEffect(() => { if (siteUrl) loadData(siteUrl, days); /* eslint-disable-next-line */ }, [siteUrl, days]);
 
+  // Cross-tab sync: react to filter changes made in other tabs
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.storageArea !== localStorage) return;
+      if (e.key === STORAGE_KEY) {
+        const next = e.newValue || "";
+        if (next && next !== siteUrl) setSiteUrl(next);
+      } else if (e.key === DAYS_STORAGE_KEY) {
+        const next = Number(e.newValue);
+        if (next && next !== days) setDays(next);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [siteUrl, days]);
+
   const totals = useMemo(() => {
     return rows.reduce(
       (acc, r) => ({
