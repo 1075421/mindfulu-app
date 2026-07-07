@@ -27,21 +27,8 @@ interface Site {
 const STORAGE_KEY = "mindfulu-gsc-site";
 const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
 
-const safeGet = (key: string): string | null => {
-  try {
-    return typeof window !== "undefined" ? window.localStorage.getItem(key) : null;
-  } catch {
-    return null;
-  }
-};
 
-const safeSet = (key: string, value: string): void => {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    /* ignore quota / access errors */
-  }
-};
+
 
 const GSCPerformancePanel = () => {
   const [sites, setSites] = useState<Site[]>([]);
