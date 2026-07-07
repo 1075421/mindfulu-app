@@ -125,7 +125,7 @@ const GSCPerformancePanel = () => {
           const current = entries.find((s) => s.siteUrl === siteUrl)?.siteUrl || entries[0].siteUrl;
           if (current !== siteUrl) {
             setSiteUrl(current);
-            localStorage.setItem(STORAGE_KEY, current);
+            safeSet(STORAGE_KEY, current);
           }
           await loadData(current, days);
         }
