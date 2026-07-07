@@ -26,12 +26,29 @@ interface Site {
 const STORAGE_KEY = "mindfulu-gsc-site";
 const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
 
+const safeGet = (key: string): string | null => {
+  try {
+    return typeof window !== "undefined" ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+};
+
+const safeSet = (key: string, value: string): void => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* ignore quota / access errors */
+  }
+};
+
 const GSCPerformancePanel = () => {
   const [sites, setSites] = useState<Site[]>([]);
-  const [siteUrl, setSiteUrl] = useState<string>(() => localStorage.getItem(STORAGE_KEY) || "");
+  const [siteUrl, setSiteUrl] = useState<string>(() => safeGet(STORAGE_KEY) || "");
   const [days, setDays] = useState<number>(() => {
-    const saved = localStorage.getItem(DAYS_STORAGE_KEY);
-    return saved ? Number(saved) : 28;
+    const saved = safeGet(DAYS_STORAGE_KEY);
+    const n = saved ? Number(saved) : NaN;
+    return Number.isFinite(n) && n > 0 ? n : 28;
   });
   const [rows, setRows] = useState<Row[]>([]);
   const [topQueries, setTopQueries] = useState<Row[]>([]);
