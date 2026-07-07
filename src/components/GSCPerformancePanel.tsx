@@ -212,7 +212,7 @@ const GSCPerformancePanel = () => {
             {sites.length > 0 ? (
               <Select
                 value={siteUrl}
-                onValueChange={(v) => { setSiteUrl(v); localStorage.setItem(STORAGE_KEY, v); }}
+                onValueChange={(v) => { setSiteUrl(v); safeSet(STORAGE_KEY, v); }}
                 disabled={loading}
               >
                 <SelectTrigger id="gsc-site"><SelectValue placeholder="Select a site" /></SelectTrigger>
