@@ -26,12 +26,29 @@ interface Site {
 const STORAGE_KEY = "mindfulu-gsc-site";
 const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
 
+const safeGet = (key: string): string | null => {
+  try {
+    return typeof window !== "undefined" ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+};
+
+const safeSet = (key: string, value: string): void => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* ignore quota / access errors */
+  }
+};
+
 const GSCPerformancePanel = () => {
   const [sites, setSites] = useState<Site[]>([]);
-  const [siteUrl, setSiteUrl] = useState<string>(() => localStorage.getItem(STORAGE_KEY) || "");
+  const [siteUrl, setSiteUrl] = useState<string>(() => safeGet(STORAGE_KEY) || "");
   const [days, setDays] = useState<number>(() => {
-    const saved = localStorage.getItem(DAYS_STORAGE_KEY);
-    return saved ? Number(saved) : 28;
+    const saved = safeGet(DAYS_STORAGE_KEY);
+    const n = saved ? Number(saved) : NaN;
+    return Number.isFinite(n) && n > 0 ? n : 28;
   });
   const [rows, setRows] = useState<Row[]>([]);
   const [topQueries, setTopQueries] = useState<Row[]>([]);
@@ -61,7 +78,7 @@ const GSCPerformancePanel = () => {
       if (!siteUrl && entries.length) {
         const first = entries[0].siteUrl;
         setSiteUrl(first);
-        localStorage.setItem(STORAGE_KEY, first);
+        safeSet(STORAGE_KEY, first);
       }
       return entries;
     } catch (e: any) {
@@ -108,7 +125,7 @@ const GSCPerformancePanel = () => {
           const current = entries.find((s) => s.siteUrl === siteUrl)?.siteUrl || entries[0].siteUrl;
           if (current !== siteUrl) {
             setSiteUrl(current);
-            localStorage.setItem(STORAGE_KEY, current);
+            safeSet(STORAGE_KEY, current);
           }
           await loadData(current, days);
         }
@@ -128,13 +145,17 @@ const GSCPerformancePanel = () => {
   // Cross-tab sync: react to filter changes made in other tabs
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.storageArea !== localStorage) return;
-      if (e.key === STORAGE_KEY) {
-        const next = e.newValue || "";
-        if (next && next !== siteUrl) setSiteUrl(next);
-      } else if (e.key === DAYS_STORAGE_KEY) {
-        const next = Number(e.newValue);
-        if (next && next !== days) setDays(next);
+      try {
+        if (e.storageArea && e.storageArea !== window.localStorage) return;
+        if (e.key === STORAGE_KEY) {
+          const next = e.newValue || "";
+          if (next && next !== siteUrl) setSiteUrl(next);
+        } else if (e.key === DAYS_STORAGE_KEY) {
+          const n = Number(e.newValue);
+          if (Number.isFinite(n) && n > 0 && n !== days) setDays(n);
+        }
+      } catch {
+        /* ignore malformed events */
       }
     };
     window.addEventListener("storage", onStorage);
@@ -191,7 +212,7 @@ const GSCPerformancePanel = () => {
             {sites.length > 0 ? (
               <Select
                 value={siteUrl}
-                onValueChange={(v) => { setSiteUrl(v); localStorage.setItem(STORAGE_KEY, v); }}
+                onValueChange={(v) => { setSiteUrl(v); safeSet(STORAGE_KEY, v); }}
                 disabled={loading}
               >
                 <SelectTrigger id="gsc-site"><SelectValue placeholder="Select a site" /></SelectTrigger>
@@ -207,14 +228,14 @@ const GSCPerformancePanel = () => {
                 value={siteUrl}
                 placeholder="https://example.com/"
                 onChange={(e) => setSiteUrl(e.target.value)}
-                onBlur={() => localStorage.setItem(STORAGE_KEY, siteUrl)}
+                onBlur={() => safeSet(STORAGE_KEY, siteUrl)}
                 disabled={loading}
               />
             )}
           </div>
           <div>
             <Label htmlFor="gsc-range" className="text-xs">Range</Label>
-            <Select value={String(days)} onValueChange={(v) => { const n = Number(v); setDays(n); localStorage.setItem(DAYS_STORAGE_KEY, String(n)); }} disabled={loading}>
+            <Select value={String(days)} onValueChange={(v) => { const n = Number(v); setDays(n); safeSet(DAYS_STORAGE_KEY, String(n)); }} disabled={loading}>
               <SelectTrigger id="gsc-range"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="7">Last 7 days</SelectItem>
