@@ -228,7 +228,7 @@ const GSCPerformancePanel = () => {
                 value={siteUrl}
                 placeholder="https://example.com/"
                 onChange={(e) => setSiteUrl(e.target.value)}
-                onBlur={() => localStorage.setItem(STORAGE_KEY, siteUrl)}
+                onBlur={() => safeSet(STORAGE_KEY, siteUrl)}
                 disabled={loading}
               />
             )}
