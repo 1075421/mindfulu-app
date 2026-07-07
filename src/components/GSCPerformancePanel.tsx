@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle, SearchX, Database } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { safeGet, safeSet } from "@/lib/safe-storage";
 
 interface Row {
   keys: string[];
