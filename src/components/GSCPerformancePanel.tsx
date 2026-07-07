@@ -145,13 +145,17 @@ const GSCPerformancePanel = () => {
   // Cross-tab sync: react to filter changes made in other tabs
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.storageArea !== localStorage) return;
-      if (e.key === STORAGE_KEY) {
-        const next = e.newValue || "";
-        if (next && next !== siteUrl) setSiteUrl(next);
-      } else if (e.key === DAYS_STORAGE_KEY) {
-        const next = Number(e.newValue);
-        if (next && next !== days) setDays(next);
+      try {
+        if (e.storageArea && e.storageArea !== window.localStorage) return;
+        if (e.key === STORAGE_KEY) {
+          const next = e.newValue || "";
+          if (next && next !== siteUrl) setSiteUrl(next);
+        } else if (e.key === DAYS_STORAGE_KEY) {
+          const n = Number(e.newValue);
+          if (Number.isFinite(n) && n > 0 && n !== days) setDays(n);
+        }
+      } catch {
+        /* ignore malformed events */
       }
     };
     window.addEventListener("storage", onStorage);
