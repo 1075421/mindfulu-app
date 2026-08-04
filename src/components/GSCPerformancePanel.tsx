@@ -134,9 +134,7 @@ const GSCPerformancePanel = () => {
         return [];
       }
       if (!siteUrl && entries.length) {
-        const first = entries[0].siteUrl;
-        setSiteUrl(first);
-        safeSet(STORAGE_KEY, first);
+        applySite(entries[0].siteUrl);
       }
       return entries;
     } catch (e: any) {
