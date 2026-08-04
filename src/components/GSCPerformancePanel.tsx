@@ -27,24 +27,93 @@ interface Site {
 
 const STORAGE_KEY = "mindfulu-gsc-site";
 const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
+const SITE_PARAM = "site";
+const DAYS_PARAM = "days";
+const DEFAULT_DAYS = 28;
 
+const parseDays = (value: string | null | undefined): number | null => {
+  if (!value) return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
 
+const readInitialSite = (): string => {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get(SITE_PARAM);
+    if (fromUrl) return fromUrl;
+  } catch {
+    /* ignore */
+  }
+  return safeGet(STORAGE_KEY) || "";
+};
 
+const readInitialDays = (): number => {
+  try {
+    const fromUrl = parseDays(new URLSearchParams(window.location.search).get(DAYS_PARAM));
+    if (fromUrl) return fromUrl;
+  } catch {
+    /* ignore */
+  }
+  return parseDays(safeGet(DAYS_STORAGE_KEY)) ?? DEFAULT_DAYS;
+};
 
 const GSCPerformancePanel = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [sites, setSites] = useState<Site[]>([]);
-  const [siteUrl, setSiteUrl] = useState<string>(() => safeGet(STORAGE_KEY) || "");
-  const [days, setDays] = useState<number>(() => {
-    const saved = safeGet(DAYS_STORAGE_KEY);
-    const n = saved ? Number(saved) : NaN;
-    return Number.isFinite(n) && n > 0 ? n : 28;
-  });
+  const [siteUrl, setSiteUrl] = useState<string>(readInitialSite);
+  const [days, setDays] = useState<number>(readInitialDays);
   const [rows, setRows] = useState<Row[]>([]);
   const [topQueries, setTopQueries] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sitesError, setSitesError] = useState<string | null>(null);
   const loadingRef = useRef(false);
+
+  // Keep the URL query string in sync with the active filters.
+  useEffect(() => {
+    const next = new URLSearchParams(searchParams);
+    const currentSite = next.get(SITE_PARAM) || "";
+    const currentDays = next.get(DAYS_PARAM) || "";
+    let changed = false;
+
+    if (siteUrl) {
+      if (currentSite !== siteUrl) { next.set(SITE_PARAM, siteUrl); changed = true; }
+    } else if (currentSite) {
+      next.delete(SITE_PARAM);
+      changed = true;
+    }
+
+    if (currentDays !== String(days)) { next.set(DAYS_PARAM, String(days)); changed = true; }
+
+    if (changed) setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [siteUrl, days]);
+
+  // Adopt filters when the URL changes (back/forward, shared link).
+  useEffect(() => {
+    const urlSite = searchParams.get(SITE_PARAM);
+    if (urlSite && urlSite !== siteUrl) {
+      setSiteUrl(urlSite);
+      safeSet(STORAGE_KEY, urlSite);
+    }
+    const urlDays = parseDays(searchParams.get(DAYS_PARAM));
+    if (urlDays && urlDays !== days) {
+      setDays(urlDays);
+      safeSet(DAYS_STORAGE_KEY, String(urlDays));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  const applySite = useCallback((value: string) => {
+    setSiteUrl(value);
+    safeSet(STORAGE_KEY, value);
+  }, []);
+
+  const applyDays = useCallback((value: number) => {
+    setDays(value);
+    safeSet(DAYS_STORAGE_KEY, String(value));
+  }, []);
+
 
   const loadSites = async (): Promise<Site[]> => {
     setLoading(true);
