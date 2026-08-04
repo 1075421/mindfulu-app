@@ -69,8 +69,10 @@ const GSCPerformancePanel = () => {
   const [sitesError, setSitesError] = useState<string | null>(null);
   const loadingRef = useRef(false);
 
-  // Keep the URL query string in sync with the active filters.
+  // Keep the URL query string (and localStorage) in sync with the active filters.
   useEffect(() => {
+    if (siteUrl) safeSet(STORAGE_KEY, siteUrl);
+    safeSet(DAYS_STORAGE_KEY, String(days));
     const next = new URLSearchParams(searchParams);
     const currentSite = next.get(SITE_PARAM) || "";
     const currentDays = next.get(DAYS_PARAM) || "";
