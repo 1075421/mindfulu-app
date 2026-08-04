@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, act, cleanup } from "@testing-library/react";
+import { render as rtlRender, act, cleanup } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 
 // Mock supabase so mounting the panel doesn't hit the network.
 vi.mock("@/integrations/supabase/client", () => ({
@@ -20,6 +21,8 @@ vi.mock("recharts", async () => {
 });
 
 import GSCPerformancePanel from "./GSCPerformancePanel";
+
+const render = (ui: React.ReactElement) => rtlRender(<MemoryRouter>{ui}</MemoryRouter>);
 
 const STORAGE_KEY = "mindfulu-gsc-site";
 const DAYS_STORAGE_KEY = "mindfulu-gsc-days";
