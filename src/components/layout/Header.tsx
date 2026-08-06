@@ -21,25 +21,47 @@ export const Header = () => {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { threshold: 0.3, rootMargin: "-80px 0px 0px 0px" }
-    );
+    // Scroll-position based detection: works for sections taller than the
+    // viewport (an IntersectionObserver threshold can never be met by those,
+    // which caused long sections like "Campus" to be skipped).
+    let frame = 0;
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const update = () => {
+      frame = 0;
+      const line = 140; // just below the fixed header
+      let current = sectionIds[0];
 
-    return () => observer.disconnect();
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const { top } = el.getBoundingClientRect();
+        if (top - line <= 0) current = id;
+      }
+
+      // At the very bottom of the page, highlight the last available section
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        const last = [...sectionIds].reverse().find((id) => document.getElementById(id));
+        if (last) current = last;
+      }
+
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
+
 
   return (
     <motion.header
