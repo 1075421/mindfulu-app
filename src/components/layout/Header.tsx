@@ -66,8 +66,13 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
+    // Recompute when the header itself resizes (mobile menu, font scaling)
+    const ro = new ResizeObserver(onScroll);
+    if (headerRef.current) ro.observe(headerRef.current);
+
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      ro.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
