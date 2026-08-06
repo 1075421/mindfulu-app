@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Heart, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -19,6 +19,8 @@ const sectionIds = navItems.map((item) => item.href.slice(1));
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const headerRef = useRef<HTMLElement | null>(null);
+  const offsetRef = useRef(140);
 
   useEffect(() => {
     // Scroll-position based detection: works for sections taller than the
@@ -26,9 +28,18 @@ export const Header = () => {
     // which caused long sections like "Campus" to be skipped).
     let frame = 0;
 
+    const measure = () => {
+      const rect = headerRef.current?.getBoundingClientRect();
+      // Bottom edge of the sticky header + a small buffer, so the indicator
+      // stays accurate when the header grows/shrinks (mobile menu, breakpoints).
+      offsetRef.current = rect ? rect.bottom + 24 : 140;
+    };
+
     const update = () => {
       frame = 0;
-      const line = 140; // just below the fixed header
+      measure();
+
+      const line = offsetRef.current; // just below the fixed header
       let current = sectionIds[0];
 
       for (const id of sectionIds) {
@@ -55,8 +66,13 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
+    // Recompute when the header itself resizes (mobile menu, font scaling)
+    const ro = new ResizeObserver(onScroll);
+    if (headerRef.current) ro.observe(headerRef.current);
+
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      ro.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -65,6 +81,7 @@ export const Header = () => {
 
   return (
     <motion.header
+      ref={headerRef}
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -84,16 +101,33 @@ export const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <Button
-                key={item.label}
-                variant={activeSection === item.href.slice(1) ? "navActive" : "nav"}
-                size="sm"
-                asChild
-              >
-                <a href={item.href}>{item.label}</a>
-              </Button>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <div key={item.label} className="relative">
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 rounded-full bg-sage/15"
+                      transition={{ type: "spring", stiffness: 400, damping: 34, mass: 0.6 }}
+                    />
+                  )}
+                  <Button
+                    variant="nav"
+                    size="sm"
+                    asChild
+                    className={
+                      "relative z-10 transition-colors " +
+                      (isActive ? "text-foreground font-medium hover:bg-transparent" : "")
+                    }
+                  >
+                    <a href={item.href} aria-current={isActive ? "true" : undefined}>
+                      {item.label}
+                    </a>
+                  </Button>
+                </div>
+              );
+            })}
             <Button variant="nav" size="sm" asChild>
               <Link to="/community">Community</Link>
             </Button>
