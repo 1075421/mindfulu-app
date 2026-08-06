@@ -81,6 +81,7 @@ export const Header = () => {
 
   return (
     <motion.header
+      ref={headerRef}
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -100,16 +101,33 @@ export const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <Button
-                key={item.label}
-                variant={activeSection === item.href.slice(1) ? "navActive" : "nav"}
-                size="sm"
-                asChild
-              >
-                <a href={item.href}>{item.label}</a>
-              </Button>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <div key={item.label} className="relative">
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 rounded-full bg-sage/15"
+                      transition={{ type: "spring", stiffness: 400, damping: 34, mass: 0.6 }}
+                    />
+                  )}
+                  <Button
+                    variant="nav"
+                    size="sm"
+                    asChild
+                    className={
+                      "relative z-10 transition-colors " +
+                      (isActive ? "text-foreground font-medium hover:bg-transparent" : "")
+                    }
+                  >
+                    <a href={item.href} aria-current={isActive ? "true" : undefined}>
+                      {item.label}
+                    </a>
+                  </Button>
+                </div>
+              );
+            })}
             <Button variant="nav" size="sm" asChild>
               <Link to="/community">Community</Link>
             </Button>
