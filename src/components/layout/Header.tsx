@@ -39,7 +39,7 @@ export const Header = () => {
       frame = 0;
       measure();
 
-      const line = 140; // just below the fixed header
+      const line = offsetRef.current; // just below the fixed header
       let current = sectionIds[0];
 
       for (const id of sectionIds) {
