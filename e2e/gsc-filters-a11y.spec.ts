@@ -25,7 +25,7 @@ const assertFilterA11y = async (page: Page) => {
   const rangeRole = await range.getAttribute("role");
   if (rangeRole === "combobox") {
     await expect(range).toHaveAttribute("aria-expanded", /true|false/);
-    await expect(range).toHaveAttribute("aria-haspopup", /listbox|dialog/);
+    await expect(range).toHaveAttribute("aria-controls", /.+/);
   }
 
   // Accessible names must resolve (never empty).
@@ -85,6 +85,7 @@ test.describe("Search Performance filter controls accessibility", () => {
     await openDashboard(page);
 
     const range = page.locator("#gsc-range");
+    await expect(range).toBeEnabled({ timeout: 15_000 });
     await range.focus();
     await expect(range).toHaveAttribute("aria-expanded", "false");
 
