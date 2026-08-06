@@ -19,6 +19,8 @@ const sectionIds = navItems.map((item) => item.href.slice(1));
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const headerRef = useRef<HTMLElement | null>(null);
+  const offsetRef = useRef(140);
 
   useEffect(() => {
     // Scroll-position based detection: works for sections taller than the
@@ -26,8 +28,17 @@ export const Header = () => {
     // which caused long sections like "Campus" to be skipped).
     let frame = 0;
 
+    const measure = () => {
+      const rect = headerRef.current?.getBoundingClientRect();
+      // Bottom edge of the sticky header + a small buffer, so the indicator
+      // stays accurate when the header grows/shrinks (mobile menu, breakpoints).
+      offsetRef.current = rect ? rect.bottom + 24 : 140;
+    };
+
     const update = () => {
       frame = 0;
+      measure();
+
       const line = 140; // just below the fixed header
       let current = sectionIds[0];
 
