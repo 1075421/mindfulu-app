@@ -270,7 +270,6 @@ const GSCPerformancePanel = () => {
               <Select
                 value={siteUrl}
                 onValueChange={(v) => applySite(v)}
-                disabled={loading}
               >
                 <SelectTrigger id="gsc-site"><SelectValue placeholder="Select a site" /></SelectTrigger>
                 <SelectContent>
@@ -286,13 +285,12 @@ const GSCPerformancePanel = () => {
                 placeholder="https://example.com/"
                 onChange={(e) => setSiteUrl(e.target.value)}
                 onBlur={() => safeSet(STORAGE_KEY, siteUrl)}
-                disabled={loading}
               />
             )}
           </div>
           <div>
             <Label htmlFor="gsc-range" className="text-xs">Range</Label>
-            <Select value={String(days)} onValueChange={(v) => { const n = Number(v); if (Number.isFinite(n) && n > 0) applyDays(n); }} disabled={loading}>
+            <Select value={String(days)} onValueChange={(v) => { const n = Number(v); if (Number.isFinite(n) && n > 0) applyDays(n); }}>
               <SelectTrigger id="gsc-range"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="7">Last 7 days</SelectItem>
