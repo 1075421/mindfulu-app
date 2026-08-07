@@ -141,6 +141,43 @@ export const ContactSection = () => {
                   .
                 </p>
               </div>
+
+              {/* Direct Email */}
+              <div className="mt-6 sm:mt-8 p-3 sm:p-4 bg-secondary/50 rounded-lg border border-border/50">
+                <p className="text-sm font-medium text-foreground mb-2">
+                  Prefer email? Reach out directly:
+                </p>
+                <a
+                  href="mailto:ekakshyas@gmail.com"
+                  className="inline-flex items-center gap-2 text-sm text-foreground hover:text-sage-dark transition-colors group"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#EA4335"
+                      d="M5.5 3.5h13A3.5 3.5 0 0 1 22 7v10a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 17V7a3.5 3.5 0 0 1 3.5-3.5z"
+                    />
+                    <path
+                      fill="#4285F4"
+                      d="M22 7v10c0 .34-.05.67-.14.98L12 12.5 2.14 17.98A3.5 3.5 0 0 1 2 17V7l10 5.5L22 7z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M2.14 17.98 12 12.5l9.86 5.48A3.5 3.5 0 0 1 18.5 20.5h-13a3.5 3.5 0 0 1-3.36-2.52z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M22 7l-10 5.5L2 7a3.5 3.5 0 0 1 3.5-3.5h13A3.5 3.5 0 0 1 22 7z"
+                    />
+                  </svg>
+                  <span className="underline-offset-2 group-hover:underline">
+                    ekakshyas@gmail.com
+                  </span>
+                </a>
+              </div>
             </motion.div>
 
             {/* Right Column - Form */}
