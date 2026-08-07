@@ -20,6 +20,7 @@ export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const headerRef = useRef<HTMLElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
   const offsetRef = useRef(140);
 
   useEffect(() => {
@@ -29,11 +30,13 @@ export const Header = () => {
     let frame = 0;
 
     const measure = () => {
-      const rect = headerRef.current?.getBoundingClientRect();
-      // Bottom edge of the sticky header + a small buffer, so the indicator
-      // stays accurate when the header grows/shrinks (mobile menu, breakpoints).
+      // Measure only the sticky bar row, NOT the whole header: on mobile the
+      // expanded nav panel adds height and would push the detection line far
+      // down the page, misaligning the active indicator.
+      const rect = barRef.current?.getBoundingClientRect();
       offsetRef.current = rect ? rect.bottom + 24 : 140;
     };
+
 
     const update = () => {
       frame = 0;
