@@ -132,10 +132,6 @@ export const Header = () => {
                 </div>
               );
             })}
-            <Button variant="nav" size="sm" asChild>
-              <Link to="/community">Community</Link>
-            </Button>
-          </nav>
 
           {/* Theme Toggle (Desktop) */}
           <div className="hidden md:flex">
@@ -175,14 +171,6 @@ export const Header = () => {
                   <a href={item.href}>{item.label}</a>
                 </Button>
               ))}
-              <Button
-                variant="nav"
-                className="justify-start h-11"
-                asChild
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Link to="/community">Community</Link>
-              </Button>
               <div className="flex items-center justify-between pt-2 mt-1 border-t border-border/50">
                 <span className="text-sm text-muted-foreground pl-3">Theme</span>
                 <ThemeToggle />
