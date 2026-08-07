@@ -92,7 +92,7 @@ export const Header = () => {
       className="fixed top-[30px] sm:top-[36px] left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
     >
       <div className="container mx-auto px-3 sm:px-4">
-        <div className="flex items-center justify-between h-14 sm:h-16">
+        <div ref={barRef} className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2 group">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sage flex items-center justify-center group-hover:scale-105 transition-transform">
