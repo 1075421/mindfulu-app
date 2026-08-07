@@ -69,8 +69,9 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    // Recompute when the header itself resizes (mobile menu, font scaling)
+    // Recompute when the bar row resizes (breakpoint change, font scaling)
     const ro = new ResizeObserver(onScroll);
+    if (barRef.current) ro.observe(barRef.current);
     if (headerRef.current) ro.observe(headerRef.current);
 
     return () => {
