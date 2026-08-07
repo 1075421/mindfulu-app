@@ -20,6 +20,7 @@ export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const headerRef = useRef<HTMLElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
   const offsetRef = useRef(140);
 
   useEffect(() => {
@@ -29,11 +30,13 @@ export const Header = () => {
     let frame = 0;
 
     const measure = () => {
-      const rect = headerRef.current?.getBoundingClientRect();
-      // Bottom edge of the sticky header + a small buffer, so the indicator
-      // stays accurate when the header grows/shrinks (mobile menu, breakpoints).
+      // Measure only the sticky bar row, NOT the whole header: on mobile the
+      // expanded nav panel adds height and would push the detection line far
+      // down the page, misaligning the active indicator.
+      const rect = barRef.current?.getBoundingClientRect();
       offsetRef.current = rect ? rect.bottom + 24 : 140;
     };
+
 
     const update = () => {
       frame = 0;
@@ -66,8 +69,9 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    // Recompute when the header itself resizes (mobile menu, font scaling)
+    // Recompute when the bar row resizes (breakpoint change, font scaling)
     const ro = new ResizeObserver(onScroll);
+    if (barRef.current) ro.observe(barRef.current);
     if (headerRef.current) ro.observe(headerRef.current);
 
     return () => {
@@ -88,7 +92,7 @@ export const Header = () => {
       className="fixed top-[30px] sm:top-[36px] left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
     >
       <div className="container mx-auto px-3 sm:px-4">
-        <div className="flex items-center justify-between h-14 sm:h-16">
+        <div ref={barRef} className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2 group">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sage flex items-center justify-center group-hover:scale-105 transition-transform">
