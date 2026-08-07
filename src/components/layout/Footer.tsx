@@ -1,6 +1,24 @@
 import { Heart, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 
+function GmailIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+      <path d="M2 6.5C2 5.67 2.67 5 3.5 5h17c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-17C2.67 19 2 18.33 2 17.5v-11Z" fill="#EA4335" />
+      <path d="M2 7.2 12 14l10-6.8" stroke="#fff" strokeWidth="1.4" fill="#fff" opacity="0" />
+      <path d="M2 6.5C2 5.67 2.67 5 3.5 5h17c.83 0 1.5.67 1.5 1.5L12 13 2 6.5Z" fill="#C5221F" />
+      <path d="M2 6.2 12 13l10-6.8v11.3c0 .83-.67 1.5-1.5 1.5h-17C2.67 19 2 18.33 2 17.5V6.2Z" fill="url(#g)" opacity="0" />
+      <path d="M2 6.5 12 13l10-6.5v11c0 .83-.67 1.5-1.5 1.5h-17C2.67 19 2 18.33 2 17.5v-11Z" fill="#FBBC04" />
+      <path d="M2 6.5 12 13l10-6.5" stroke="#fff" strokeWidth="1.6" />
+      <path d="M2 18.5 12 13l10 5.5" stroke="#fff" strokeWidth="1.6" opacity="0" />
+      <path d="M2 6.5 12 13l10-6.5v11c0 .83-.67 1.5-1.5 1.5h-17C2.67 19 2 18.33 2 17.5v-11Z" fill="#4285F4" opacity="0.15" />
+      <path d="M2 6.5C2 5.67 2.67 5 3.5 5h17c.83 0 1.5.67 1.5 1.5L12 13 2 6.5Z" fill="#EA4335" />
+      <path d="M2 17.5 12 11l10 6.5c0 .83-.67 1.5-1.5 1.5h-17C2.67 19 2 18.33 2 17.5Z" fill="#34A853" />
+      <path d="M2 6.5 12 13l10-6.5" stroke="#fff" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
 export const Footer = () => {
   return (
     <footer className="py-8 sm:py-12 bg-secondary/50 border-t border-border">
