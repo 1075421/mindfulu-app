@@ -132,6 +132,7 @@ export const Header = () => {
                 </div>
               );
             })}
+          </nav>
 
           {/* Theme Toggle (Desktop) */}
           <div className="hidden md:flex">
