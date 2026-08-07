@@ -71,9 +71,19 @@ export const Footer = () => {
           <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
             Follow us on our account <span className="font-semibold text-sage-dark">@yourvoicematters6</span>
           </p>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage/15 text-sage-dark">
-            <Instagram className="w-5 h-5" />
-            <span className="font-medium text-sm">Instagram</span>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage/15 text-sage-dark">
+              <Instagram className="w-5 h-5" />
+              <span className="font-medium text-sm">Instagram</span>
+            </div>
+            <a
+              href="mailto:ekakshyas@gmail.com"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage/15 text-sage-dark hover:underline transition-colors"
+              aria-label="Email us at ekakshyas@gmail.com"
+            >
+              <GmailIcon className="w-5 h-5" />
+              <span className="font-medium text-sm">ekakshyas@gmail.com</span>
+            </a>
           </div>
         </div>
 
