@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { CrisisBanner } from "@/components/layout/CrisisBanner";
 import { Footer } from "@/components/layout/Footer";
