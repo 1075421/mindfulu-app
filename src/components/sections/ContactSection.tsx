@@ -343,7 +343,39 @@ export const ContactSection = () => {
                   </>
                 )}
               </Button>
+
+              {pending && (
+                <div className="p-4 rounded-lg bg-secondary/60 border border-border space-y-3">
+                  <p className="text-sm font-medium text-foreground">
+                    Didn't your email app open?
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Some browsers block email apps from opening automatically. Use one of
+                    these instead — your message is already written out for you.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" variant="outline" size="sm" asChild>
+                      <a href={pending.gmail} target="_blank" rel="noopener noreferrer">
+                        Open in Gmail
+                      </a>
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" asChild>
+                      <a href={pending.mailto}>Open email app</a>
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
+                      Copy message
+                    </Button>
+                    <Button type="button" variant="ghost" size="sm" onClick={handleStartOver}>
+                      Start over
+                    </Button>
+                  </div>
+                  <pre className="text-xs text-muted-foreground whitespace-pre-wrap break-words max-h-40 overflow-auto bg-card p-3 rounded border border-border/50">
+                    {pending.plain}
+                  </pre>
+                </div>
+              )}
             </motion.form>
+
           </div>
         </div>
       </div>
