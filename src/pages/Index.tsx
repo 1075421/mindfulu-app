@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/layout/Header";
 import { CrisisBanner } from "@/components/layout/CrisisBanner";
@@ -20,6 +21,19 @@ import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const location = useLocation();
+
+  // Scroll to the requested section when arriving from another page (e.g. /#campus)
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const scroll = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const t = window.setTimeout(scroll, 120);
+    return () => window.clearTimeout(t);
+  }, [location.hash, location.key]);
 
   useEffect(() => {
     trackPageView();

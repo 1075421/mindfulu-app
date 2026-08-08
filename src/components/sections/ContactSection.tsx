@@ -51,13 +51,32 @@ export const ContactSection = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    // Deliver the message straight to the MindfulU inboxes via the visitor's
+    // mail client — nothing is stored on a server, keeping stories private.
+    const recipients = "ekakshyas@gmail.com,munnu1808@gmail.com";
+    const subject = isAnonymous
+      ? "MindfulU — Anonymous story / message"
+      : `MindfulU — Message from ${formData.name || "a student"}`;
+    const bodyLines = [
+      isAnonymous ? "From: Anonymous" : `From: ${formData.name}`,
+      isAnonymous ? "" : `Email: ${formData.email}`,
+      "",
+      formData.message,
+      "",
+      "— Sent from the MindfulU “Share Your Story” form",
+    ].filter((line) => line !== undefined);
+
+    const mailto = `mailto:${recipients}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+    window.location.href = mailto;
 
     toast({
-      title: "Message sent!",
+      title: "Opening your email app…",
       description: isAnonymous
-        ? "Your anonymous message has been received. Thank you for reaching out."
-        : "Thank you for reaching out. We'll get back to you soon.",
+        ? "Your anonymous message is ready to send — just hit send in your email app."
+        : "Your message is ready to send — just hit send in your email app.",
     });
 
     trackContactSubmission();
@@ -65,6 +84,7 @@ export const ContactSection = () => {
     setIsAnonymous(false);
     setIsSubmitting(false);
   };
+
 
   return (
     <section id="contact" className="py-16 sm:py-24 bg-background">
