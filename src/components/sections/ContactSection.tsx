@@ -39,6 +39,11 @@ export const ContactSection = () => {
   });
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [pending, setPending] = useState<{
+    mailto: string;
+    gmail: string;
+    plain: string;
+  } | null>(null);
 
   const handlePromptClick = (prompt: string) => {
     setFormData((prev) => ({
@@ -57,33 +62,69 @@ export const ContactSection = () => {
     const subject = isAnonymous
       ? "MindfulU — Anonymous story / message"
       : `MindfulU — Message from ${formData.name || "a student"}`;
-    const bodyLines = [
+    const body = [
       isAnonymous ? "From: Anonymous" : `From: ${formData.name}`,
       isAnonymous ? "" : `Email: ${formData.email}`,
       "",
       formData.message,
       "",
       "— Sent from the MindfulU “Share Your Story” form",
-    ].filter((line) => line !== undefined);
+    ].join("\n");
 
     const mailto = `mailto:${recipients}?subject=${encodeURIComponent(
       subject,
-    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    )}&body=${encodeURIComponent(body)}`;
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      recipients,
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    window.location.href = mailto;
+    // Use a real anchor click instead of window.location: embedded/preview
+    // frames block top-level navigation to mailto: and silently do nothing.
+    try {
+      const a = document.createElement("a");
+      a.href = mailto;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch {
+      // ignored — the fallback panel below always gives the user a way through
+    }
+
+    setPending({ mailto, gmail, plain: `To: ${recipients}\nSubject: ${subject}\n\n${body}` });
 
     toast({
-      title: "Opening your email app…",
-      description: isAnonymous
-        ? "Your anonymous message is ready to send — just hit send in your email app."
-        : "Your message is ready to send — just hit send in your email app.",
+      title: "Your message is ready to send",
+      description:
+        "If your email app didn't open, use the Gmail button or copy the message below.",
     });
 
     trackContactSubmission();
-    setFormData({ name: "", email: "", message: "" });
-    setIsAnonymous(false);
     setIsSubmitting(false);
   };
+
+  const handleCopy = async () => {
+    if (!pending) return;
+    try {
+      await navigator.clipboard.writeText(pending.plain);
+      toast({ title: "Copied", description: "Message copied to your clipboard." });
+    } catch {
+      toast({
+        title: "Couldn't copy",
+        description: "Please select the text manually and copy it.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleStartOver = () => {
+    setPending(null);
+    setFormData({ name: "", email: "", message: "" });
+    setIsAnonymous(false);
+  };
+
+
 
 
   return (
@@ -302,7 +343,39 @@ export const ContactSection = () => {
                   </>
                 )}
               </Button>
+
+              {pending && (
+                <div className="p-4 rounded-lg bg-secondary/60 border border-border space-y-3">
+                  <p className="text-sm font-medium text-foreground">
+                    Didn't your email app open?
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Some browsers block email apps from opening automatically. Use one of
+                    these instead — your message is already written out for you.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" variant="outline" size="sm" asChild>
+                      <a href={pending.gmail} target="_blank" rel="noopener noreferrer">
+                        Open in Gmail
+                      </a>
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" asChild>
+                      <a href={pending.mailto}>Open email app</a>
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
+                      Copy message
+                    </Button>
+                    <Button type="button" variant="ghost" size="sm" onClick={handleStartOver}>
+                      Start over
+                    </Button>
+                  </div>
+                  <pre className="text-xs text-muted-foreground whitespace-pre-wrap break-words max-h-40 overflow-auto bg-card p-3 rounded border border-border/50">
+                    {pending.plain}
+                  </pre>
+                </div>
+              )}
             </motion.form>
+
           </div>
         </div>
       </div>
