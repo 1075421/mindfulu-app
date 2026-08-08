@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Heart, Menu, X } from "lucide-react";
 
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -17,6 +18,15 @@ const navItems = [
 const sectionIds = navItems.map((item) => item.href.slice(1));
 
 export const Header = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const onHome = location.pathname === "/";
+  const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`);
+  const handleNav = (e: React.MouseEvent, hash: string) => {
+    if (onHome) return;
+    e.preventDefault();
+    navigate(`/${hash}`);
+  };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const headerRef = useRef<HTMLElement | null>(null);
@@ -94,7 +104,7 @@ export const Header = () => {
       <div className="container mx-auto px-3 sm:px-4">
         <div ref={barRef} className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-2 group">
+          <a href={hrefFor("#home")} onClick={(e) => handleNav(e, "#home")} className="flex items-center gap-2 group">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sage flex items-center justify-center group-hover:scale-105 transition-transform">
               <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
             </div>
@@ -125,7 +135,11 @@ export const Header = () => {
                       (isActive ? "text-foreground font-medium hover:bg-transparent" : "")
                     }
                   >
-                    <a href={item.href} aria-current={isActive ? "true" : undefined}>
+                    <a
+                      href={hrefFor(item.href)}
+                      onClick={(e) => handleNav(e, item.href)}
+                      aria-current={isActive ? "true" : undefined}
+                    >
                       {item.label}
                     </a>
                   </Button>
@@ -169,7 +183,9 @@ export const Header = () => {
                   asChild
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <a href={item.href}>{item.label}</a>
+                  <a href={hrefFor(item.href)} onClick={(e) => handleNav(e, item.href)}>
+                    {item.label}
+                  </a>
                 </Button>
               ))}
               <div className="flex items-center justify-between pt-2 mt-1 border-t border-border/50">
