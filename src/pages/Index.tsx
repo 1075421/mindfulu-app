@@ -68,19 +68,25 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <ToolsSection />
         <div className="py-6 bg-background sticky top-[64px] z-30">
           <SearchBar value={searchQuery} onChange={setSearchQuery} />
         </div>
         <MoodCheckIn />
-        <BreathingSection />
-        <GroundingSection />
-        <JournalSection />
+        <div id="wellness">
+          <BreathingSection />
+          <GroundingSection />
+          <JournalSection />
+        </div>
         <ResourcesSection searchQuery={searchQuery} />
-        <CampusSection />
         <VideosSection searchQuery={searchQuery} />
         <TipsSection searchQuery={searchQuery} />
+        <QuickSupportSection />
+        <CampusSection />
+        <MissionSection />
         <ContactSection />
       </main>
+
       <Footer />
       <BackToTop />
     </div>
