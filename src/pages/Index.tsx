@@ -16,6 +16,9 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { BreathingSection } from "@/components/sections/BreathingSection";
 import { GroundingSection } from "@/components/sections/GroundingSection";
 import { JournalSection } from "@/components/sections/JournalSection";
+import { ToolsSection } from "@/components/sections/ToolsSection";
+import { QuickSupportSection } from "@/components/sections/QuickSupportSection";
+import { MissionSection } from "@/components/sections/MissionSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
 
