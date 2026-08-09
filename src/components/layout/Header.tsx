@@ -112,7 +112,7 @@ export const Header = () => {
               <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
             </div>
             <span className="font-serif text-lg sm:text-xl font-semibold text-foreground">
-              MindfulPath
+              MindfulU
             </span>
           </a>
 
