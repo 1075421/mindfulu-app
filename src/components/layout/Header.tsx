@@ -15,7 +15,6 @@ const navItems = [
   { label: "Tips", href: "#tips" },
   { label: "Support", href: "#support" },
   { label: "Campus", href: "#campus" },
-  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
