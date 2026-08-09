@@ -16,6 +16,9 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { BreathingSection } from "@/components/sections/BreathingSection";
 import { GroundingSection } from "@/components/sections/GroundingSection";
 import { JournalSection } from "@/components/sections/JournalSection";
+import { ToolsSection } from "@/components/sections/ToolsSection";
+import { QuickSupportSection } from "@/components/sections/QuickSupportSection";
+import { MissionSection } from "@/components/sections/MissionSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
 
@@ -68,19 +71,25 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <ToolsSection />
         <div className="py-6 bg-background sticky top-[64px] z-30">
           <SearchBar value={searchQuery} onChange={setSearchQuery} />
         </div>
         <MoodCheckIn />
-        <BreathingSection />
-        <GroundingSection />
-        <JournalSection />
+        <div id="wellness">
+          <BreathingSection />
+          <GroundingSection />
+          <JournalSection />
+        </div>
         <ResourcesSection searchQuery={searchQuery} />
-        <CampusSection />
         <VideosSection searchQuery={searchQuery} />
         <TipsSection searchQuery={searchQuery} />
+        <QuickSupportSection />
+        <CampusSection />
+        <MissionSection />
         <ContactSection />
       </main>
+
       <Footer />
       <BackToTop />
     </div>

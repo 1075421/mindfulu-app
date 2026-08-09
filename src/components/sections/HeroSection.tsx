@@ -46,7 +46,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mt-6 sm:mt-8 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-semibold leading-tight"
           >
-            Your Mental Health{" "}
+            MindfulU — Your Mental Health{" "}
             <span className="text-gradient">Matters</span>
           </motion.h1>
 
@@ -56,21 +56,36 @@ export const HeroSection = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto"
           >
-            Empowering students and young adults with resources, guidance, and support for mental well-being, effective communication, and lasting motivation.
+            Free, accessible mental health awareness, wellness practices, and educational
+            resources — made for students.
           </motion.p>
+
+          {/* CTAs */}
+          <motion.div
+            {...fadeInUp}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-7 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
+          >
+            <Button variant="hero" asChild className="w-full sm:w-auto">
+              <a href="#tools">Get Started</a>
+            </Button>
+            <Button variant="heroOutline" asChild className="w-full sm:w-auto">
+              <a href="#resources">Explore Resources</a>
+            </Button>
+          </motion.div>
 
           {/* Stats */}
           <motion.div
             {...fadeInUp}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-8 sm:mt-12 grid grid-cols-3 gap-4 sm:gap-8"
+            transition={{ duration: 0.5, delay: 0.45 }}
+            className="mt-10 sm:mt-14 grid grid-cols-3 gap-4 sm:gap-8"
           >
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.value}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.45 + index * 0.1 }}
                 className="text-center"
               >
                 <div className="stat-number text-3xl sm:text-4xl md:text-5xl">{stat.value}</div>
@@ -79,19 +94,6 @@ export const HeroSection = () => {
             ))}
           </motion.div>
 
-          {/* CTAs */}
-          <motion.div
-            {...fadeInUp}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-8 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
-          >
-            <Button variant="hero" asChild className="w-full sm:w-auto">
-              <a href="#resources">Explore Resources</a>
-            </Button>
-            <Button variant="heroOutline" asChild className="w-full sm:w-auto">
-              <a href="#videos">Watch Videos</a>
-            </Button>
-          </motion.div>
 
           {/* Scroll indicator */}
           <motion.div

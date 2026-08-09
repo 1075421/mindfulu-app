@@ -8,10 +8,13 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
   { label: "Home", href: "#home" },
+  { label: "Explore", href: "#tools" },
+  { label: "Wellness", href: "#wellness" },
   { label: "Resources", href: "#resources" },
-  { label: "Campus", href: "#campus" },
   { label: "Videos", href: "#videos" },
   { label: "Tips", href: "#tips" },
+  { label: "Support", href: "#support" },
+  { label: "Campus", href: "#campus" },
   { label: "Contact", href: "#contact" },
 ];
 
