@@ -94,33 +94,35 @@ export const HeroSection = () => {
             ))}
           </motion.div>
 
+          {/* Quote */}
+          <motion.blockquote
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.7 }}
+            className="mt-8 sm:mt-10 max-w-xl mx-auto text-sm sm:text-base italic text-muted-foreground"
+          >
+            "It's okay to not be okay. What matters is that you reach out and take the first step."
+          </motion.blockquote>
 
           {/* Scroll indicator */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="mt-10 sm:mt-16 flex flex-col items-center text-muted-foreground"
+            transition={{ duration: 0.5, delay: 0.8 }}
+            className="mt-8 sm:mt-10 flex justify-center text-muted-foreground"
           >
-            <span className="text-xs sm:text-sm">Scroll to explore</span>
-            <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
-              <ChevronDown className="w-5 h-5 mt-2" />
-            </motion.div>
+            <motion.a
+              href="#tools"
+              aria-label="Scroll to explore MindfulU"
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <ChevronDown className="w-5 h-5" />
+            </motion.a>
           </motion.div>
         </div>
-
-        {/* Quote */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-12 sm:mt-20 max-w-2xl mx-auto text-center"
-        >
-          <blockquote className="text-base sm:text-lg italic text-muted-foreground">
-            "It's okay to not be okay. What matters is that you reach out and take the first step."
-          </blockquote>
-        </motion.div>
       </div>
+
     </section>
   );
 };
