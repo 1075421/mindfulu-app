@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Heart, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -107,13 +108,11 @@ export const Header = () => {
       <div className="container mx-auto px-3 sm:px-4">
         <div ref={barRef} className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
-          <a href={hrefFor("#home")} onClick={(e) => handleNav(e, "#home")} className="flex items-center gap-2 group">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sage flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
-            </div>
-            <span className="font-serif text-lg sm:text-xl font-semibold text-foreground">
-              MindfulU
-            </span>
+          <a href={hrefFor("#home")} onClick={(e) => handleNav(e, "#home")} className="flex items-center group">
+            <Logo
+              markClassName="w-8 h-8 sm:w-9 sm:h-9 group-hover:scale-105 transition-transform"
+              textClassName="text-lg sm:text-xl"
+            />
           </a>
 
           {/* Desktop Navigation */}

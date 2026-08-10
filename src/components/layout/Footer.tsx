@@ -1,5 +1,6 @@
-import { Heart, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Logo } from "@/components/brand/Logo";
 
 function GmailIcon({ className }: { className?: string }) {
   return (
