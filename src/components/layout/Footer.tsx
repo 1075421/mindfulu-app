@@ -1,5 +1,6 @@
-import { Heart, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Logo } from "@/components/brand/Logo";
 
 function GmailIcon({ className }: { className?: string }) {
   return (
@@ -25,14 +26,8 @@ export const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center gap-4 sm:gap-6 md:flex-row md:justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-sage flex items-center justify-center">
-              <Heart className="w-4 h-4 text-primary-foreground" />
-            </div>
-            <span className="font-serif text-lg font-semibold text-foreground">
-              MindfulPath
-            </span>
-          </div>
+          <Logo />
+
 
           {/* Links */}
           <nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm">
@@ -61,7 +56,7 @@ export const Footer = () => {
 
           {/* Copyright */}
           <p className="text-xs sm:text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} MindfulPath. All rights reserved.
+            © {new Date().getFullYear()} MindfulU. All rights reserved.
           </p>
         </div>
 
