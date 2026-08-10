@@ -8,8 +8,10 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
-import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle, SearchX, Database } from "lucide-react";
+import { MousePointerClick, Eye, TrendingUp, ArrowUpDown, RefreshCw, AlertCircle, SearchX, Database, Lock, LogOut } from "lucide-react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/hooks/use-session";
 import { safeGet, safeSet } from "@/lib/safe-storage";
 
 interface Row {
@@ -515,4 +517,52 @@ const GSCPerformancePanel = () => {
   );
 };
 
-export default GSCPerformancePanel;
+/** Search Console data is owner-only, so the panel renders behind an auth gate. */
+const GSCPerformanceSection = () => {
+  const { session, loading } = useSession();
+
+  if (loading) {
+    return (
+      <Card className="p-6 mb-8">
+        <Skeleton className="h-6 w-48 mb-2" />
+        <Skeleton className="h-4 w-72" />
+      </Card>
+    );
+  }
+
+  if (!session) {
+    return (
+      <Card className="p-6 mb-8 text-center">
+        <Lock className="w-8 h-8 mx-auto mb-3 text-muted-foreground" />
+        <h2 className="text-xl font-serif font-bold text-foreground mb-1">Search Performance</h2>
+        <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
+          Google Search Console analytics are private to the site owner. Sign in to view clicks,
+          impressions, and top queries.
+        </p>
+        <Button asChild variant="outline" size="sm">
+          <Link to="/auth">Sign in</Link>
+        </Button>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="mb-8">
+      <GSCPerformancePanel />
+      <div className="flex justify-end mt-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => supabase.auth.signOut()}
+          className="text-muted-foreground"
+        >
+          <LogOut className="w-4 h-4 mr-2" />
+          Sign out
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default GSCPerformanceSection;
+

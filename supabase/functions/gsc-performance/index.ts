@@ -1,4 +1,5 @@
 // Edge function: proxies Google Search Console Search Analytics via Lovable connector gateway
+import { createClient } from "npm:@supabase/supabase-js@2";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -45,6 +46,24 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") {
     return jsonError("Method not allowed", 405);
   }
+
+  // Require an authenticated user session before touching Search Console data
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader?.startsWith("Bearer ")) {
+    return jsonError("Unauthorized", 401);
+  }
+  const token = authHeader.slice("Bearer ".length).trim();
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    { global: { headers: { Authorization: authHeader } } },
+  );
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+  const claims = claimsData?.claims as { sub?: string; role?: string } | undefined;
+  if (claimsError || !claims?.sub || claims.role !== "authenticated") {
+    return jsonError("Unauthorized", 401);
+  }
+
 
   const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
   const GSC_KEY = Deno.env.get("GOOGLE_SEARCH_CONSOLE_API_KEY");

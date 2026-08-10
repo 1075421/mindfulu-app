@@ -7,6 +7,7 @@ import { ThemeProvider } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
 import Dashboard from "./pages/Dashboard";
+import Auth from "./pages/Auth";
 import SavedResources from "./pages/SavedResources";
 import Community from "./pages/Community";
 import NotFound from "./pages/NotFound";
@@ -41,6 +42,7 @@ const AnimatedRoutes = () => {
         <Routes location={location}>
           <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/auth" element={<Auth />} />
           <Route path="/saved" element={<SavedResources />} />
           <Route path="/community" element={<Community />} />
           <Route path="*" element={<NotFound />} />
