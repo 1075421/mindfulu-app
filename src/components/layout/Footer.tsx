@@ -56,7 +56,7 @@ export const Footer = () => {
 
           {/* Copyright */}
           <p className="text-xs sm:text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} MindfulPath. All rights reserved.
+            © {new Date().getFullYear()} MindfulU. All rights reserved.
           </p>
         </div>
 
