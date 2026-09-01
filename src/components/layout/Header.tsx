@@ -110,7 +110,7 @@ export const Header = () => {
           {/* Logo */}
           <a href={hrefFor("#home")} onClick={(e) => handleNav(e, "#home")} className="flex items-center group">
             <Logo
-              markClassName="w-8 h-8 sm:w-9 sm:h-9 group-hover:scale-105 transition-transform"
+              markClassName="h-8 w-10 sm:h-9 sm:w-11 group-hover:scale-105 transition-transform"
               textClassName="text-lg sm:text-xl"
             />
           </a>
