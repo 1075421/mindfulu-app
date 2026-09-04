@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ChevronDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -70,7 +71,7 @@ export const HeroSection = () => {
               <a href="#tools">Get Started</a>
             </Button>
             <Button variant="heroOutline" asChild className="w-full sm:w-auto">
-              <a href="#resources">Explore Resources</a>
+              <Link to="/resources">Explore Resources</Link>
             </Button>
           </motion.div>
 

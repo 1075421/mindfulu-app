@@ -84,11 +84,7 @@ export const ToolsSection = () => {
               <h3 className="mt-4 text-lg font-serif font-semibold">{tool.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground flex-1">{tool.description}</p>
               <Button variant="ghost" asChild className="mt-4 self-start px-0 hover:bg-transparent text-sage">
-                {tool.to ? (
-                  <Link to={tool.to}>{tool.action} →</Link>
-                ) : (
-                  <a href={tool.href}>{tool.action} →</a>
-                )}
+                <Link to={tool.to}>{tool.action} →</Link>
               </Button>
             </motion.div>
           ))}
