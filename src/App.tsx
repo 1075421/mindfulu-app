@@ -6,6 +6,11 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
+import Learn from "./pages/Learn";
+import Explore from "./pages/Explore";
+import Wellness from "./pages/Wellness";
+import Resources from "./pages/Resources";
+import Support from "./pages/Support";
 import Dashboard from "./pages/Dashboard";
 import Auth from "./pages/Auth";
 import SavedResources from "./pages/SavedResources";
@@ -16,13 +21,13 @@ import { AccessibilityProvider } from "./hooks/use-accessibility";
 const queryClient = new QueryClient();
 
 const pageVariants = {
-  initial: { opacity: 0, y: 12 },
+  initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -12 },
+  exit: { opacity: 0, y: -8 },
 };
 
 const pageTransition = {
-  duration: 0.3,
+  duration: 0.25,
   ease: "easeInOut" as const,
 };
 
@@ -41,6 +46,11 @@ const AnimatedRoutes = () => {
       >
         <Routes location={location}>
           <Route path="/" element={<Index />} />
+          <Route path="/learn" element={<Learn />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/wellness" element={<Wellness />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/support" element={<Support />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/saved" element={<SavedResources />} />

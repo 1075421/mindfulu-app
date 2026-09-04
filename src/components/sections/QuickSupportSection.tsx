@@ -20,7 +20,7 @@ const supports = [
     icon: LifeBuoy,
     title: "Campus support",
     detail: "Find counseling and student services on your campus.",
-    href: "#campus",
+    href: "/resources#campus",
     cta: "See campus help",
   },
 ];

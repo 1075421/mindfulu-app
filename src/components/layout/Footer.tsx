@@ -30,19 +30,22 @@ export const Footer = () => {
 
 
           {/* Links */}
-          <nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm">
-            <a href="#resources" className="text-muted-foreground hover:text-foreground transition-colors">
+          <nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm" aria-label="Footer">
+            <Link to="/learn" className="text-muted-foreground hover:text-foreground transition-colors">
+              Learn
+            </Link>
+            <Link to="/explore" className="text-muted-foreground hover:text-foreground transition-colors">
+              Explore
+            </Link>
+            <Link to="/wellness" className="text-muted-foreground hover:text-foreground transition-colors">
+              Wellness
+            </Link>
+            <Link to="/resources" className="text-muted-foreground hover:text-foreground transition-colors">
               Resources
-            </a>
-            <a href="#videos" className="text-muted-foreground hover:text-foreground transition-colors">
-              Videos
-            </a>
-            <a href="#tips" className="text-muted-foreground hover:text-foreground transition-colors">
-              Tips
-            </a>
-            <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">
-              Contact
-            </a>
+            </Link>
+            <Link to="/support" className="text-muted-foreground hover:text-foreground transition-colors">
+              Support
+            </Link>
             <Link to="/dashboard" className="text-muted-foreground hover:text-foreground transition-colors">
               Dashboard
             </Link>

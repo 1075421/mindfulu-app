@@ -9,28 +9,28 @@ const tools = [
     title: "Wellness Activities",
     description: "Guided box breathing, 5-4-3-2-1 grounding, and a private journal.",
     action: "Start a practice",
-    href: "#wellness",
+    to: "/wellness",
   },
   {
     icon: BookOpen,
     title: "Mental Health Resources",
     description: "Trusted organizations, hotlines, and tools — searchable and savable.",
     action: "Browse resources",
-    href: "#resources",
+    to: "/resources",
   },
   {
     icon: Video,
     title: "Educational Videos",
     description: "Short, student-friendly videos on stress, anxiety, and support.",
     action: "Watch videos",
-    href: "#videos",
+    to: "/explore",
   },
   {
     icon: Lightbulb,
     title: "Mental Health Tips",
     description: "Practical everyday habits for stress, focus, and communication.",
     action: "Read tips",
-    href: "#tips",
+    to: "/learn",
   },
   {
     icon: LayoutDashboard,
@@ -41,10 +41,10 @@ const tools = [
   },
   {
     icon: Users,
-    title: "Community & Support",
-    description: "Neurodiversity support, accessibility tools, and awareness.",
-    action: "Visit community",
-    to: "/community",
+    title: "Support & Crisis Help",
+    description: "Crisis lines, campus help, accessibility settings, and contact.",
+    action: "Get support",
+    to: "/support",
   },
 ];
 
@@ -84,11 +84,7 @@ export const ToolsSection = () => {
               <h3 className="mt-4 text-lg font-serif font-semibold">{tool.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground flex-1">{tool.description}</p>
               <Button variant="ghost" asChild className="mt-4 self-start px-0 hover:bg-transparent text-sage">
-                {tool.to ? (
-                  <Link to={tool.to}>{tool.action} →</Link>
-                ) : (
-                  <a href={tool.href}>{tool.action} →</a>
-                )}
+                <Link to={tool.to}>{tool.action} →</Link>
               </Button>
             </motion.div>
           ))}
