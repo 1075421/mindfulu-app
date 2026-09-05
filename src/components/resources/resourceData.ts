@@ -1,4 +1,4 @@
-import { Brain, MessageCircle, Sparkles, Bot } from "lucide-react";
+import { Brain, MessageCircle, Sparkles, Bot, BookOpen, Newspaper, Headphones, Smartphone } from "lucide-react";
 
 export type Resource = {
   name: string;
@@ -23,7 +23,12 @@ export const ALL_TAGS = [
   "Relationships",
   "Meditation",
   "AI Tools",
+  "Books",
+  "Articles",
+  "Podcasts",
+  "Apps",
 ] as const;
+
 
 export const resourceCategories: ResourceCategory[] = [
   {
