@@ -14,7 +14,6 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { session, loading: sessionLoading } = useSession();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
