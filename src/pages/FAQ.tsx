@@ -1,0 +1,156 @@
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { PageLayout } from "@/components/layout/PageLayout";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+
+type Faq = { q: string; a: string; extra?: React.ReactNode };
+
+const faqGroups: { title: string; items: Faq[] }[] = [
+  {
+    title: "About MindfulU",
+    items: [
+      {
+        q: "What is MindfulU?",
+        a: "MindfulU is a free mental health and wellbeing space built for college students. It brings together short guided exercises, a private wellness dashboard, a library of trusted resources, and campus and crisis support in one place.",
+      },
+      {
+        q: "Is MindfulU a replacement for therapy?",
+        a: "No. MindfulU is for education, everyday coping skills and finding help — it is not treatment and it is not a substitute for a licensed professional. If you're struggling, your campus counseling center is the best first stop.",
+      },
+      {
+        q: "Does it cost anything, or do I need an account?",
+        a: "Everything on MindfulU is free, and you don't need an account to use the exercises, resources or support pages.",
+      },
+      {
+        q: "Who is MindfulU for?",
+        a: "Mainly college and university students, including students who are neurodivergent or supporting a struggling friend. Anyone is welcome to use it, but the language and examples are written with student life in mind.",
+      },
+    ],
+  },
+  {
+    title: "Privacy",
+    items: [
+      {
+        q: "Where do my mood check-ins and journal entries go?",
+        a: "They stay on your own device, in your browser's local storage. They are never uploaded to a server, and nobody else — including us — can read them.",
+      },
+      {
+        q: "Will my entries disappear?",
+        a: "They can, if you clear your browser data, use private browsing, or switch to a different device or browser. If an entry matters to you, keep a copy somewhere else too.",
+      },
+      {
+        q: "Do you track me?",
+        a: "There is no personal tracking and no selling of data. Anything you type into an exercise, journal or check-in stays local to your browser.",
+      },
+    ],
+  },
+  {
+    title: "Using the site",
+    items: [
+      {
+        q: "Where do I start if I'm feeling overwhelmed right now?",
+        a: "Start with the breathing or grounding exercise on the Wellness page — both take under five minutes. If it's urgent, call or text 988 (Suicide & Crisis Lifeline) or go to the Support page.",
+      },
+      {
+        q: "How do I save a resource for later?",
+        a: "Tap the bookmark icon on any resource card. Saved items collect on your Saved page, and they're stored on your device just like your journal.",
+      },
+      {
+        q: "What's on the Resources page?",
+        a: "Trusted organizations and hotlines plus real books, articles, podcasts and apps you can actually use, all filterable by topic like anxiety, sleep or focus.",
+      },
+      {
+        q: "Can I make the text bigger or reduce animation?",
+        a: "Yes. The accessibility controls on the Support page let you scale text, switch to a more readable font, and reduce motion. Your choices are remembered on your device.",
+      },
+    ],
+  },
+  {
+    title: "Support & getting involved",
+    items: [
+      {
+        q: "What should I do in a crisis?",
+        a: "In the US, call or text 988 for the Suicide & Crisis Lifeline, any time, free and confidential. If someone is in immediate danger, call 911 or go to the nearest emergency room.",
+      },
+      {
+        q: "How do I get help on my own campus?",
+        a: "The Support page lists the kinds of services most campuses offer — counseling centers, dean of students, disability services and peer programs — along with how to approach each one.",
+      },
+      {
+        q: "Can I contribute an article or share my story?",
+        a: "Yes. The contact form on the Support page sends your message straight to the MindfulU team, and stories can be shared anonymously.",
+      },
+    ],
+  },
+];
+
+const FAQ = () => {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqGroups.flatMap((g) =>
+      g.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      }))
+    ),
+  };
+
+  return (
+    <PageLayout
+      title="FAQ — Common Questions About MindfulU"
+      description="Answers to common questions about MindfulU: what it is, how your private wellness data is stored, where to find resources, and how to get support in a crisis."
+      path="/faq"
+      eyebrow="FAQ"
+      heading="Questions, answered"
+      intro="What MindfulU is, how your data stays private, and where to go when you need real support."
+    >
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+
+      <section className="py-12 sm:py-16">
+        <div className="container mx-auto px-4 max-w-3xl space-y-10">
+          {faqGroups.map((group) => (
+            <div key={group.title}>
+              <h2 className="text-xl sm:text-2xl font-serif font-semibold mb-3">{group.title}</h2>
+              <Accordion type="single" collapsible className="card-elevated px-5">
+                {group.items.map((item) => (
+                  <AccordionItem key={item.q} value={item.q}>
+                    <AccordionTrigger className="text-left">{item.q}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">{item.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          ))}
+
+          <div className="p-6 rounded-xl bg-sage/10 border border-sage/20 text-center">
+            <h2 className="text-lg font-serif font-semibold">Still have a question?</h2>
+            <p className="mt-2 text-muted-foreground">
+              The Support page has crisis lines, campus help and a contact form. The Resources page has
+              books, podcasts, apps and trusted organizations.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <Button asChild>
+                <Link to="/support">Go to Support</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/resources">Browse Resources</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </PageLayout>
+  );
+};
+
+export default FAQ;
