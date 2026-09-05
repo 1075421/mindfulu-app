@@ -14,7 +14,6 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { session, loading: sessionLoading } = useSession();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -27,25 +26,12 @@ const Auth = () => {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}/dashboard` },
-        });
-        if (error) throw error;
-        toast({
-          title: "Check your email",
-          description: "Confirm your address to finish creating the account.",
-        });
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        navigate("/dashboard", { replace: true });
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       toast({
-        title: mode === "signup" ? "Sign up failed" : "Sign in failed",
+        title: "Sign in failed",
         description: err instanceof Error ? err.message : "Please try again.",
         variant: "destructive",
       });
@@ -92,7 +78,7 @@ const Auth = () => {
             <Input
               id="password"
               type="password"
-              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              autoComplete="current-password"
               required
               minLength={8}
               value={password}
@@ -101,17 +87,13 @@ const Auth = () => {
           </div>
           <Button type="submit" className="w-full" disabled={busy}>
             {busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            {mode === "signup" ? "Create account" : "Sign in"}
+            Sign in
           </Button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
-          className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground"
-        >
-          {mode === "signup" ? "Already have an account? Sign in" : "Need an owner account? Create one"}
-        </button>
+        <p className="mt-4 text-xs text-muted-foreground text-center">
+          Accounts are not open for registration. Only approved owner accounts can sign in.
+        </p>
       </Card>
     </div>
   );

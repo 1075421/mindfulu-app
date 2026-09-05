@@ -59,9 +59,21 @@ Deno.serve(async (req) => {
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
-  const claims = claimsData?.claims as { sub?: string; role?: string } | undefined;
+  const claims = claimsData?.claims as
+    | { sub?: string; role?: string; email?: string }
+    | undefined;
   if (claimsError || !claims?.sub || claims.role !== "authenticated") {
     return jsonError("Unauthorized", 401);
+  }
+
+  // Owner allow-list: only explicitly approved owner accounts may access GSC data
+  const ownerEmails = (Deno.env.get("OWNER_EMAILS") ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  const callerEmail = claims.email?.toLowerCase();
+  if (ownerEmails.length === 0 || !callerEmail || !ownerEmails.includes(callerEmail)) {
+    return jsonError("Forbidden", 403);
   }
 
 
