@@ -78,7 +78,7 @@ const Auth = () => {
             <Input
               id="password"
               type="password"
-              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              autoComplete="current-password"
               required
               minLength={8}
               value={password}
@@ -87,17 +87,13 @@ const Auth = () => {
           </div>
           <Button type="submit" className="w-full" disabled={busy}>
             {busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            {mode === "signup" ? "Create account" : "Sign in"}
+            Sign in
           </Button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
-          className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground"
-        >
-          {mode === "signup" ? "Already have an account? Sign in" : "Need an owner account? Create one"}
-        </button>
+        <p className="mt-4 text-xs text-muted-foreground text-center">
+          Accounts are not open for registration. Only approved owner accounts can sign in.
+        </p>
       </Card>
     </div>
   );
