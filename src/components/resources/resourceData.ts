@@ -1,4 +1,4 @@
-import { Brain, MessageCircle, Sparkles, Bot } from "lucide-react";
+import { Brain, MessageCircle, Sparkles, Bot, BookOpen, Newspaper, Headphones, Smartphone } from "lucide-react";
 
 export type Resource = {
   name: string;
@@ -23,7 +23,12 @@ export const ALL_TAGS = [
   "Relationships",
   "Meditation",
   "AI Tools",
+  "Books",
+  "Articles",
+  "Podcasts",
+  "Apps",
 ] as const;
+
 
 export const resourceCategories: ResourceCategory[] = [
   {
@@ -123,4 +128,173 @@ export const resourceCategories: ResourceCategory[] = [
       },
     ],
   },
+  {
+    title: "Books",
+    icon: BookOpen,
+    resources: [
+      {
+        name: "The Anxiety and Phobia Workbook — Edmund Bourne",
+        description: "A practical, exercise-based workbook widely used for panic, worry and phobias.",
+        url: "https://www.newharbinger.com/9781684034833/the-anxiety-and-phobia-workbook/",
+        tags: ["Books", "Anxiety", "Stress"],
+      },
+      {
+        name: "Feeling Good — David D. Burns",
+        description: "The classic introduction to cognitive behavioral therapy for low mood and negative thinking.",
+        url: "https://feelinggood.com/books/",
+        tags: ["Books", "Depression"],
+      },
+      {
+        name: "Why We Sleep — Matthew Walker",
+        description: "What sleep actually does for memory, mood and learning — useful before your next all-nighter.",
+        url: "https://www.sleepdiplomat.com/book",
+        tags: ["Books", "Sleep", "Focus"],
+      },
+      {
+        name: "Atomic Habits — James Clear",
+        description: "How small, repeatable routines build the study and self-care habits that stick.",
+        url: "https://jamesclear.com/atomic-habits",
+        tags: ["Books", "Focus"],
+      },
+      {
+        name: "Unwinding Anxiety — Judson Brewer",
+        description: "A mindfulness-based approach to breaking anxiety and worry loops, from a Brown University psychiatrist.",
+        url: "https://drjud.com/unwinding-anxiety-book/",
+        tags: ["Books", "Anxiety", "Meditation"],
+      },
+      {
+        name: "Maybe You Should Talk to Someone — Lori Gottlieb",
+        description: "A warm, funny memoir that demystifies what therapy is actually like.",
+        url: "https://lorigottlieb.com/books/maybe-you-should-talk-to-someone/",
+        tags: ["Books", "Relationships", "Depression"],
+      },
+    ],
+  },
+  {
+    title: "Articles & Guides",
+    icon: Newspaper,
+    resources: [
+      {
+        name: "NIMH — Caring for Your Mental Health",
+        description: "Government guide to everyday mental health care and knowing when to seek help.",
+        url: "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
+        tags: ["Articles", "Stress", "Anxiety"],
+      },
+      {
+        name: "JED Foundation — Mental Health Resource Center",
+        description: "Student-focused articles on stress, transitions, relationships and helping a friend.",
+        url: "https://jedfoundation.org/mental-health-resource-center/",
+        tags: ["Articles", "Stress", "Relationships"],
+      },
+      {
+        name: "Active Minds — Student Mental Health Resources",
+        description: "Peer-led guidance for talking about mental health on campus.",
+        url: "https://www.activeminds.org/about-mental-health/",
+        tags: ["Articles", "Relationships"],
+      },
+      {
+        name: "CDC — Tips for Better Sleep",
+        description: "Short, evidence-based sleep hygiene checklist you can start tonight.",
+        url: "https://www.cdc.gov/sleep/about/index.html",
+        tags: ["Articles", "Sleep"],
+      },
+      {
+        name: "Greater Good Magazine (UC Berkeley)",
+        description: "Research-backed articles on gratitude, resilience, kindness and connection.",
+        url: "https://greatergood.berkeley.edu/",
+        tags: ["Articles", "Meditation", "Stress"],
+      },
+      {
+        name: "NHS — Every Mind Matters",
+        description: "Plain-language self-help guides for anxiety, low mood, sleep and stress.",
+        url: "https://www.nhs.uk/every-mind-matters/",
+        tags: ["Articles", "Anxiety", "Depression", "Sleep"],
+      },
+    ],
+  },
+  {
+    title: "Podcasts",
+    icon: Headphones,
+    resources: [
+      {
+        name: "The Happiness Lab — Dr. Laurie Santos",
+        description: "Yale professor unpacks the science of what actually makes us feel better.",
+        url: "https://www.pushkin.fm/podcasts/the-happiness-lab-with-dr-laurie-santos",
+        tags: ["Podcasts", "Stress", "Focus"],
+      },
+      {
+        name: "Ten Percent Happier",
+        description: "Interviews and practical meditation advice for skeptics and beginners.",
+        url: "https://www.tenpercent.com/podcast",
+        tags: ["Podcasts", "Meditation", "Anxiety"],
+      },
+      {
+        name: "The Anxiety Coaches Podcast",
+        description: "Short episodes with concrete tools for panic, overthinking and body tension.",
+        url: "https://www.theanxietycoachespodcast.com/",
+        tags: ["Podcasts", "Anxiety"],
+      },
+      {
+        name: "Therapy for Black Girls",
+        description: "Dr. Joy Harden Bradford on mental wellness, identity and relationships.",
+        url: "https://therapyforblackgirls.com/podcast/",
+        tags: ["Podcasts", "Relationships", "Depression"],
+      },
+      {
+        name: "Huberman Lab — Mental Health Episodes",
+        description: "Stanford neuroscience on sleep, focus, stress and mood regulation.",
+        url: "https://www.hubermanlab.com/",
+        tags: ["Podcasts", "Sleep", "Focus"],
+      },
+      {
+        name: "Sleepy — Bedtime Stories",
+        description: "Calm readings of classic stories designed to help you fall asleep.",
+        url: "https://sleepy.fm/",
+        tags: ["Podcasts", "Sleep"],
+      },
+    ],
+  },
+  {
+    title: "Apps",
+    icon: Smartphone,
+    resources: [
+      {
+        name: "Insight Timer",
+        description: "Huge free library of guided meditations, sleep tracks and breathing sessions.",
+        url: "https://insighttimer.com/",
+        tags: ["Apps", "Meditation", "Sleep"],
+      },
+      {
+        name: "Calm",
+        description: "Sleep stories, breathing programs and daily meditations; many campuses offer free access.",
+        url: "https://www.calm.com/",
+        tags: ["Apps", "Sleep", "Meditation"],
+      },
+      {
+        name: "Finch — Self Care Pet",
+        description: "Gentle daily self-care goals wrapped in a game — good if habit apps feel like a chore.",
+        url: "https://finchcare.com/",
+        tags: ["Apps", "Focus", "Depression"],
+      },
+      {
+        name: "Daylio",
+        description: "Fast, private mood and habit journal — tap to log, see patterns over time.",
+        url: "https://daylio.net/",
+        tags: ["Apps", "Depression", "Focus"],
+      },
+      {
+        name: "MindShift CBT",
+        description: "Free CBT-based app from Anxiety Canada for worry, panic and avoidance.",
+        url: "https://www.anxietycanada.com/resources/mindshift-cbt/",
+        tags: ["Apps", "Anxiety", "Stress"],
+      },
+      {
+        name: "Forest",
+        description: "Grow a virtual tree while you study — a simple way to stay off your phone.",
+        url: "https://www.forestapp.cc/",
+        tags: ["Apps", "Focus"],
+      },
+    ],
+  },
 ];
+
