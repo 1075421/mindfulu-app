@@ -26,25 +26,12 @@ const Auth = () => {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}/dashboard` },
-        });
-        if (error) throw error;
-        toast({
-          title: "Check your email",
-          description: "Confirm your address to finish creating the account.",
-        });
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        navigate("/dashboard", { replace: true });
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       toast({
-        title: mode === "signup" ? "Sign up failed" : "Sign in failed",
+        title: "Sign in failed",
         description: err instanceof Error ? err.message : "Please try again.",
         variant: "destructive",
       });
