@@ -70,4 +70,19 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://calm-inner-light.lovable.app/blog/test-anxiety-before-the-exam</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://calm-inner-light.lovable.app/blog/feeling-lonely-in-a-crowded-dorm</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://calm-inner-light.lovable.app/blog/focus-when-your-brain-wont-cooperate</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
