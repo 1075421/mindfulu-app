@@ -13,6 +13,7 @@ const navItems = [
   { label: "Wellness", to: "/wellness" },
   { label: "Resources", to: "/resources" },
   { label: "Support", to: "/support" },
+  { label: "FAQ", to: "/faq" },
   { label: "Dashboard", to: "/dashboard" },
 ];
 
