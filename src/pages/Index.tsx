@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ToolsSection } from "@/components/sections/ToolsSection";
 import { QuickSupportSection } from "@/components/sections/QuickSupportSection";
 import { MissionSection } from "@/components/sections/MissionSection";
+import { BlogTeaserSection } from "@/components/sections/BlogTeaserSection";
 import { trackPageView, trackSectionView } from "@/hooks/use-analytics";
 
 const Index = () => {
@@ -35,6 +36,7 @@ const Index = () => {
     >
       <HeroSection />
       <ToolsSection />
+      <BlogTeaserSection />
       <QuickSupportSection />
       <MissionSection />
     </PageLayout>

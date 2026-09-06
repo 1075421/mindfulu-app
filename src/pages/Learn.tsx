@@ -4,6 +4,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { TipsSection } from "@/components/sections/TipsSection";
 import { AwarenessSection } from "@/components/sections/community/AwarenessSection";
 import { GetInvolvedSection } from "@/components/sections/community/GetInvolvedSection";
+import { BlogTeaserSection } from "@/components/sections/BlogTeaserSection";
 
 const Learn = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -21,6 +22,7 @@ const Learn = () => {
         <SearchBar value={searchQuery} onChange={setSearchQuery} />
       </div>
       <TipsSection searchQuery={searchQuery} />
+      <BlogTeaserSection heading="Latest articles" subheading="New reads on stress, sleep, focus and asking for help." />
       <AwarenessSection />
       <GetInvolvedSection />
     </PageLayout>

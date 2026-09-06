@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 
-type Faq = { q: string; a: string; extra?: React.ReactNode };
+type Faq = { q: string; a: string };
 
 const faqGroups: { title: string; items: Faq[] }[] = [
   {
