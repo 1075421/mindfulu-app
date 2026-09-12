@@ -147,7 +147,7 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "Why We Sleep — Matthew Walker",
         description: "What sleep actually does for memory, mood and learning — useful before your next all-nighter.",
-        url: "https://www.sleepdiplomat.com/book",
+        url: "https://www.simonandschuster.com/books/Why-We-Sleep/Matthew-Walker/9781501144325",
         tags: ["Books", "Sleep", "Focus"],
       },
       {
@@ -159,7 +159,7 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "Unwinding Anxiety — Judson Brewer",
         description: "A mindfulness-based approach to breaking anxiety and worry loops, from a Brown University psychiatrist.",
-        url: "https://drjud.com/unwinding-anxiety-book/",
+        url: "https://drjud.com/book/",
         tags: ["Books", "Anxiety", "Meditation"],
       },
       {
@@ -171,13 +171,13 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "The Body Keeps the Score — Bessel van der Kolk",
         description: "The landmark book on how stress and trauma live in the body, and how people heal.",
-        url: "https://www.penguinrandomhouse.com/books/206380/the-body-keeps-the-score-by-bessel-van-der-kolk-md/",
+        url: "https://www.penguinrandomhouse.com/books/313183/the-body-keeps-the-score-by-bessel-van-der-kolk-md/",
         tags: ["Books", "Stress", "Anxiety"],
       },
       {
         name: "Lost Connections — Johann Hari",
         description: "A journalist's investigation into the real causes of depression — and reconnection as treatment.",
-        url: "https://johannhari.com/lost-connections/",
+        url: "https://thelostconnections.com/",
         tags: ["Books", "Depression", "Relationships"],
       },
       {
@@ -249,7 +249,7 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "NAMI — College Guide for Mental Health",
         description: "Starting college with a mental health condition: disclosure, accommodations and finding care on campus.",
-        url: "https://www.nami.org/Your-Journey/Kids-Teens-and-Young-Adults/Young-Adults",
+        url: "https://www.nami.org/kids-teens-and-young-adults/young-adults/",
         tags: ["Articles", "Depression", "Anxiety", "Relationships"],
       },
       {

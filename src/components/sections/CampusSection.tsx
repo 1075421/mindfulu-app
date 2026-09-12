@@ -406,7 +406,7 @@ export const CampusSection = () => {
           </p>
           <Button variant="hero" asChild>
             <a
-              href="https://www.activeminds.org/about-mental-health/be-there/find-help-now/"
+              href="https://activeminds.org/resource/referral-resources/"
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const videos = [
   {
@@ -20,20 +21,20 @@ const videos = [
     channel: "TED",
   },
   {
-    id: "Hu4Yvq-g7_Y",
+    id: "inpok4MKVLM",
     title: "How to Practice Mindfulness",
-    description: "A simple guide to mindfulness meditation that can help reduce stress, improve focus, and boost well-being.",
+    description: "A five-minute guided meditation that can help reduce stress, improve focus, and support well-being.",
     category: "Mindfulness",
-    duration: "6:27",
+    duration: "5:16",
     channel: "Goodful",
   },
   {
-    id: "LiMNSJtk1js",
-    title: "The Science of Motivation",
+    id: "rrkrvAUbU9Y",
+    title: "The Puzzle of Motivation",
     description: "Understanding intrinsic vs extrinsic motivation and how to harness it for long-term success.",
     category: "Motivation",
-    duration: "4:51",
-    channel: "TED-Ed",
+    duration: "18:36",
+    channel: "TED",
   },
   {
     id: "F2hc2FLOdhI",
@@ -102,6 +103,15 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group card-elevated overflow-hidden cursor-pointer"
               onClick={() => setActiveVideo(video.id)}
+              role={activeVideo === video.id ? undefined : "button"}
+              tabIndex={activeVideo === video.id ? undefined : 0}
+              aria-label={activeVideo === video.id ? undefined : `Play ${video.title}`}
+              onKeyDown={(event) => {
+                if (activeVideo !== video.id && (event.key === "Enter" || event.key === " ")) {
+                  event.preventDefault();
+                  setActiveVideo(video.id);
+                }
+              }}
             >
               {/* Thumbnail or Embedded Player */}
               <div className="relative aspect-video overflow-hidden">
@@ -142,16 +152,18 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
                     {video.title}
                   </h3>
                   {activeVideo === video.id && (
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="icon"
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveVideo(null);
                       }}
                       aria-label="Close video"
-                      className="ml-2 p-1 rounded-full hover:bg-muted transition-colors"
+                      className="ml-2 h-8 w-8 rounded-full"
                     >
                       <X className="w-4 h-4 text-muted-foreground" />
-                    </button>
+                    </Button>
                   )}
                 </div>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground line-clamp-2">

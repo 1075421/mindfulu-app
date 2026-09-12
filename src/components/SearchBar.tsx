@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
 interface SearchBarProps {
   value: string;
@@ -39,6 +40,7 @@ export const SearchBar = ({ value, onChange }: SearchBarProps) => {
         <input
           ref={inputRef}
           type="text"
+          aria-label="Search resources, videos, and tips"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setIsFocused(true)}
@@ -48,6 +50,13 @@ export const SearchBar = ({ value, onChange }: SearchBarProps) => {
         />
         <AnimatePresence>
           {value && (
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              aria-label="Clear search"
+              className="h-7 w-7 flex-shrink-0"
+            >
             <motion.button
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -56,10 +65,10 @@ export const SearchBar = ({ value, onChange }: SearchBarProps) => {
                 onChange("");
                 inputRef.current?.focus();
               }}
-              className="p-1 rounded-md hover:bg-muted transition-colors flex-shrink-0"
             >
               <X className="w-3.5 h-3.5 text-muted-foreground" />
             </motion.button>
+            </Button>
           )}
         </AnimatePresence>
         {!value && !isFocused && (

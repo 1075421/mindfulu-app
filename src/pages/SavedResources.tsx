@@ -295,7 +295,7 @@ const SavedResources = () => {
                 Browse the resources section on the main page and click the bookmark icon to save resources for quick access.
               </p>
               <Link
-                to="/#resources"
+                to="/resources"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
               >
                 Browse Resources
