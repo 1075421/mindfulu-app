@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const videos = [
   {
@@ -102,6 +103,15 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group card-elevated overflow-hidden cursor-pointer"
               onClick={() => setActiveVideo(video.id)}
+              role={activeVideo === video.id ? undefined : "button"}
+              tabIndex={activeVideo === video.id ? undefined : 0}
+              aria-label={activeVideo === video.id ? undefined : `Play ${video.title}`}
+              onKeyDown={(event) => {
+                if (activeVideo !== video.id && (event.key === "Enter" || event.key === " ")) {
+                  event.preventDefault();
+                  setActiveVideo(video.id);
+                }
+              }}
             >
               {/* Thumbnail or Embedded Player */}
               <div className="relative aspect-video overflow-hidden">
@@ -142,16 +152,18 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
                     {video.title}
                   </h3>
                   {activeVideo === video.id && (
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="icon"
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveVideo(null);
                       }}
                       aria-label="Close video"
-                      className="ml-2 p-1 rounded-full hover:bg-muted transition-colors"
+                      className="ml-2 h-8 w-8 rounded-full"
                     >
                       <X className="w-4 h-4 text-muted-foreground" />
-                    </button>
+                    </Button>
                   )}
                 </div>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground line-clamp-2">
