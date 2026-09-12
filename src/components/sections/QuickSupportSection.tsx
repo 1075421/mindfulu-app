@@ -59,10 +59,10 @@ export const QuickSupportSection = () => {
               </>
             );
             const animation = {
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
+              initial: { opacity: 0, y: 20 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true },
+              transition: { duration: 0.4, delay: i * 0.06 },
               className: "rounded-2xl border border-destructive/20 bg-destructive/5 p-6 hover:shadow-md transition-all",
             };
 
