@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CalendarDays, Clock, ArrowRight } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { blogPosts, formatPostDate } from "@/data/blogPosts";
+import { publishedPosts, scheduledTopics, publishingCadence, formatPostDate } from "@/data/blogPosts";
 
 const Blog = () => {
   return (

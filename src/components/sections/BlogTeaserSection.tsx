@@ -14,7 +14,7 @@ export const BlogTeaserSection = ({
   heading = "From the blog",
   subheading = "Short, practical reads on stress, sleep and getting support.",
 }: BlogTeaserSectionProps) => {
-  const posts = blogPosts.slice(0, 3);
+  const posts = publishedPosts.slice(0, 3);
 
   return (
     <section id="blog-teaser" className="py-20 bg-secondary/30">
