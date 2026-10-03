@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CalendarDays, Clock, ArrowRight } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { blogPosts, formatPostDate } from "@/data/blogPosts";
+import { publishedPosts, scheduledTopics, publishingCadence, formatPostDate } from "@/data/blogPosts";
 
 const Blog = () => {
   return (
@@ -17,7 +17,7 @@ const Blog = () => {
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.map((post, i) => (
+            {publishedPosts.map((post, i) => (
               <motion.article
                 key={post.slug}
                 initial={{ opacity: 0, y: 20 }}
@@ -58,6 +58,44 @@ const Blog = () => {
               </motion.article>
             ))}
           </div>
+
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-16 max-w-2xl mx-auto card-elevated p-6 sm:p-8"
+            aria-labelledby="publishing-schedule"
+          >
+            <div className="text-center">
+              <span className="section-badge">Schedule</span>
+              <h2 id="publishing-schedule" className="mt-4 text-2xl font-serif font-semibold">
+                Publishing schedule
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">{publishingCadence}. Here's what's coming up:</p>
+            </div>
+            <ul className="mt-6 space-y-3">
+              {scheduledTopics.map((topic) => (
+                <li
+                  key={topic.title}
+                  className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-lg border border-border/60 p-4"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap">
+                    <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
+                    {formatPostDate(topic.date)}
+                  </span>
+                  <span className="flex-1 text-sm font-medium">{topic.title}</span>
+                  <span className="flex flex-wrap gap-1.5">
+                    {topic.tags.map((tag) => (
+                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-sage/10 text-sage-dark">
+                        {tag}
+                      </span>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
 
           <p className="mt-12 text-center text-sm text-muted-foreground">
             Looking for tools instead of reading?{" "}
