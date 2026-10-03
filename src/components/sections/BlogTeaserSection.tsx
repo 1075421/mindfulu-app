@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blogPosts, formatPostDate } from "@/data/blogPosts";
+import { publishedPosts, formatPostDate } from "@/data/blogPosts";
 
 interface BlogTeaserSectionProps {
   /** Optional heading override */

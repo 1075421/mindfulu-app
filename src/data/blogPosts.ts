@@ -162,3 +162,44 @@ export const formatPostDate = (iso: string) =>
     month: "long",
     day: "numeric",
   });
+
+/** A post is visible only once its date has arrived — schedule ahead by future-dating posts. */
+export const isPostPublished = (post: BlogPost) =>
+  new Date(post.date + "T00:00:00") <= new Date();
+
+export const publishedPosts = blogPosts
+  .filter(isPostPublished)
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+/** How often new articles go live. */
+export const publishingCadence = "New articles every other Tuesday";
+
+/** Planned upcoming articles — shown on the blog so readers know what's next. */
+export type ScheduledTopic = {
+  title: string;
+  date: string; // ISO publish date
+  tags: string[];
+};
+
+export const scheduledTopics: ScheduledTopic[] = [
+  {
+    title: "Managing Homesickness in Your First Semester",
+    date: "2026-10-13",
+    tags: ["Relationships", "Campus"],
+  },
+  {
+    title: "Burnout vs. Being Tired: How to Tell the Difference",
+    date: "2026-10-27",
+    tags: ["Stress", "Focus"],
+  },
+  {
+    title: "Building a Support System When You're Shy",
+    date: "2026-11-10",
+    tags: ["Relationships", "Anxiety"],
+  },
+  {
+    title: "Money Stress and Mental Health on a Student Budget",
+    date: "2026-11-24",
+    tags: ["Stress", "Campus"],
+  },
+];
