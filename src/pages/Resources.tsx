@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ResourcesSection } from "@/components/sections/ResourcesSection";
 import { CampusSection } from "@/components/sections/CampusSection";
 import { ResourceHubSection } from "@/components/sections/community/ResourceHubSection";
+import { ResourceRecommender } from "@/components/resources/ResourceRecommender";
 
 const Resources = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -27,6 +28,7 @@ const Resources = () => {
           <Link to="/saved">View your saved resources</Link>
         </Button>
       </div>
+      <ResourceRecommender />
       <ResourcesSection searchQuery={searchQuery} />
       <ResourceHubSection />
       <CampusSection />
