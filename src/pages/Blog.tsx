@@ -17,7 +17,7 @@ const Blog = () => {
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.map((post, i) => (
+            {publishedPosts.map((post, i) => (
               <motion.article
                 key={post.slug}
                 initial={{ opacity: 0, y: 20 }}
