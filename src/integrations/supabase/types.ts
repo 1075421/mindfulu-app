@@ -14,7 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      peer_stories: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          reviewed_at: string | null
+          status: string
+          topic: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          reviewed_at?: string | null
+          status?: string
+          topic?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          reviewed_at?: string | null
+          status?: string
+          topic?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
