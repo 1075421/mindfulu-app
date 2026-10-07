@@ -152,6 +152,30 @@ export const blogPosts: BlogPost[] = [
       "If focus has always been a struggle everywhere — not just studying — and comes with losing things, restlessness or unfinished everything, it's worth asking your campus health or counseling service about an ADHD evaluation. And if the fog arrived alongside low mood or anxiety, treating that often restores concentration on its own.",
     ],
   },
+  {
+    slug: "managing-homesickness-first-semester",
+    title: "Managing Homesickness in Your First Semester",
+    excerpt:
+      "Missing home doesn't mean college was the wrong choice. It means you're attached to people and places — and that's something you can work with.",
+    date: "2026-10-13",
+    readingMinutes: 5,
+    tags: ["Relationships", "Campus"],
+    body: [
+      "Homesickness tends to arrive just when you expected to be settled in: a few weeks into the semester, after the novelty fades and before new routines feel like your own. It's one of the most common experiences of first-year students, and it says nothing bad about you or your choice of school. It's a sign that you're attached to people and places, which is a good thing to be.",
+      "## Why it hits now",
+      "At home, a lot of comfort ran in the background: familiar food, people who already knew you, routines you never had to think about. In college, all of that has to be rebuilt at once. Homesickness is partly grief for the old version and partly the tiredness of building a new one.",
+      "## Keep contact, but give it a shape",
+      "Calling home helps. Calling home constantly can keep one foot out the door. Try a regular, predictable check-in, like a Sunday call, instead of reaching for your phone every time you feel low. Having something to look forward to makes the in-between days easier.",
+      "## Make your space feel like yours",
+      "Bring or buy a few things that feel like home: a blanket, photos, a favourite mug, the snack you always ate. Small sensory comforts work faster than you'd think.",
+      "## Build one local routine",
+      "Familiarity is the antidote. Pick one thing you repeat on campus every week, like the same café on Tuesdays, a weekly club meeting or a regular gym time. Repetition turns a strange place into your place.",
+      "## Say it out loud",
+      "Tell someone on your floor or in a class that you miss home. Almost everyone around you is feeling some version of it, and saying it first often opens the door to a real friendship.",
+      "## When it's more than missing home",
+      "If homesickness comes with constant crying, not eating or sleeping, skipping classes, or thoughts of leaving that won't go away, talk to your counseling center. They see this every fall and can help. If you ever feel unsafe, call or text 988.",
+    ],
+  },
 ];
 
 export const getPost = (slug?: string) => blogPosts.find((p) => p.slug === slug);
@@ -182,11 +206,6 @@ export type ScheduledTopic = {
 };
 
 export const scheduledTopics: ScheduledTopic[] = [
-  {
-    title: "Managing Homesickness in Your First Semester",
-    date: "2026-10-13",
-    tags: ["Relationships", "Campus"],
-  },
   {
     title: "Burnout vs. Being Tired: How to Tell the Difference",
     date: "2026-10-27",
