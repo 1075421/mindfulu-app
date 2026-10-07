@@ -18,6 +18,7 @@ import Community from "./pages/Community";
 import FAQ from "./pages/FAQ";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import PeerSupport from "./pages/PeerSupport";
 import NotFound from "./pages/NotFound";
 import { AccessibilityProvider } from "./hooks/use-accessibility";
 
@@ -58,6 +59,7 @@ const AnimatedRoutes = () => {
           <Route path="/auth" element={<Auth />} />
           <Route path="/saved" element={<SavedResources />} />
           <Route path="/community" element={<Community />} />
+          <Route path="/peer-support" element={<PeerSupport />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />

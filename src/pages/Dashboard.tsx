@@ -8,10 +8,12 @@ import {
 import { Link } from "react-router-dom";
 import { getAnalytics } from "@/hooks/use-analytics";
 import { Card } from "@/components/ui/card";
-import { getMoodEntries, getWeekMoods, type MoodEntry } from "@/hooks/use-mood";
+import { getMoodEntries, type MoodEntry } from "@/hooks/use-mood";
 import { useSavedResources } from "@/hooks/use-saved-resources";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import GSCPerformancePanel from "@/components/GSCPerformancePanel";
+import { StoryModerationPanel } from "@/components/StoryModerationPanel";
+import { moodSeries, monthlySummary, type MoodRange } from "@/lib/mood-history";
 
 const JOURNAL_KEY = "mindfulu-journal";
 
@@ -85,7 +87,11 @@ function getStreaks() {
 
 const Dashboard = () => {
   const [analytics, setAnalytics] = useState(getAnalytics());
-  const weekMoods = getWeekMoods();
+  const [range, setRange] = useState<MoodRange>(7);
+  const [journalQuery, setJournalQuery] = useState("");
+  const allMoods = getMoodEntries();
+  const series = moodSeries(allMoods, range);
+  const weekMoods = series.map((p) => (p.mood === null ? null : p));
   const journalEntries = getJournalEntries();
   const { saved: savedResources, toggle: toggleSave } = useSavedResources();
   const streaks = getStreaks();
@@ -106,24 +112,23 @@ const Dashboard = () => {
     { label: "Unique Days Visited", value: uniqueDays, icon: Calendar, color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300" },
   ];
 
-  const dayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const moodChartData = weekMoods.map((entry, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
+  const moodChartData = series.map((p) => {
+    const entry = allMoods.find((m) => m.date === p.date);
     return {
-      day: dayLabels[d.getDay()],
-      mood: entry?.mood || 0,
+      day: new Date(p.date + "T12:00:00").toLocaleDateString("en-US", range === 7 ? { weekday: "short" } : { month: "short", day: "numeric" }),
+      mood: p.mood,
       emoji: entry?.emoji || "",
-      label: entry?.label || "No data",
+      label: entry?.label || "No check-in",
     };
   });
+  const months = monthlySummary(allMoods, journalEntries.map((j) => j.date));
 
   const moodEmojiMap: Record<number, string> = { 1: "😢", 2: "😟", 3: "😐", 4: "🙂", 5: "😊" };
 
   // Recent journal entries (last 5)
   const recentJournals = [...journalEntries]
     .sort((a, b) => b.timestamp - a.timestamp)
-    .slice(0, 5);
+    .filter((j) => j.text.toLowerCase().includes(journalQuery.trim().toLowerCase()));
 
   const formatDate = (d: string) =>
     new Date(d + "T12:00:00").toLocaleDateString("en-US", {
@@ -199,7 +204,19 @@ const Dashboard = () => {
           <Card className="p-6 bg-card border-border">
             <div className="flex items-center gap-2 mb-6">
               <Heart className="w-5 h-5 text-primary" />
-              <h3 className="text-lg font-serif font-semibold text-foreground">Weekly Mood History</h3>
+              <h3 className="text-lg font-serif font-semibold text-foreground">Mood History</h3>
+              <div className="ml-auto flex gap-1" role="group" aria-label="Mood history range">
+                {([7, 30, 90, "all"] as MoodRange[]).map((r) => (
+                  <button
+                    key={String(r)}
+                    onClick={() => setRange(r)}
+                    aria-pressed={range === r}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium border ${range === r ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
+                  >
+                    {r === "all" ? "All time" : `${r} days`}
+                  </button>
+                ))}
+              </div>
             </div>
             {weekMoods.some((m) => m !== null) ? (
               <ResponsiveContainer width="100%" height={220}>
@@ -238,7 +255,7 @@ const Dashboard = () => {
                     stroke="hsl(152, 28%, 48%)"
                     strokeWidth={2}
                     fill="url(#moodGradient)"
-                    connectNulls={false}
+                    connectNulls={range !== 7}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -249,6 +266,23 @@ const Dashboard = () => {
             )}
           </Card>
         </motion.div>
+
+        {months.length > 0 && (
+          <Card className="p-6 bg-card border-border mb-12">
+            <h3 className="text-lg font-serif font-semibold text-foreground mb-4">Monthly Summary</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {months.map((m) => (
+                <div key={m.month} className="rounded-lg border border-border p-4">
+                  <p className="font-medium text-foreground">{new Date(m.month + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" })}</p>
+                  <p className="text-sm text-muted-foreground mt-1">Average mood: {m.averageMood ?? "—"}{m.averageMood ? ` ${moodEmojiMap[Math.round(m.averageMood)]}` : ""}</p>
+                  <p className="text-sm text-muted-foreground">Check-ins: {m.checkIns} · Journal entries: {m.journals}</p>
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
+
+        <StoryModerationPanel />
 
         {/* Two-column: Journal + Analytics */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
@@ -261,12 +295,23 @@ const Dashboard = () => {
             <Card className="p-6 bg-card border-border h-full">
               <div className="flex items-center gap-2 mb-6">
                 <BookOpen className="w-5 h-5 text-primary" />
-                <h3 className="text-lg font-serif font-semibold text-foreground">Recent Journal Entries</h3>
+                <h3 className="text-lg font-serif font-semibold text-foreground">Journal Entries</h3>
+                <span className="ml-auto text-xs text-muted-foreground">{journalEntries.length} total</span>
               </div>
+              {journalEntries.length > 0 && (
+                <input
+                  type="search"
+                  value={journalQuery}
+                  onChange={(e) => setJournalQuery(e.target.value)}
+                  placeholder="Search your journal…"
+                  aria-label="Search journal entries"
+                  className="w-full mb-4 rounded-md border border-input bg-background px-3 py-2 text-sm"
+                />
+              )}
               {recentJournals.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-4 max-h-96 overflow-y-auto pr-1">
                   {recentJournals.map((entry) => (
-                    <div key={entry.date} className="border-l-2 border-primary/30 pl-4">
+                    <div key={entry.timestamp} className="border-l-2 border-primary/30 pl-4">
                       <p className="text-xs font-medium text-muted-foreground mb-1">
                         {formatDate(entry.date)}
                       </p>
