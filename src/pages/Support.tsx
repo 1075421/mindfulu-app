@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { QuickSupportSection } from "@/components/sections/QuickSupportSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -12,6 +14,15 @@ const Support = () => (
     heading="Help when you need it"
     intro="If you're struggling right now, reach out — you can call or text 988 any time, day or night."
   >
+    <section className="container mx-auto px-4 py-6">
+      <div className="max-w-3xl mx-auto rounded-2xl border border-border bg-card p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="flex-1">
+          <h2 className="text-xl font-heading font-semibold">Peer Support</h2>
+          <p className="text-sm text-muted-foreground">Read anonymous stories from other students, or share your own.</p>
+        </div>
+        <Button asChild><Link to="/peer-support">Visit Peer Support</Link></Button>
+      </div>
+    </section>
     <QuickSupportSection />
     <AccessibilitySection />
     <ContactSection />

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791414708961,
+      "tag": "0000_create_peer_stories",
+      "breakpoints": true
+    }
+  ]
+}
