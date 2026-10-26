@@ -17,20 +17,6 @@ const fadeInUp = {
 export const HeroSection = () => {
   return (
     <section id="home" className="wave-bg min-h-screen flex items-center justify-center pt-24 sm:pt-28 relative overflow-hidden">
-      {/* Animated Wave Background Shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-1/4 -left-1/4 w-3/4 h-3/4 rounded-full bg-sage/10 blur-3xl"
-        />
-        <motion.div
-          animate={{ x: [0, -20, 0], y: [0, 30, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-1/4 -right-1/4 w-2/3 h-2/3 rounded-full bg-gold/10 blur-3xl"
-        />
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}

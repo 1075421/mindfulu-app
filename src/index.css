@@ -204,6 +204,15 @@ html {
     pointer-events: none;
   }
 
+  /* Keep the cover's cream visible rather than tinting it with overlays. */
+  .home-cream .wave-bg {
+    background: hsl(var(--background));
+  }
+
+  .home-cream .wave-bg::before {
+    display: none;
+  }
+
   .card-elevated {
     background: var(--gradient-card);
     box-shadow: var(--shadow-card);
