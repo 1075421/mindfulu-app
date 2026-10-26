@@ -122,7 +122,46 @@ html {
     --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
     --shadow-glow: 0 0 40px hsl(152 35% 55% / 0.15);
   }
+
+  /* Homepage canvas: the warm cream taken from the MindfulU cover photo (#FBF8EF) */
+  body:has(.home-cream) {
+    --background: 45 60% 96%;
+  }
+
+  .dark body:has(.home-cream) {
+    --background: 150 15% 10%;
+  }
+
+  .home-cream {
+
+    --background: 45 60% 96%;
+    --card: 45 55% 98%;
+    --popover: 45 55% 98%;
+    --secondary: 45 55% 92%;
+    --muted: 45 45% 90%;
+    --border: 45 25% 86%;
+    --input: 45 25% 86%;
+    --cream: 45 60% 96%;
+    --cream-dark: 45 50% 90%;
+    --gradient-hero: linear-gradient(135deg, hsl(45 60% 96%) 0%, hsl(45 50% 91%) 50%, hsl(120 20% 90%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(45 55% 98%) 0%, hsl(45 50% 95%) 100%);
+  }
+
+  .dark .home-cream {
+    --background: 150 15% 10%;
+    --card: 150 15% 12%;
+    --popover: 150 15% 12%;
+    --secondary: 150 15% 18%;
+    --muted: 150 15% 20%;
+    --border: 150 15% 25%;
+    --input: 150 15% 25%;
+    --cream: 45 15% 15%;
+    --cream-dark: 45 15% 12%;
+    --gradient-hero: linear-gradient(135deg, hsl(150 15% 10%) 0%, hsl(150 15% 14%) 50%, hsl(150 20% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(150 15% 14%) 0%, hsl(150 15% 12%) 100%);
+  }
 }
+
 
 @layer base {
   * {

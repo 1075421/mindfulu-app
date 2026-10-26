@@ -15,7 +15,10 @@ interface PageLayoutProps {
   children: ReactNode;
   /** Set false for pages that render their own full-bleed hero at the top. */
   withSpacer?: boolean;
+  /** Extra classes on the page's outer wrapper, e.g. the homepage cream canvas. */
+  rootClassName?: string;
 }
+
 
 const SITE = "https://calm-inner-light.lovable.app";
 
@@ -28,13 +31,15 @@ export const PageLayout = ({
   intro,
   children,
   withSpacer = true,
+  rootClassName,
 }: PageLayoutProps) => {
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [path]);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className={`min-h-screen bg-background flex flex-col ${rootClassName ?? ""}`}>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
