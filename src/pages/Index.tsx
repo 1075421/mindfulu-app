@@ -33,7 +33,9 @@ const Index = () => {
       description="Guided practices, mental health resources, neurodiversity support, and a peer community — built for students."
       path="/"
       withSpacer={false}
+      rootClassName="home-cream"
     >
+
       <HeroSection />
       <ToolsSection />
       <BlogTeaserSection />
