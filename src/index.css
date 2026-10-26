@@ -124,7 +124,16 @@ html {
   }
 
   /* Homepage canvas: the warm cream taken from the MindfulU cover photo (#FBF8EF) */
+  body:has(.home-cream) {
+    --background: 45 60% 96%;
+  }
+
+  .dark body:has(.home-cream) {
+    --background: 150 15% 10%;
+  }
+
   .home-cream {
+
     --background: 45 60% 96%;
     --card: 45 55% 98%;
     --popover: 45 55% 98%;
