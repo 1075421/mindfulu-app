@@ -1,0 +1,8 @@
+# Architecture rules
+
+- Keep the existing React/Vite web app; isolate Capacitor APIs behind platform checks with browser fallbacks so native preparation cannot break website deployment.
+- Persist wellness, interaction, and consent preferences only in localStorage; use validated, failure-aware helpers and never report a save that failed. Peer stories are the sole online student-content exception.
+- Use local calendar dates for daily wellness records; share the date helper across journaling, check-ins, and history.
+- Native release builds bundle dist and omit the preview server; preview-server mode must be explicitly selected for local development.
+- Keep owner authorization enforced in server functions; public core resources must not require student registration.
+- Use the existing semantic design tokens and shared controls; safe-area layout measurements are shared CSS variables, not page-specific fixed guesses.
