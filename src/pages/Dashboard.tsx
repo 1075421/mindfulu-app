@@ -14,22 +14,9 @@ import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "rec
 import GSCPerformancePanel from "@/components/GSCPerformancePanel";
 import { StoryModerationPanel } from "@/components/StoryModerationPanel";
 import { moodSeries, monthlySummary, type MoodRange } from "@/lib/mood-history";
-
-const JOURNAL_KEY = "mindfulu-journal";
-
-interface JournalEntry {
-  date: string;
-  text: string;
-  timestamp: number;
-}
-
-function getJournalEntries(): JournalEntry[] {
-  try {
-    return JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
+import { getJournalEntries, localDay } from "@/lib/wellness-storage";
+import { WellnessDataControls } from "@/components/WellnessDataControls";
+import { Button } from "@/components/ui/button";
 
 function getStreaks() {
   const moodEntries = getMoodEntries();
@@ -48,7 +35,7 @@ function getStreaks() {
   const today = new Date();
   const check = new Date(today);
   for (let i = 0; i < 365; i++) {
-    const key = check.toISOString().split("T")[0];
+    const key = localDay(check);
     if (allDates.has(key)) {
       current++;
       check.setDate(check.getDate() - 1);
@@ -148,7 +135,7 @@ const Dashboard = () => {
         <meta property="og:url" content="https://calm-inner-light.lovable.app/dashboard" />
       </Helmet>
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center gap-4">
+        <div className="container mx-auto px-4 py-4 flex flex-wrap items-center gap-4">
           <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to site
@@ -202,19 +189,19 @@ const Dashboard = () => {
           className="mb-12"
         >
           <Card className="p-6 bg-card border-border">
-            <div className="flex items-center gap-2 mb-6">
+            <div className="flex flex-wrap items-center gap-2 mb-6">
               <Heart className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-serif font-semibold text-foreground">Mood History</h3>
               <div className="ml-auto flex gap-1" role="group" aria-label="Mood history range">
                 {([7, 30, 90, "all"] as MoodRange[]).map((r) => (
-                  <button
+                  <Button size="sm" variant={range === r ? "default" : "outline"}
                     key={String(r)}
                     onClick={() => setRange(r)}
                     aria-pressed={range === r}
                     className={`px-2.5 py-1 rounded-md text-xs font-medium border ${range === r ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
                   >
                     {r === "all" ? "All time" : `${r} days`}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -390,7 +377,7 @@ const Dashboard = () => {
             {savedResources.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {savedResources
-                  .sort((a, b) => b.savedAt - a.savedAt)
+                  .slice().sort((a, b) => b.savedAt - a.savedAt)
                   .map((r) => (
                     <div
                       key={r.name}
@@ -450,6 +437,7 @@ const Dashboard = () => {
 
         <GSCPerformancePanel />
 
+        <WellnessDataControls />
         <p className="text-xs text-muted-foreground text-center mt-8">
           Wellness data stays in your browser. Search performance is fetched securely from Google Search Console.
         </p>
