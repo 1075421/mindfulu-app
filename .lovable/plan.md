@@ -16,7 +16,7 @@
 - Journals, mood records, saved items, and wellness interactions stay in localStorage; that is not encrypted storage and is separate from the installed app's storage.
 - Peer stories go online and are reviewed before publication. Reporting, post-publication removal, complaint handling, and an appropriate blocking approach need work.
 - AI recommendations send the concern text to a third-party AI service. “Nothing you type is saved” does not establish provider retention; disclosure and explicit permission are needed before sending.
-- The basic security scan found no issues in its checks. The deeper scan is running; security is not fully verified. Hosted signup configuration and vendor retention terms remain unverified.
+- The basic security scan found no issues in its checks. The completed deeper scan found one issue: the public AI recommender can be repeatedly invoked to consume paid credits. Abuse/spending protection is a release gate; hosted signup configuration and vendor retention terms remain unverified.
 
 ## Recommended route
 
@@ -46,7 +46,7 @@ The native release should bundle the built website; a preview-server connection 
 - Publish an accessible Privacy page and clear feature-specific notices distinguishing local wellness records, online stories, owner accounts, third-party videos, and AI concern text. Correct blanket promises only where inaccurate.
 - Add affirmative, optional AI-sharing consent before any concern is sent; preserve ordinary browsing as a non-AI alternative. Confirm provider retention/training practices rather than inventing assurances.
 - Add community rules, a report route, owner removal after publication, and a documented complaint process. Work out abuse prevention/blocking for anonymous submissions without falsely claiming that hiding a story blocks its author. This is a release gate if it cannot be implemented safely while preserving anonymity.
-- Verify hosted owner-only access and database rules, process deeper-scan results, and keep private credentials server-side. Do not enable public student signup.
+- Verify hosted owner-only access and database rules, add server-side abuse/spending protection for the public AI recommender, and keep private credentials server-side. Preserve account-free core resources; do not enable public student signup. Any abuse protection that stores new personal identifiers online needs a privacy review first.
 - Assess account-deletion obligations based on the shipped account experience. Provide a real in-app deletion initiation flow if required; clearing local wellness data is not account deletion.
 - Preserve educational framing, identify US-specific 988 guidance, and avoid diagnosis, treatment claims, or reliance on AI crisis detection as an emergency service.
 
