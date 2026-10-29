@@ -36,6 +36,7 @@ export const PageLayout = ({
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true });
   }, [path]);
 
   return (
@@ -52,8 +53,8 @@ export const PageLayout = ({
       </Helmet>
       <CrisisBanner />
       <Header />
-      <main className="flex-1">
-        {withSpacer && <div className="h-28 sm:h-32" />}
+      <main className="flex-1 outline-none" tabIndex={-1}>
+        {withSpacer && <div className="page-spacer" />}
         {heading && (
           <header className="container mx-auto px-4 pt-4 pb-2 text-center max-w-3xl">
             {eyebrow && <span className="section-badge">{eyebrow}</span>}

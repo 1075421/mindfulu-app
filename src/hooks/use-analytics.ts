@@ -1,3 +1,5 @@
+import { safeSet } from "@/lib/safe-storage";
+import { localDay } from "@/lib/wellness-storage";
 const STORAGE_KEY = "mindfulpath_analytics";
 
 interface AnalyticsData {
@@ -19,19 +21,22 @@ const getDefaultData = (): AnalyticsData => ({
 export const getAnalytics = (): AnalyticsData => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (typeof data.pageViews === "number" && data.sectionViews && typeof data.sectionViews === "object" && Array.isArray(data.visitDates) && typeof data.contactSubmissions === "number") return data;
+    }
   } catch {}
   return getDefaultData();
 };
 
 const save = (data: AnalyticsData) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  safeSet(STORAGE_KEY, JSON.stringify(data));
 };
 
 export const trackPageView = () => {
   const data = getAnalytics();
   data.pageViews += 1;
-  const today = new Date().toISOString().split("T")[0];
+  const today = localDay();
   if (!data.visitDates.includes(today)) {
     data.visitDates.push(today);
   }

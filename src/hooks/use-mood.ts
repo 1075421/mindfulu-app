@@ -1,3 +1,5 @@
+import { localDay, readRecords, writeRecords } from "@/lib/wellness-storage";
+
 export interface MoodEntry {
   date: string; // YYYY-MM-DD
   mood: number; // 1-5
@@ -17,16 +19,16 @@ export const moods = [
 ];
 
 export function getMoodEntries(): MoodEntry[] {
-  try {
-    return JSON.parse(localStorage.getItem(MOOD_KEY) || "[]");
-  } catch {
-    return [];
-  }
+  return readRecords(MOOD_KEY, (v): v is MoodEntry => {
+    if (!v || typeof v !== "object") return false;
+    const r = v as Record<string, unknown>;
+    return typeof r.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && typeof r.mood === "number" && Number.isInteger(r.mood) && r.mood >= 1 && r.mood <= 5 && typeof r.emoji === "string" && typeof r.label === "string" && typeof r.timestamp === "number" && Number.isFinite(r.timestamp);
+  });
 }
 
-export function saveMoodEntry(mood: typeof moods[number]): MoodEntry {
+export function saveMoodEntry(mood: typeof moods[number]): MoodEntry | null {
   const entries = getMoodEntries();
-  const today = new Date().toISOString().split("T")[0];
+  const today = localDay();
   const entry: MoodEntry = {
     date: today,
     mood: mood.value,
@@ -37,12 +39,11 @@ export function saveMoodEntry(mood: typeof moods[number]): MoodEntry {
   // Replace today's entry if exists
   const filtered = entries.filter((e) => e.date !== today);
   filtered.push(entry);
-  localStorage.setItem(MOOD_KEY, JSON.stringify(filtered));
-  return entry;
+  return writeRecords(MOOD_KEY, filtered) ? entry : null;
 }
 
 export function getTodayMood(): MoodEntry | null {
-  const today = new Date().toISOString().split("T")[0];
+  const today = localDay();
   return getMoodEntries().find((e) => e.date === today) || null;
 }
 
@@ -52,7 +53,7 @@ export function getWeekMoods(): (MoodEntry | null)[] {
   for (let i = 6; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    const key = d.toISOString().split("T")[0];
+    const key = localDay(d);
     result.push(entries.find((e) => e.date === key) || null);
   }
   return result;

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
-
 html {
   scroll-behavior: smooth;
 }
@@ -10,6 +8,10 @@ html {
 
 @layer base {
   :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --crisis-height: 0px;
+    --nav-height: 56px;
     --background: 45 30% 96%;
     --foreground: 150 20% 20%;
 
@@ -175,7 +177,7 @@ html {
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 }
 
@@ -293,7 +295,7 @@ html[data-readable-font="true"] input,
 html[data-readable-font="true"] textarea,
 html[data-readable-font="true"] label {
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif !important;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   word-spacing: 0.05em;
 }
 
@@ -304,4 +306,25 @@ html[data-reduced-motion="true"] *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
+}
+
+/* Shared phone geometry: measure banners instead of assuming their text stays one line. */
+.app-header { top: calc(var(--safe-top) + var(--crisis-height)); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.crisis-banner { padding-top: var(--safe-top); }
+.page-spacer { height: calc(var(--safe-top) + var(--crisis-height) + var(--nav-height) + 1.5rem); }
+.mobile-menu { max-height: calc(100dvh - var(--safe-top) - var(--crisis-height) - var(--nav-height) - var(--safe-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.back-to-top { bottom: calc(1.5rem + var(--safe-bottom)); right: calc(1.5rem + env(safe-area-inset-right, 0px)); }
+body { min-height: 100dvh; }
+main { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+footer { padding-bottom: calc(2rem + var(--safe-bottom)); }
+[id], input, textarea, select { scroll-margin-top: calc(var(--safe-top) + var(--crisis-height) + var(--nav-height) + 1rem); }
+a:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 1rem !important; }
+  button { min-height: 44px; }
+  .app-header { background: hsl(var(--background)); }
+}
+@media (min-width: 640px) { :root { --nav-height: 64px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }

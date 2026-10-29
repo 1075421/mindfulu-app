@@ -4,25 +4,12 @@ import { BookOpen, Save, ChevronLeft, ChevronRight, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
+import { getJournalEntries as getEntries, localDay, writeRecords, STORAGE_ERROR } from "@/lib/wellness-storage";
 
 const JOURNAL_KEY = "mindfulu-journal";
 
-interface JournalEntry {
-  date: string;
-  text: string;
-  timestamp: number;
-}
-
-function getEntries(): JournalEntry[] {
-  try {
-    return JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
 function todayKey() {
-  return new Date().toISOString().split("T")[0];
+  return localDay();
 }
 
 export const JournalSection = () => {
@@ -41,7 +28,7 @@ export const JournalSection = () => {
     if (text.trim()) {
       entries.push({ date, text: text.trim(), timestamp: Date.now() });
     }
-    localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries));
+    if (!writeRecords(JOURNAL_KEY, entries)) { toast({ title: "Journal not saved", description: STORAGE_ERROR, variant: "destructive" }); return; }
     setSaved(true);
     toast({ title: "Journal saved", description: `Entry for ${formatDate(date)} saved.` });
     setTimeout(() => setSaved(false), 2000);
@@ -49,7 +36,7 @@ export const JournalSection = () => {
 
   const handleDelete = () => {
     const entries = getEntries().filter((e) => e.date !== date);
-    localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries));
+    if (!writeRecords(JOURNAL_KEY, entries)) { toast({ title: "Entry not deleted", description: STORAGE_ERROR, variant: "destructive" }); return; }
     setText("");
     toast({ title: "Entry deleted", description: `Entry for ${formatDate(date)} removed.` });
   };
@@ -57,7 +44,7 @@ export const JournalSection = () => {
   const shiftDate = (days: number) => {
     const d = new Date(date + "T12:00:00");
     d.setDate(d.getDate() + days);
-    const key = d.toISOString().split("T")[0];
+    const key = localDay(d);
     if (key <= todayKey()) setDate(key);
   };
 
@@ -103,13 +90,13 @@ export const JournalSection = () => {
 
           {/* Date navigation */}
           <div className="flex items-center justify-center gap-4 mb-6">
-            <Button variant="ghost" size="icon" onClick={() => shiftDate(-1)}>
+            <Button aria-label="Previous journal day" variant="ghost" size="icon" onClick={() => shiftDate(-1)}>
               <ChevronLeft className="w-5 h-5" />
             </Button>
-            <span className="text-sm font-medium text-foreground min-w-[200px] text-center">
+            <span className="text-sm font-medium text-foreground min-w-0 flex-1 text-center">
               {formatDate(date)} {isToday && "(Today)"}
             </span>
-            <Button variant="ghost" size="icon" onClick={() => shiftDate(1)} disabled={isToday}>
+            <Button aria-label="Next journal day" variant="ghost" size="icon" onClick={() => shiftDate(1)} disabled={isToday}>
               <ChevronRight className="w-5 h-5" />
             </Button>
           </div>
@@ -118,25 +105,26 @@ export const JournalSection = () => {
           {!text && (
             <div className="flex flex-wrap justify-center gap-2 mb-4">
               {prompts.map((p) => (
-                <button
+                <Button variant="ghost" size="sm"
                   key={p}
                   onClick={() => setText(p + "\n")}
                   className="text-xs px-3 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                 >
                   {p}
-                </button>
+                </Button>
               ))}
             </div>
           )}
 
           <Textarea
+            aria-label="Journal entry"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Write your thoughts here..."
             className="min-h-[180px] text-base bg-background resize-none"
           />
 
-          <div className="flex items-center justify-between mt-4">
+          <div className="flex flex-wrap gap-3 items-center justify-between mt-4">
             <span className="text-xs text-muted-foreground">
               {entryCount} journal {entryCount === 1 ? "entry" : "entries"} saved
             </span>

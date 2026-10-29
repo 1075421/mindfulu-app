@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -20,6 +20,28 @@ const navItems = [
 export const Header = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
+  useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    menu.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setMobileMenuOpen(false); toggle.current?.focus(); }
+      if (event.key === "Tab") {
+        const controls = menu.current?.querySelectorAll<HTMLElement>('a, button');
+        const first = controls?.[0]; const last = controls?.[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); toggle.current?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); toggle.current?.focus(); }
+        else if (!event.shiftKey && document.activeElement === toggle.current) { event.preventDefault(); first?.focus(); }
+        else if (event.shiftKey && document.activeElement === toggle.current) { event.preventDefault(); last?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", key);
+    return () => { document.body.style.overflow = previous; document.removeEventListener("keydown", key); };
+  }, [mobileMenuOpen]);
 
   const isActive = (to: string) =>
     to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
@@ -29,7 +51,7 @@ export const Header = () => {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="fixed top-[30px] sm:top-[36px] left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
+      className="app-header fixed left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
     >
       <div className="container mx-auto px-3 sm:px-4">
         <div className="flex items-center justify-between h-14 sm:h-16">
@@ -76,11 +98,13 @@ export const Header = () => {
           </div>
 
           <Button
+            ref={toggle}
             variant="ghost"
             size="icon"
             className="md:hidden"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -90,10 +114,10 @@ export const Header = () => {
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden py-3 border-t border-border/50"
+            ref={menu}
+            id="mobile-navigation"
+            initial={false}
+            className="mobile-menu md:hidden py-3 border-t border-border/50 bg-background"
             aria-label="Main"
           >
             <div className="flex flex-col gap-1">
