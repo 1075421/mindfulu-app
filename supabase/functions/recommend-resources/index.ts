@@ -18,13 +18,14 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
-  let body: { concern?: unknown; catalog?: unknown };
+  let body: { concern?: unknown; catalog?: unknown; consent?: unknown };
   try {
     body = await req.json();
   } catch {
     return json({ error: "Invalid request" }, 400);
   }
   const concern = typeof body.concern === "string" ? body.concern.trim() : "";
+  if (body.consent !== true) return json({ error: "Permission is required before sending your concern to AI." }, 400);
   if (concern.length < 3 || concern.length > 1000) {
     return json({ error: "Please describe what you're dealing with in 3–1000 characters." }, 400);
   }
@@ -92,7 +93,7 @@ Respond with ONLY JSON: {"intro": string, "crisis": boolean, "picks": [{"id": nu
     if (status === 402) return json({ error: "AI credits have run out for this app. Please try again later." }, 402);
     if (status === 403) return json({ error: "AI access is currently unavailable for this app." }, 403);
     if (req.signal.aborted) return json({ error: "Cancelled" }, 499);
-    console.error("recommend-resources error", e);
+    console.error("recommend-resources failed", { status: typeof status === "number" ? status : 500 });
     return json({ error: "Something went wrong getting recommendations. Please try again." }, 500);
   }
 });

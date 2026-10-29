@@ -1,8 +1,9 @@
 import type { MoodEntry } from "@/hooks/use-mood";
+import { localDay } from "./wellness-storage";
 
 export type MoodRange = 7 | 30 | 90 | "all";
 
-const dayKey = (d: Date) => d.toISOString().split("T")[0];
+const dayKey = localDay;
 
 /** One point per day in the range (null mood = no check-in). "all" starts at the first check-in. */
 export function moodSeries(entries: MoodEntry[], range: MoodRange, today = new Date()) {
@@ -26,7 +27,11 @@ export function moodSeries(entries: MoodEntry[], range: MoodRange, today = new D
 /** Per-month totals, newest month first. */
 export function monthlySummary(moods: MoodEntry[], journalDates: string[]) {
   const months = new Map<string, { sum: number; count: number; journals: number }>();
-  const get = (m: string) => months.get(m) ?? months.set(m, { sum: 0, count: 0, journals: 0 }).get(m)!;
+  const get = (m: string) => {
+    const existing = months.get(m);
+    if (existing) return existing;
+    const value = { sum: 0, count: 0, journals: 0 }; months.set(m, value); return value;
+  };
   moods.forEach((e) => { const m = get(e.date.slice(0, 7)); m.sum += e.mood; m.count++; });
   journalDates.forEach((d) => { get(d.slice(0, 7)).journals++; });
   return [...months.entries()]

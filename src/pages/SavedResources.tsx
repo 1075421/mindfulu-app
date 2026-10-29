@@ -62,8 +62,8 @@ const SavedResources = () => {
         <meta property="og:description" content="Your bookmarked wellness resources, all in one place." />
         <meta property="og:url" content="https://calm-inner-light.lovable.app/saved" />
       </Helmet>
-      <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center gap-4">
+      <header className="standalone-header border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex flex-wrap items-center gap-4">
           <Link
             to="/"
             className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -305,7 +305,7 @@ const SavedResources = () => {
         </AnimatePresence>
 
         <p className="text-xs text-muted-foreground text-center mt-12">
-          All data is stored locally in your browser for privacy. Nothing leaves your device.
+          Your bookmarks stay in this browser or installed app. Opening a resource contacts its external provider. <Link to="/privacy" className="text-primary underline">Privacy</Link>
         </p>
       </main>
     </div>

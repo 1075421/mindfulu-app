@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart } from "lucide-react";
 import { moods, saveMoodEntry, getTodayMood, type MoodEntry } from "@/hooks/use-mood";
+import { STORAGE_ERROR } from "@/lib/wellness-storage";
+import { toast } from "@/hooks/use-toast";
 
 export const MoodCheckIn = () => {
   const [todayMood, setTodayMood] = useState<MoodEntry | null>(null);
@@ -13,6 +15,7 @@ export const MoodCheckIn = () => {
 
   const handleSelect = (mood: typeof moods[number]) => {
     const entry = saveMoodEntry(mood);
+    if (!entry) { toast({ title: "Check-in not saved", description: STORAGE_ERROR, variant: "destructive" }); return; }
     setTodayMood(entry);
     setJustSelected(true);
     setTimeout(() => setJustSelected(false), 2000);
@@ -48,6 +51,8 @@ export const MoodCheckIn = () => {
                   whileHover={{ scale: 1.15 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleSelect(mood)}
+                  aria-label={mood.label}
+                  aria-pressed={isSelected}
                   className={`flex flex-col items-center gap-1.5 sm:gap-2 p-2 sm:p-3 md:p-4 rounded-2xl transition-colors ${
                     isSelected
                       ? "bg-primary/15 ring-2 ring-primary"

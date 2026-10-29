@@ -17,8 +17,11 @@ Deno.serve(async (req) => {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
   const token = authHeader.slice(7).trim();
-  const url = Deno.env.get("SUPABASE_URL")!;
-  const userClient = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, {
+  const url = Deno.env.get("SUPABASE_URL");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !anonKey || !serviceKey) return json({ error: "Service unavailable" }, 503);
+  const userClient = createClient(url, anonKey, {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: claimsData, error } = await userClient.auth.getClaims(token);
@@ -34,20 +37,20 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: "Invalid request" }, 400);
   }
-  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const admin = createClient(url, serviceKey);
 
-  if (body.action === "list") {
+  if (body.action === "list" || body.action === "list-approved") {
     const { data, error: e } = await admin
       .from("peer_stories")
       .select("id, body, topic, status, created_at")
-      .eq("status", "pending")
+      .eq("status", body.action === "list-approved" ? "approved" : "pending")
       .order("created_at", { ascending: true })
       .limit(100);
     if (e) return json({ error: "Could not load stories" }, 500);
     return json({ stories: data });
   }
 
-  if ((body.action === "approve" || body.action === "reject") && typeof body.id === "string" && UUID.test(body.id)) {
+  if ((body.action === "approve" || body.action === "reject" || body.action === "remove") && typeof body.id === "string" && UUID.test(body.id)) {
     const { error: e } = await admin
       .from("peer_stories")
       .update({ status: body.action === "approve" ? "approved" : "rejected", reviewed_at: new Date().toISOString() })

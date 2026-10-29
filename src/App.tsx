@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import Index from "./pages/Index";
 import Learn from "./pages/Learn";
 import Explore from "./pages/Explore";
@@ -21,6 +21,9 @@ import BlogPost from "./pages/BlogPost";
 import PeerSupport from "./pages/PeerSupport";
 import NotFound from "./pages/NotFound";
 import { AccessibilityProvider } from "./hooks/use-accessibility";
+import { useAccessibility } from "./hooks/use-accessibility";
+import Privacy from "./pages/Privacy";
+import { NativeLinkHandler } from "./components/NativeLinkHandler";
 
 const queryClient = new QueryClient();
 
@@ -37,7 +40,9 @@ const pageTransition = {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const { reducedMotion } = useAccessibility();
   return (
+    <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
@@ -60,6 +65,7 @@ const AnimatedRoutes = () => {
           <Route path="/saved" element={<SavedResources />} />
           <Route path="/community" element={<Community />} />
           <Route path="/peer-support" element={<PeerSupport />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
@@ -67,6 +73,7 @@ const AnimatedRoutes = () => {
         </Routes>
       </motion.div>
     </AnimatePresence>
+    </MotionConfig>
   );
 };
 
@@ -78,6 +85,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <NativeLinkHandler />
             <AnimatedRoutes />
           </BrowserRouter>
         </TooltipProvider>

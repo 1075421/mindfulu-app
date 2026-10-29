@@ -61,6 +61,7 @@ export const Footer = () => {
             <Link to="/community" className="text-muted-foreground hover:text-foreground transition-colors">
               Community
             </Link>
+            <Link to="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
           </nav>
 
           {/* Copyright */}
@@ -94,6 +95,7 @@ export const Footer = () => {
         {/* Crisis reminder */}
         <div className="mt-6 sm:mt-8 pt-6 border-t border-border text-center">
           <p className="text-xs sm:text-sm text-muted-foreground">
+            Educational wellness support, not a substitute for professional mental health care. In the US, {" "}
             If you're in crisis, please call or text{" "}
             <a href="tel:988" className="text-sage-dark font-semibold hover:underline">
               988

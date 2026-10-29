@@ -117,7 +117,7 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
               <div className="relative aspect-video overflow-hidden">
                 {activeVideo === video.id ? (
                   <iframe
-                    src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1`}
                     title={video.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -172,6 +172,7 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
                 <p className="mt-2 sm:mt-3 text-xs text-sage-dark font-medium">
                   {video.channel}
                 </p>
+                {activeVideo === video.id && <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm text-primary underline" onClick={(e) => e.stopPropagation()}>Open on YouTube</a>}
               </div>
             </motion.div>
           ))}
