@@ -134,7 +134,7 @@ const Dashboard = () => {
         <meta property="og:description" content="Your personal wellness dashboard with mood trends, streaks, and saved content." />
         <meta property="og:url" content="https://calm-inner-light.lovable.app/dashboard" />
       </Helmet>
-      <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+      <header className="standalone-header border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex flex-wrap items-center gap-4">
           <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" />

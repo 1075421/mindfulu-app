@@ -1,36 +1,39 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Copy, Bookmark } from "lucide-react";
+import { ExternalLink, Copy, Bookmark, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import type { ResourceCategory } from "./resourceData";
+import { Button } from "@/components/ui/button";
+import { sharePublicResource } from "@/lib/native";
 
 interface ResourceCategoryCardProps {
   category: ResourceCategory;
   delay: number;
   isSaved: (name: string) => boolean;
-  onToggleSave: (name: string, url: string, category: string) => void;
+  onToggleSave: (name: string, url: string, category: string) => boolean;
 }
 
 export const ResourceCategoryCard = ({ category, delay, isSaved, onToggleSave }: ResourceCategoryCardProps) => {
   const BookmarkButton = ({ name, url }: { name: string; url: string }) => {
     const saved = isSaved(name);
     return (
-      <button
+      <Button variant="ghost" size="icon"
         type="button"
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          onToggleSave(name, url, category.title);
-          toast.success(saved ? "Removed from saved" : "Saved to dashboard!");
+          if (onToggleSave(name, url, category.title)) toast.success(saved ? "Removed from saved" : "Saved to dashboard!");
         }}
         className="p-1.5 rounded-md hover:bg-sage/10 transition-colors flex-shrink-0"
         title={saved ? "Remove from saved" : "Save to dashboard"}
+        aria-label={`${saved ? "Remove bookmark for" : "Bookmark"} ${name}`}
+        aria-pressed={saved}
       >
         <Bookmark
           className={`w-4 h-4 transition-colors ${
             saved ? "fill-primary text-primary" : "text-muted-foreground hover:text-primary"
           }`}
         />
-      </button>
+      </Button>
     );
   };
 
@@ -135,8 +138,12 @@ export const ResourceCategoryCard = ({ category, delay, isSaved, onToggleSave }:
                   {resource.description}
                 </p>
               </a>
-              <div className="flex items-center gap-1 mt-1">
+              <div className="flex flex-col items-center gap-1 mt-1">
                 <BookmarkButton name={resource.name} url={resource.url} />
+                <Button variant="ghost" size="icon" aria-label={`Share ${resource.name}`} title={`Share ${resource.name}`} onClick={async () => {
+                  try { const result = await sharePublicResource(resource.name, resource.url); if (result === "copied") toast.success("Resource link copied"); }
+                  catch (e) { if (!(e instanceof DOMException && e.name === "AbortError")) toast.error("Couldn't share this resource. Please try again."); }
+                }}><Share2 /></Button>
                 <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-sage-dark transition-colors flex-shrink-0" />
               </div>
             </div>

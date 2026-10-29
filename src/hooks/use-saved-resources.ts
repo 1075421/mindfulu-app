@@ -32,8 +32,9 @@ export function useSavedResources() {
       const next = exists
         ? prev.filter((r) => r.name !== name)
         : [...prev, { name, url, category, savedAt: Date.now() }];
-      if (writeRecords(STORAGE_KEY, next)) setSaved(next);
-      else toast({ title: "Bookmark not changed", description: STORAGE_ERROR, variant: "destructive" });
+      if (writeRecords(STORAGE_KEY, next)) { setSaved(next); return true; }
+      toast({ title: "Bookmark not changed", description: STORAGE_ERROR, variant: "destructive" });
+      return false;
   }, []);
 
   const isSaved = useCallback(

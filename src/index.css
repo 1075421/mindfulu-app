@@ -314,6 +314,8 @@ html[data-reduced-motion="true"] *::after {
 .page-spacer { height: calc(var(--safe-top) + var(--crisis-height) + var(--nav-height) + 1.5rem); }
 .mobile-menu { max-height: calc(100dvh - var(--safe-top) - var(--crisis-height) - var(--nav-height) - var(--safe-bottom)); overflow-y: auto; overscroll-behavior: contain; }
 .back-to-top { bottom: calc(1.5rem + var(--safe-bottom)); right: calc(1.5rem + env(safe-area-inset-right, 0px)); }
+.standalone-header { padding-top: var(--safe-top); }
+#home { padding-top: calc(var(--safe-top) + var(--crisis-height) + var(--nav-height) + 2rem); padding-bottom: 2rem; min-height: 95svh; }
 body { min-height: 100dvh; }
 main { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 footer { padding-bottom: calc(2rem + var(--safe-bottom)); }
