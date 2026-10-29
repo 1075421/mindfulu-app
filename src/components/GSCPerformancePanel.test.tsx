@@ -3,6 +3,9 @@ import { render as rtlRender, act, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 // Mock supabase so mounting the panel doesn't hit the network.
+vi.mock("@/hooks/use-session", () => ({
+  useSession: () => ({ session: { user: { id: "owner-test" } }, loading: false }),
+}));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     functions: {
