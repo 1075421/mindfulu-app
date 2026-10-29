@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { STORY_MAX, STORY_TOPICS, validateStory } from "@/lib/peer-stories";
+import { storyReportUrl } from "@/lib/story-safety";
+import { safeGet } from "@/lib/safe-storage";
+import { writeRecords } from "@/lib/wellness-storage";
 
 type Story = { id: string; body: string; topic: string; created_at: string };
 
@@ -20,6 +23,11 @@ const PeerSupport = () => {
   const [sending, setSending] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [hidden, setHidden] = useState<string[]>(() => {
+    try { const ids = JSON.parse(safeGet("mindfulu-hidden-stories") ?? "[]"); return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : []; }
+    catch { return []; }
+  });
+  const [storyPermission, setStoryPermission] = useState(false);
 
   useEffect(() => {
     supabase
@@ -37,6 +45,7 @@ const PeerSupport = () => {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!storyPermission) return setFormError("Please agree to online storage and review before sharing.");
     const err = validateStory(text);
     if (err) return setFormError(err);
     setSending(true);
@@ -48,7 +57,7 @@ const PeerSupport = () => {
     setSent(true);
   };
 
-  const shown = filter === "All" ? stories : stories.filter((s) => s.topic === filter);
+  const shown = stories.filter((s) => !hidden.includes(s.id) && (filter === "All" || s.topic === filter));
 
   return (
     <PageLayout
@@ -68,6 +77,7 @@ const PeerSupport = () => {
             <Link to="/support" className="text-primary underline">Support</Link>.
           </p>
         </Card>
+        <section aria-labelledby="community-rules"><h2 id="community-rules" className="text-lg font-semibold mb-2">Community care</h2><p className="text-sm text-muted-foreground">Share your own experience, not advice that diagnoses or treats others. No harassment, identifying details, graphic descriptions, or encouragement of self-harm. Every submission is reviewed. Report concerns to the owner; you can also hide a story on this device. Hiding does not block an anonymous author.</p><p className="mt-2 text-sm"><Link to="/privacy" className="text-primary underline">Story privacy and removal requests</Link></p></section>
 
         <section aria-labelledby="share-heading">
           <h2 id="share-heading" className="text-2xl font-heading font-semibold mb-3">Share your story</h2>
@@ -102,6 +112,7 @@ const PeerSupport = () => {
                   {sending ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : "Share anonymously"}
                 </Button>
               </div>
+              <label className="flex items-start gap-3 text-sm text-muted-foreground"><input type="checkbox" checked={storyPermission} onChange={(e) => setStoryPermission(e.target.checked)} className="mt-1" />I understand this story is stored online and may be published after review. I haven't included identifying details.</label>
               {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
             </form>
           )}
@@ -134,12 +145,22 @@ const PeerSupport = () => {
                       <time dateTime={s.created_at}>{new Date(s.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time>
                     </div>
                     <p className="whitespace-pre-line text-foreground">{s.body}</p>
+                    <div className="flex flex-wrap gap-3 mt-4">
+                      <Button variant="outline" size="sm" asChild><a href={storyReportUrl(s.id)}>Report story</a></Button>
+                      <Button variant="ghost" size="sm" onClick={() => {
+                        const next = [...hidden, s.id];
+                        if (writeRecords("mindfulu-hidden-stories", next)) setHidden(next);
+                        else setLoadError("This device couldn't remember hidden stories. Please try again.");
+                      }}>Hide on this device</Button>
+                    </div>
+                    <p className="mt-2 text-xs text-muted-foreground">Story ID: {s.id}</p>
                   </Card>
                 </li>
               ))}
             </ul>
           )}
         </section>
+        {hidden.length > 0 && <Button variant="outline" onClick={() => { if (writeRecords("mindfulu-hidden-stories", [])) setHidden([]); }}>Show hidden stories</Button>}
       </div>
     </PageLayout>
   );

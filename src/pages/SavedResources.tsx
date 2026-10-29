@@ -305,7 +305,7 @@ const SavedResources = () => {
         </AnimatePresence>
 
         <p className="text-xs text-muted-foreground text-center mt-12">
-          All data is stored locally in your browser for privacy. Nothing leaves your device.
+          Your bookmarks stay in this browser or installed app. Opening a resource contacts its external provider. <Link to="/privacy" className="text-primary underline">Privacy</Link>
         </p>
       </main>
     </div>

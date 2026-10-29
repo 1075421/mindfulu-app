@@ -38,7 +38,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "Where do my mood check-ins and journal entries go?",
-        a: "They stay on your own device, in your browser's local storage. They are never uploaded to a server, and nobody else — including us — can read them.",
+        a: "They stay in this browser or installed app's local storage and are not uploaded by MindfulU. They aren't encrypted by MindfulU or synced between devices; protect access to your device and exported copies. Peer stories and optional AI concerns are different: those are sent online with your permission.",
       },
       {
         q: "Will my entries disappear?",
@@ -46,7 +46,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Do you track me?",
-        a: "There is no personal tracking and no selling of data. Anything you type into an exercise, journal or check-in stays local to your browser.",
+        a: "Wellness interaction counts stay on your device. Online stories, optional AI requests and external videos/resources contact online services that may process technical request data. See Privacy for the feature-specific details.",
       },
     ],
   },
