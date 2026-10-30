@@ -2,17 +2,28 @@ import { test, expect } from "@playwright/test";
 
 test.use({ viewport: { width: 1280, height: 1800 } });
 
-test("founder page shows the real story, background and contact details", async ({ page }) => {
+test("meet the team page shows the story, every member and contact details", async ({ page }) => {
   await page.goto("/about");
 
-  await expect(page.getByRole("heading", { name: "Ekakshya Singh", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Meet the team", level: 1 })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Why MindfulU exists", level: 2 }),
   ).toBeVisible();
   await expect(
     page.getByText("Sewa International's Design to Lead (DTL) program", { exact: false }).first(),
   ).toBeVisible();
-  await expect(page.getByText("technology and app development lead", { exact: false }).first()).toBeVisible();
+
+  const team = page.getByRole("region", { name: "The people behind it" });
+  await expect(team.getByRole("heading", { name: "Ekakshya Singh", level: 3 })).toBeVisible();
+  await expect(team.getByRole("heading", { name: "Abhiram Kasba", level: 3 })).toBeVisible();
+  await expect(team.getByRole("heading", { name: "Chanasya Joshi", level: 3 })).toBeVisible();
+  await expect(team.getByRole("heading", { name: "Akshay", level: 3 })).toBeVisible();
+
+  await expect(team.getByText("11th grade, Briar Woods High School", { exact: false })).toBeVisible();
+  await expect(team.getByText("Freshman, John Champe / AOS", { exact: false })).toBeVisible();
+  await expect(team.getByText("I'm really glad my team and I are doing our best", { exact: false })).toBeVisible();
+  await expect(team.getByText("even small initiatives can spark meaningful change", { exact: false })).toBeVisible();
+  await expect(team.getByText("knowing you're not alone is the first step toward healing", { exact: false })).toBeVisible();
 
   await expect(
     page.getByRole("heading", { name: "A little background", level: 2 }),
@@ -36,13 +47,13 @@ test("founder page shows the real story, background and contact details", async 
   await expect(contact.getByRole("link", { name: "988" })).toHaveAttribute("href", "tel:988");
 });
 
-test("founder page is linked from the navbar as 'About the Founder' and not from the footer", async ({
+test("team page is linked from the navbar as 'Meet the Team' and not from the footer", async ({
   page,
 }) => {
   await page.goto("/");
   const link = page
     .getByRole("navigation", { name: "Main" })
-    .getByRole("link", { name: "About the Founder" });
+    .getByRole("link", { name: "Meet the Team" });
   await expect(link).toHaveAttribute("href", "/about");
   await link.click();
   await expect(page).toHaveURL(/\/about$/);

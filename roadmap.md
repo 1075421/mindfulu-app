@@ -48,6 +48,6 @@
 - [ ] External: configure signing and Xcode, test on real iPhones/TestFlight, complete App Store disclosures and submission.
 
 ## Founder page
-- [x] Add `/about` with the user's verified story, background and contact details; no navbar or footer link, per request.
+- [x] Add `/about` "Meet the Team": founder Ekakshya Singh plus Abhiram Kasba, Chanasya Joshi and Akshay in their own words; navbar-linked, no footer link.
 - [x] Verify content, non-clickable Instagram, and absence of nav/footer links with two browser tests; 61 unit tests pass.
 - [ ] Publish when requested; the page is preview-only, and sitemap/SEO listing was skipped with the no-link request.
