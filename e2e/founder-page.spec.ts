@@ -36,12 +36,15 @@ test("founder page shows the real story, background and contact details", async 
   await expect(contact.getByRole("link", { name: "988" })).toHaveAttribute("href", "tel:988");
 });
 
-test("founder page is not linked from the navbar or footer, per the no-link request", async ({
+test("founder page is linked from the navbar as 'About the Founder' and not from the footer", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^About/ }),
-  ).toHaveCount(0);
+  const link = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "About the Founder" });
+  await expect(link).toHaveAttribute("href", "/about");
+  await link.click();
+  await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator("footer a[href='/about']")).toHaveCount(0);
 });
