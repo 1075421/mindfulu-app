@@ -36,4 +36,12 @@ describe("on-device recommendations", () => {
     expect(canRecommend("a".repeat(1001))).toBe(false);
     expect(recommendResources(" ").picks).toEqual([]);
   });
+  it("documents false positives for negation and quoted educational wording", () => {
+    expect(needsCrisisSupport("I am not suicidal")).toBe(true);
+    expect(needsCrisisSupport("Our class discussed suicide prevention")).toBe(true);
+  });
+  it("documents missed indirect distress and non-English wording", () => {
+    expect(needsCrisisSupport("Everyone would be better off without me")).toBe(false);
+    expect(needsCrisisSupport("Quiero morir")).toBe(false);
+  });
 });
