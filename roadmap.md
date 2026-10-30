@@ -1,9 +1,11 @@
 # MindfulU iOS preparation
 
 ## Analytics and tracking review
-- [ ] Inspect published scripts, requests, storage, cookies, and interaction/replay behavior.
-- [ ] Apply supported data minimization without breaking hosting; update verified privacy disclosures.
-- [ ] Verify changes and deliver processor/retention confirmation report.
+- [x] Inspect published scripts, requests, storage, cookies, and interaction/replay behavior.
+- [x] Apply referrer, capture/masking and video-permission minimization; update verified privacy disclosures.
+- [x] Verify seven browser tests and deliver processor/retention confirmation report.
+- [ ] Owner action: disable Visitor analytics in Project Settings; no supported agent setting tool available. Confirm both collection endpoints stop afterward.
+- [ ] Publish new disclosures/safeguards when requested; current changes are preview-only.
 
 ## Peer-story deletion
 - [x] Tighten public grants while preserving approved reads and pending submissions.
