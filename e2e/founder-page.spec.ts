@@ -27,12 +27,13 @@ test("founder page shows the real story, background and contact details", async 
     page.getByText("not medical care, therapy, or a crisis-response service", { exact: false }),
   ).toBeVisible();
 
+  const contact = page.getByRole("region", { name: "Get in touch" });
   await expect(
-    page.getByRole("link", { name: "Email Ekakshya at ekakshyas@gmail.com" }),
+    contact.getByRole("link", { name: "Email Ekakshya at ekakshyas@gmail.com" }),
   ).toHaveAttribute("href", "mailto:ekakshyas@gmail.com");
-  await expect(page.getByText("@yourvoicematters6")).toBeVisible();
-  await expect(page.getByRole("link", { name: /yourvoicematters6/i })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "988" })).toHaveAttribute("href", "tel:988");
+  await expect(contact.getByText("@yourvoicematters6")).toBeVisible();
+  await expect(contact.getByRole("link", { name: /yourvoicematters6/i })).toHaveCount(0);
+  await expect(contact.getByRole("link", { name: "988" })).toHaveAttribute("href", "tel:988");
 });
 
 test("founder page is not linked from the navbar or footer, per the no-link request", async ({
