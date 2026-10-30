@@ -17,7 +17,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is MindfulU?",
-        a: "MindfulU is a free mental health and wellbeing space built for college students. It brings together short guided exercises, a private wellness dashboard, a library of trusted resources, and campus and crisis support in one place.",
+        a: "MindfulU is a free mental health and wellbeing space built for college students. It brings together short guided exercises, an on-device wellness dashboard, a library of trusted resources, and campus and crisis support in one place.",
       },
       {
         q: "Is MindfulU a replacement for therapy?",
@@ -38,7 +38,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "Where do my mood check-ins and journal entries go?",
-        a: "They stay in this browser or installed app's local storage and are not uploaded by MindfulU. They aren't encrypted by MindfulU or synced between devices; protect access to your device and exported copies. Resource recommendations are generated locally: your concern is not saved or sent to an AI provider. Peer stories are different: those are stored online with your permission.",
+        a: "They stay in this browser's local storage or installed app's storage and are not uploaded by MindfulU. Anyone using the same browser profile or device may be able to read them. MindfulU does not encrypt or password-protect this storage; owner sign-in does not lock wellness records. Protect access to your device and exported copies. Recommendations run locally without saving or sending your concern. Peer stories are stored online with your permission.",
       },
       {
         q: "Will my entries disappear?",
@@ -110,11 +110,11 @@ const FAQ = () => {
   return (
     <PageLayout
       title="FAQ — Common Questions About MindfulU"
-      description="Answers to common questions about MindfulU: what it is, how your private wellness data is stored, where to find resources, and how to get support in a crisis."
+      description="Answers to common questions about MindfulU: what it is, how on-device wellness data is stored, where to find resources, and how to get support in a crisis."
       path="/faq"
       eyebrow="FAQ"
       heading="Questions, answered"
-      intro="What MindfulU is, how your data stays private, and where to go when you need real support."
+      intro="What MindfulU is, how your data is handled, and where to go when you need real support."
     >
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

@@ -7,6 +7,7 @@ import { isNative, setLocalReminder } from "@/lib/native";
 import { safeGet } from "@/lib/safe-storage";
 import { toast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
+import { WELLNESS_CLEAR_SCOPE, WELLNESS_CLEAR_EXCLUSIONS, WELLNESS_CLEAR_LIMITATIONS } from "@/lib/wellness-privacy";
 
 export function WellnessDataControls() {
   const [time, setTime] = useState("18:00");
@@ -38,15 +39,16 @@ export function WellnessDataControls() {
     finally { setBusy(false); }
   };
   return <section aria-labelledby="private-data-title" className="border-t border-border mt-10 py-8">
-    <h2 id="private-data-title" className="text-xl font-serif font-semibold">Your private data</h2>
-    <p className="text-sm text-muted-foreground mt-2 mb-4">Journal entries, check-ins and bookmarks stay in this browser or installed app. They aren't encrypted or synced. Removing app or site data can erase them. Exported copies contain private information.</p>
+    <h2 id="private-data-title" className="text-xl font-serif font-semibold">Your data on this device</h2>
+    <p className="text-sm text-muted-foreground mt-2 mb-4">Journal entries, check-ins, bookmarks and activity records stay in this browser profile or installed app. Anyone using the same browser profile or device may be able to access them. MindfulU does not encrypt or password-protect this storage. Exported files contain unencrypted personal information; protect them separately.</p>
+    <div className="text-sm text-muted-foreground space-y-3 mb-4"><p>{WELLNESS_CLEAR_SCOPE}</p><p>{WELLNESS_CLEAR_EXCLUSIONS}</p><p>{WELLNESS_CLEAR_LIMITATIONS}</p><p>For a broader cleanup, use your browser's settings to clear this site's cookies and site data, and clear browsing history separately. This can sign you out and reset preferences; it still does not delete downloads or online records.</p></div>
     <div className="flex flex-wrap gap-3">
-      <Button variant="outline" onClick={download}><Download /> Export private data</Button>
+      <Button variant="outline" onClick={download}><Download /> Export wellness data</Button>
       <AlertDialog><AlertDialogTrigger asChild><Button variant="outline"><Trash2 /> Clear wellness data</Button></AlertDialogTrigger>
-        <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Clear wellness data on this device?</AlertDialogTitle><AlertDialogDescription>This permanently removes journals, mood history, saved resources and local interaction history here. It does not delete online stories or your owner account. Export a private copy first if you need one.</AlertDialogDescription></AlertDialogHeader>
+        <AlertDialogContent className="max-h-[85dvh] overflow-y-auto"><AlertDialogHeader><AlertDialogTitle>Clear wellness data on this device?</AlertDialogTitle><AlertDialogDescription asChild><div className="space-y-3"><p>{WELLNESS_CLEAR_SCOPE}</p><p>{WELLNESS_CLEAR_EXCLUSIONS}</p><p>{WELLNESS_CLEAR_LIMITATIONS}</p><p>Export a copy first if you need one; exported files are not encrypted by MindfulU.</p></div></AlertDialogDescription></AlertDialogHeader>
           <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => {
             if (clearWellnessData()) { toast({ title: "Wellness data cleared" }); window.location.reload(); }
-            else toast({ title: "Couldn't clear all data", description: STORAGE_ERROR, variant: "destructive" });
+            else toast({ title: "Couldn't clear all data", description: "Some records may remain. Allow site storage and try again, or use your browser's site-data settings. Reload open MindfulU pages before checking what remains.", variant: "destructive" });
           }}>Clear this device</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
       <Button variant="link" asChild><Link to="/privacy">Privacy</Link></Button>
     </div>

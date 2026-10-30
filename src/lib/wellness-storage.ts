@@ -40,9 +40,13 @@ export function wellnessExport(): string {
 }
 
 export function clearWellnessData(): boolean {
-  try {
-    for (const key of WELLNESS_KEYS) localStorage.removeItem(key);
-    window.dispatchEvent(new Event("wellness-data-change"));
-    return true;
-  } catch { return false; }
+  let cleared = true;
+  for (const key of WELLNESS_KEYS) {
+    try {
+      localStorage.removeItem(key);
+      if (localStorage.getItem(key) !== null) cleared = false;
+    } catch { cleared = false; }
+  }
+  window.dispatchEvent(new Event("wellness-data-change"));
+  return cleared;
 }

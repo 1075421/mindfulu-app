@@ -9,3 +9,4 @@
 - Resource recommendations use a pure on-device catalog matcher, not a deployed AI endpoint, so concern text never leaves the device and recommendation requests cannot spend AI credits.
 - Use the existing semantic design tokens and shared controls; safe-area layout measurements are shared CSS variables, not page-specific fixed guesses.
 - Keep a document-wide no-referrer policy and platform-recognized capture/masking guards on the app root; do not represent these as disabling hosting analytics, server logs, or all future recording.
+- Share wellness storage warnings and clearing scope through one copy module; clearing attempts and verifies only the four wellness keys and reports partial failure rather than success.
