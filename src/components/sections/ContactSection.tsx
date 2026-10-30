@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { trackContactSubmission } from "@/hooks/use-analytics";
+import { Link } from "react-router-dom";
 
 const reasons = [
   {
@@ -146,6 +147,7 @@ export const ContactSection = () => {
             <p className="mt-4 text-base sm:text-lg text-muted-foreground">
               Have questions, feedback, or want to share your experience? We'd love to hear from you.
             </p>
+            <p className="mt-3 text-sm text-muted-foreground">This opens an email draft; it does not submit a public peer story. Messages are not monitored for emergencies and replies are not guaranteed. For public stories, visit <Link to="/peer-support" className="text-primary underline">Peer Support</Link>. For urgent help, use <Link to="/support" className="text-primary underline">crisis support</Link> rather than waiting for email.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
@@ -260,17 +262,18 @@ export const ContactSection = () => {
                   )}
                   <div>
                     <p className="text-sm font-medium text-foreground">
-                      {isAnonymous ? "Anonymous Mode" : "Share Your Identity"}
+                      {isAnonymous ? "Omit identity fields" : "Include identity fields"}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {isAnonymous
-                        ? "Your name and email won't be shared"
-                        : "Toggle to send anonymously"}
+                        ? "Name/email fields are omitted; your email account may still identify you"
+                        : "Toggle to omit the name and email fields from the draft"}
                     </p>
                   </div>
                 </div>
                 <Switch
                   checked={isAnonymous}
+                  aria-label="Omit identity fields from email draft"
                   onCheckedChange={setIsAnonymous}
                 />
               </div>
@@ -339,7 +342,7 @@ export const ContactSection = () => {
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    {isAnonymous ? "Send Anonymously" : "Send Message"}
+                    Prepare email draft
                   </>
                 )}
               </Button>
