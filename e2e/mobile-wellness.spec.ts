@@ -20,13 +20,25 @@ test("phone journal and mood persist into the existing dashboard", async ({ page
   await expect(page.getByText("Phone wellness regression: made time for a walk.", { exact: true })).toBeVisible();
 });
 
-test("AI cannot send a concern without affirmative permission", async ({ page }) => {
+test("public recommendations work offline without sending or saving concerns", async ({ page, context }) => {
   await page.goto("/resources");
-  await page.getByRole("textbox", { name: "What are you dealing with?" }).fill("Exam stress");
+  const concern = page.getByRole("textbox", { name: "What are you dealing with?" });
   const submit = page.getByRole("button", { name: "Get recommendations", exact: true });
   await expect(submit).toBeDisabled();
-  await page.getByRole("checkbox", { name: "I agree to send" }).check();
+  await concern.fill("I cannot sleep at night");
   await expect(submit).toBeEnabled();
+  const requests: string[] = [];
+  page.on("request", request => requests.push(request.url()));
+  await context.setOffline(true);
+  await submit.click();
+  const section = page.locator('section[aria-labelledby="recommender-heading"]');
+  await expect(section.getByRole("heading", { name: "Why We Sleep — Matthew Walker" })).toBeVisible();
+  await expect(section.locator("li")).toHaveCount(6);
+  expect(requests.filter(url => url.includes("recommend-resources") || url.includes("ai.gateway"))).toEqual([]);
+  expect(await page.evaluate(() => Object.values(localStorage).some(value => value.includes("I cannot sleep at night")))).toBe(false);
+  await context.setOffline(false);
+  await page.reload();
+  await expect(concern).toHaveValue("");
 });
 
 test("save failure keeps the journal draft and never reports success", async ({ page }) => {
