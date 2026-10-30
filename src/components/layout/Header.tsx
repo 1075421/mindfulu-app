@@ -64,7 +64,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
             {navItems.map((item) => {
               const active = isActive(item.to);
               return (
@@ -94,7 +94,7 @@ export const Header = () => {
             })}
           </nav>
 
-          <div className="hidden md:flex">
+          <div className="hidden lg:flex">
             <ThemeToggle />
           </div>
 
@@ -102,7 +102,7 @@ export const Header = () => {
             ref={toggle}
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -118,7 +118,7 @@ export const Header = () => {
             ref={menu}
             id="mobile-navigation"
             initial={false}
-            className="mobile-menu md:hidden py-3 border-t border-border/50 bg-background"
+            className="mobile-menu lg:hidden py-3 border-t border-border/50 bg-background"
             aria-label="Main"
           >
             <div className="flex flex-col gap-1">
