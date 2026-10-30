@@ -1,8 +1,8 @@
 # MindfulU iOS preparation
 
 ## Local recommendations
-- [ ] Align recommendation FAQ/Privacy wording and remove obsolete references.
-- [ ] Publish and verify the public recommender and matching disclosures.
+- [x] Align recommendation FAQ/Privacy wording and remove obsolete references.
+- [x] Publish and verify public offline recommendations, identical FAQ/Privacy disclosures, unsaved input, and phone results.
 - [x] Replace AI recommendations with local library matching and test privacy and relevance (13 unit tests plus live-browser offline and phone checks).
 - [x] Remove the paid recommendation endpoint (confirmed 404) and update privacy and iOS disclosures.
 
