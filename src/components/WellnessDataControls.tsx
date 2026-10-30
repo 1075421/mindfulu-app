@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Download, Trash2, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
-import { clearWellnessData, wellnessExport, STORAGE_ERROR } from "@/lib/wellness-storage";
+import { clearWellnessData, wellnessExport } from "@/lib/wellness-storage";
 import { isNative, setLocalReminder } from "@/lib/native";
 import { safeGet } from "@/lib/safe-storage";
 import { toast } from "@/hooks/use-toast";
