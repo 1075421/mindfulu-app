@@ -5,4 +5,5 @@
 - Use local calendar dates for daily wellness records; share the date helper across journaling, check-ins, and history.
 - Native release builds bundle dist and omit the preview server; preview-server mode must be explicitly selected for local development.
 - Keep owner authorization enforced in server functions; public core resources must not require student registration.
+- Resource recommendations use a pure on-device catalog matcher, not a deployed AI endpoint, so concern text never leaves the device and recommendation requests cannot spend AI credits.
 - Use the existing semantic design tokens and shared controls; safe-area layout measurements are shared CSS variables, not page-specific fixed guesses.
