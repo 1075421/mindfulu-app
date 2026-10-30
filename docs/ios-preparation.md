@@ -70,6 +70,7 @@ The Privacy page is an accurate interim disclosure of known flows and unknowns, 
 - Home, Wellness, Dashboard, Resources, Peer Support and Privacy checked at 320, 375, 390, 430px, 844×390 landscape and 1280×1800 desktop without horizontal overflow. No JavaScript page errors in that run. Dark mode checked separately.
 - Hosted story policies inspected: public SELECT only for approved stories; public INSERT requires pending with no reviewed timestamp. Full database/grant/settings coverage is not established by these two policies alone.
 - Unit and phone-regression test results are recorded in the task summary; native tests remain outstanding.
+- October 30 local-recommendation update: 13 focused unit tests passed; Python Playwright verified public offline recommendations, crisis prompt, concern clearing on reload, updated Privacy, and phone fit without page errors. The retired recommendation endpoint returned 404. The JS phone-regression runner could not launch because its expected Chromium version is absent; the live-browser checks used the available Python Playwright browser instead.
 
 ## Store copy drafts (not submitted)
 
