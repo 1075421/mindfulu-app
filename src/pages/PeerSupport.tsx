@@ -10,6 +10,7 @@ import { STORY_MAX, STORY_TOPICS, validateStory } from "@/lib/peer-stories";
 import { storyReportUrl } from "@/lib/story-safety";
 import { safeGet } from "@/lib/safe-storage";
 import { writeRecords } from "@/lib/wellness-storage";
+import { StudentSafetyNotice } from "@/components/StudentSafetyNotice";
 
 type Story = { id: string; body: string; topic: string; created_at: string };
 
@@ -72,11 +73,11 @@ const PeerSupport = () => {
         <Card className="p-4 border-border bg-card text-sm text-muted-foreground flex gap-3">
           <ShieldCheck className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
           <p>
-            Stories are anonymous and reviewed by the MindfulU team before they appear. This isn't a crisis service.
-            If you're in danger or thinking about hurting yourself, call or text <strong>988</strong> now, or visit{" "}
+            Stories are personal experiences, not professional advice or proof that a coping idea is safe for everyone. Owners review submissions before publication, but review is not a clinical assessment or real-time emergency monitoring. Approval does not guarantee accuracy or safety. For urgent help, use the links below or visit{" "}
             <Link to="/support" className="text-primary underline">Support</Link>.
           </p>
         </Card>
+        <StudentSafetyNotice />
         <section aria-labelledby="community-rules"><h2 id="community-rules" className="text-lg font-semibold mb-2">Community care</h2><p className="text-sm text-muted-foreground">Share your own experience, not advice that diagnoses or treats others. No harassment, identifying details, graphic descriptions, or encouragement of self-harm. Every submission is reviewed. Report concerns to the owner; you can also hide a story on this device. Hiding does not block an anonymous author.</p><p className="mt-2 text-sm"><Link to="/privacy" className="text-primary underline">Story privacy and removal requests</Link></p></section>
         <section aria-labelledby="story-retention"><h2 id="story-retention" className="text-lg font-semibold mb-2">Story retention and deletion</h2><p className="text-sm text-muted-foreground">Pending, rejected/unpublished and approved stories have no automatic expiry. Owners review requests and manage retention. Unpublishing hides a story from public view but keeps its text privately. Authorized permanent deletion removes the active record and text, not necessarily backups, provider logs or copies others made. Hiding on your device only changes what you see. To request unpublishing or permanent deletion, contact the owner with your story ID and desired action; authorization may require additional context.</p><p className="mt-2 text-sm"><a href="mailto:ekakshyas@gmail.com?subject=MindfulU%20story%20deletion%20request" className="text-primary underline">Request story unpublishing or deletion</a></p></section>
 
@@ -85,7 +86,7 @@ const PeerSupport = () => {
           {sent ? (
             <div role="status" className="rounded-lg border border-border bg-card p-4">
               <p className="font-medium">Thank you for sharing. 💚</p>
-              <p className="text-sm text-muted-foreground mt-1">Your story will appear once it's been reviewed.</p>
+              <p className="text-sm text-muted-foreground mt-1">Your story is waiting for owner review and will appear only if approved. There is no guaranteed response time. Do not wait for review if you need help now.</p>
               <Button variant="outline" className="mt-3" onClick={() => setSent(false)}>Share another</Button>
             </div>
           ) : (
@@ -102,11 +103,13 @@ const PeerSupport = () => {
               <label htmlFor="story-text" className="block text-sm font-medium">Your story</label>
               <Textarea
                 id="story-text"
+                aria-describedby="story-safety-notice"
                 rows={6}
                 value={text}
                 onChange={(e) => setText(e.target.value.slice(0, STORY_MAX))}
                 placeholder="What have you been dealing with? What has helped, even a little?"
               />
+              <p id="story-safety-notice" className="text-sm text-muted-foreground">This form is not monitored for emergencies. If you need help now, contact a trusted adult, qualified professional or crisis service rather than waiting for story review.</p>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs text-muted-foreground">No names, emails or phone numbers. {text.length}/{STORY_MAX}</span>
                 <Button type="submit" disabled={sending}>

@@ -44,6 +44,7 @@ export function StoryModerationPanel() {
     <Card className="p-6 bg-card border-border mb-12">
       <h3 className="text-lg font-serif font-semibold text-foreground mb-1">Peer story review</h3>
       <p className="text-sm text-muted-foreground mb-4">Owner-managed retention: no automatic expiry for pending, rejected or approved stories. Unpublishing keeps text privately; permanent deletion removes the active record.</p>
+      <p className="text-sm text-muted-foreground mb-4">Before approving, read the whole story for identifying details, harassment, graphic content, encouragement of harm, or claims to diagnose or treat. Do not publish those submissions; reject them or keep them pending while seeking appropriate guidance. Approval is not a clinical assessment. This queue is not an emergency service, and there is no automatic alert, guaranteed review time or emergency escalation.</p>
       <div className="flex flex-wrap gap-2 mb-4">{([ ["pending", "Waiting for review"], ["approved", "Published stories"], ["rejected", "Rejected / unpublished"] ] as const).map(([key, label]) => <Button key={key} variant={view === key ? "default" : "outline"} size="sm" aria-pressed={view === key} onClick={() => { setStories([]); setView(key); }}>{label}</Button>)}</div>
       {loading && <p role="status" className="text-sm text-muted-foreground">Loading stories…</p>}
       {error && <p role="alert" className="text-sm text-destructive mb-3">{error}</p>}
