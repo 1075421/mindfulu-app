@@ -14,7 +14,7 @@ const Explore = () => {
       path="/explore"
       eyebrow="Explore"
       heading="Watch, listen, check in"
-      intro="Short videos on stress, anxiety and support — plus a quick mood check-in that stays private on your device."
+      intro="Short videos on stress, anxiety and support — plus a quick mood check-in stored on this device, not online. Anyone using this browser may be able to see it."
     >
       <div className="py-6">
         <SearchBar value={searchQuery} onChange={setSearchQuery} />
