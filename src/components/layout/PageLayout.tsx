@@ -20,7 +20,7 @@ interface PageLayoutProps {
 }
 
 
-const SITE = "https://calm-inner-light.lovable.app";
+const SITE = "https://mindfulu-app.lovable.app";
 
 export const PageLayout = ({
   title,

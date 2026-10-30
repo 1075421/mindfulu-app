@@ -19,10 +19,10 @@ const Community = () => {
       <Helmet>
         <title>Community & Resources — MindfulU</title>
         <meta name="description" content="A resource hub for student mental health, neurodiversity, accessibility tools, peer awareness, and ways to get involved." />
-        <link rel="canonical" href="https://calm-inner-light.lovable.app/community" />
+        <link rel="canonical" href="https://mindfulu-app.lovable.app/community" />
         <meta property="og:title" content="Community & Resources — MindfulU" />
         <meta property="og:description" content="Mental health resources, neurodiversity support, accessibility tools, and peer awareness for students." />
-        <meta property="og:url" content="https://calm-inner-light.lovable.app/community" />
+        <meta property="og:url" content="https://mindfulu-app.lovable.app/community" />
       </Helmet>
       <CrisisBanner />
       <Header />

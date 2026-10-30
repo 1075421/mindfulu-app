@@ -57,10 +57,10 @@ const SavedResources = () => {
       <Helmet>
         <title>Saved Resources — MindfulU</title>
         <meta name="description" content="Your bookmarked mental health and wellness resources, searchable and filterable in one place." />
-        <link rel="canonical" href="https://calm-inner-light.lovable.app/saved" />
+        <link rel="canonical" href="https://mindfulu-app.lovable.app/saved" />
         <meta property="og:title" content="Saved Resources — MindfulU" />
         <meta property="og:description" content="Your bookmarked wellness resources, all in one place." />
-        <meta property="og:url" content="https://calm-inner-light.lovable.app/saved" />
+        <meta property="og:url" content="https://mindfulu-app.lovable.app/saved" />
       </Helmet>
       <header className="standalone-header border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex flex-wrap items-center gap-4">
