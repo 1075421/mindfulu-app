@@ -1,5 +1,10 @@
 # MindfulU iOS preparation
 
+## Peer-story deletion
+- [ ] Tighten public grants while preserving approved reads and pending submissions.
+- [ ] Add distinct owner unpublish/delete actions, rejected queue, confirmation, and retention disclosures.
+- [ ] Verify owner deletion end-to-end and denied public modifications with fictional stories.
+
 ## Local recommendations
 - [x] Align recommendation FAQ/Privacy wording and remove obsolete references.
 - [x] Publish and verify public offline recommendations, identical FAQ/Privacy disclosures, unsaved input, and phone results.
