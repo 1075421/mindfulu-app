@@ -9,7 +9,7 @@ test("clearing through Dashboard removes wellness records but preserves other br
   await page.goto("/explore");
   await page.getByRole("button", { name: "Good", exact: true }).click();
   await page.goto("/resources");
-  await page.getByRole("button", { name: /^Save / }).first().click();
+  await page.getByRole("button", { name: /^Bookmark / }).first().click();
   await page.evaluate(() => {
     localStorage.setItem("mindfulpath_analytics", JSON.stringify({ pageViews: 4, sectionViews: { journal: 2 }, contactSubmissions: 1, visitDates: ["2026-10-29"], firstVisit: "2026-10-29T12:00:00Z" }));
     localStorage.setItem("shared-device-test-session", "preserve");
