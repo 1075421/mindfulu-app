@@ -40,20 +40,20 @@ const team = [
   {
     name: "Abhiram Kasba",
     role: "Team member",
-    school: "11th grade, Briar Woods High School",
-    bio: "My name is Abhiram, and I'm in 11th grade at Briar Woods High School. I joined this organization to help others, gain experience, and connect with people, and so far, it's been amazing. Since joining, I've really come to see how lucky we are in life and how the good things we have shouldn't be taken for granted. This organization made me realize how many problems exist in the world, even in places close to us. I'm really glad my team and I are doing our best to make a difference by raising awareness about mental health. So far, my team and I have done a great job helping me create this amazing website.",
+    school: "Freshman, James Madison University",
+    bio: "My name is Abhiram, and I'm a freshman at James Madison University. I joined this organization to help others, gain experience, and connect with people, and so far, it's been amazing. Since joining, I've really come to see how lucky we are in life and how the good things we have shouldn't be taken for granted. This organization made me realize how many problems exist in the world, even in places close to us. I'm really glad my team and I are doing our best to make a difference by raising awareness about mental health. So far, my team and I have done a great job helping me create this amazing website.",
   },
   {
     name: "Chanasya Joshi",
     role: "Team member",
-    school: "Freshman, John Champe / AOS",
-    bio: "I am a freshman at John Champe/AOS. When I first joined this group, I was skeptical about how far-reaching our project could become. However, through teamwork and dedicated research, we've achieved our goal of raising awareness about mental health issues in school settings. While our website has primarily made an impact at the local level, I'm excited to see where it leads us next. This experience has shown me that even small initiatives can spark meaningful change, and I'm proud to have been a part of it.",
+    school: "Junior, John Champe / AOS",
+    bio: "I am a junior at John Champe/AOS. When I first joined this group, I was skeptical about how far-reaching our project could become. However, through teamwork and dedicated research, we've achieved our goal of raising awareness about mental health issues in school settings. While our website has primarily made an impact at the local level, I'm excited to see where it leads us next. This experience has shown me that even small initiatives can spark meaningful change, and I'm proud to have been a part of it.",
   },
   {
     name: "Akshay",
     role: "Team member",
-    school: "Freshman, high school",
-    bio: "Hi, I'm Akshay, a freshman in high school, and I helped create this website as a way to help others who are going through difficult times. Whether it's struggling with mental health, adjusting to a new place, or just feeling overwhelmed, I wanted to build a space where people can share their stories and feel supported. So far, I've learned how powerful it can be to simply listen and connect with others. Sometimes, knowing you're not alone is the first step toward healing. This site is here to remind everyone that their experiences matter and that there's always someone who cares. This website is made only because of an amazing organization which put me through many experiences and helped everyone in it understand what goes on around the area in which we have to step in and help.",
+    school: "Junior, high school",
+    bio: "Hi, I'm Akshay, a junior in high school, and I helped create this website as a way to help others who are going through difficult times. Whether it's struggling with mental health, adjusting to a new place, or just feeling overwhelmed, I wanted to build a space where people can share their stories and feel supported. So far, I've learned how powerful it can be to simply listen and connect with others. Sometimes, knowing you're not alone is the first step toward healing. This site is here to remind everyone that their experiences matter and that there's always someone who cares. This website is made only because of an amazing organization which put me through many experiences and helped everyone in it understand what goes on around the area in which we have to step in and help.",
   },
 ];
 
