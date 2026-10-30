@@ -8,11 +8,11 @@ import { AccessibilitySection } from "@/components/sections/community/Accessibil
 const Support = () => (
   <PageLayout
     title="Support — Crisis Help & Contact | MindfulU"
-    description="Immediate crisis support, campus help, accessibility settings, and a safe way to reach the MindfulU team."
+    description="Links to independent crisis services, campus help, accessibility settings, and contact information for MindfulU."
     path="/support"
     eyebrow="Support"
     heading="Help when you need it"
-    intro="If you're struggling right now, reach out — you can call or text 988 any time, day or night."
+    intro="In the US, call or text 988 for the Suicide & Crisis Lifeline, 24/7. MindfulU itself does not provide crisis response."
   >
     <section className="container mx-auto px-4 py-6">
       <div className="max-w-3xl mx-auto rounded-2xl border border-border bg-card p-6 flex flex-col sm:flex-row sm:items-center gap-4">

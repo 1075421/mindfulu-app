@@ -17,7 +17,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is MindfulU?",
-        a: "MindfulU is a free mental health and wellbeing space built for college students. It brings together short guided exercises, an on-device wellness dashboard, a library of trusted resources, and campus and crisis support in one place.",
+        a: "MindfulU is a free educational wellbeing space for high school and college students. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
       },
       {
         q: "Is MindfulU a replacement for therapy?",
@@ -29,7 +29,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Who is MindfulU for?",
-        a: "Mainly college and university students, including students who are neurodivergent or supporting a struggling friend. Anyone is welcome to use it, but the language and examples are written with student life in mind.",
+        a: "High school and college students, including neurodivergent students and those supporting a friend. Younger students should seek support from a trusted adult or school counselor. There is no age verification or parent/guardian consent process currently implemented.",
       },
     ],
   },
@@ -88,7 +88,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Can I contribute an article or share my story?",
-        a: "Yes. The contact form on the Support page sends your message straight to the MindfulU team, and stories can be shared anonymously.",
+        a: "The Support contact form prepares an email draft that you must send through your email service; it is not anonymous to that service or recipient. Public peer stories use the separate Peer Support form and require owner approval. Neither email nor stories are monitored for emergencies, and response times are not guaranteed.",
       },
     ],
   },

@@ -1,19 +1,20 @@
 import { motion } from "framer-motion";
 import { Phone, MessageSquare, LifeBuoy } from "lucide-react";
 import { Link } from "react-router-dom";
+import { StudentSafetyNotice } from "@/components/StudentSafetyNotice";
 
 const supports = [
   {
     icon: Phone,
     title: "988 Suicide & Crisis Lifeline",
-    detail: "Call or text 988 — free, confidential, 24/7.",
+    detail: "In the US, call or text 988 — free, confidential, 24/7.",
     href: "tel:988",
     cta: "Call 988",
   },
   {
     icon: MessageSquare,
     title: "Crisis Text Line",
-    detail: "Text HOME to 741741 to reach a trained counselor.",
+    detail: "In the US, text HOME to 741741 for a trained volunteer Crisis Counselor — free, 24/7.",
     href: "sms:741741?body=HOME",
     cta: "Text 741741",
   },
@@ -79,6 +80,7 @@ export const QuickSupportSection = () => {
             );
           })}
         </div>
+        <div className="max-w-3xl mx-auto"><StudentSafetyNotice /></div>
       </div>
     </section>
   );

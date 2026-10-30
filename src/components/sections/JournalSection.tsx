@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { getJournalEntries as getEntries, localDay, writeRecords, STORAGE_ERROR } from "@/lib/wellness-storage";
 import { JOURNAL_PRIVACY_NOTICE } from "@/lib/wellness-privacy";
+import { StudentSafetyNotice } from "@/components/StudentSafetyNotice";
 
 const JOURNAL_KEY = "mindfulu-journal";
 
@@ -142,6 +143,7 @@ export const JournalSection = () => {
               </Button>
             </div>
           </div>
+          <StudentSafetyNotice />
         </motion.div>
       </div>
     </section>

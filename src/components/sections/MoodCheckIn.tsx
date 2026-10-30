@@ -5,6 +5,7 @@ import { moods, saveMoodEntry, getTodayMood, type MoodEntry } from "@/hooks/use-
 import { STORAGE_ERROR } from "@/lib/wellness-storage";
 import { toast } from "@/hooks/use-toast";
 import { MOOD_PRIVACY_NOTICE } from "@/lib/wellness-privacy";
+import { StudentSafetyNotice } from "@/components/StudentSafetyNotice";
 
 export const MoodCheckIn = () => {
   const [todayMood, setTodayMood] = useState<MoodEntry | null>(null);
@@ -91,6 +92,7 @@ export const MoodCheckIn = () => {
               Today you're feeling: {todayMood.emoji} {todayMood.label}
             </p>
           )}
+          <StudentSafetyNotice />
         </motion.div>
       </div>
     </section>

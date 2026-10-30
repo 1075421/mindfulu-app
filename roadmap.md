@@ -1,5 +1,10 @@
 # MindfulU iOS preparation
 
+## Step 5 student safety
+- [x] Review crisis resources, keyword limitations, moderation and age safeguards.
+- [x] Clarify non-monitoring and educational limits; keep crisis resources accessible in preview only.
+- [x] Test and report exact notices, files and safety gaps; 16 unit and six browser tests passed.
+
 ## Shared-device privacy
 - [x] Inspect storage/clearing and clarify journal, mood, Dashboard, FAQ and Privacy notices.
 - [x] Verify all four wellness categories cleared and unrelated browser data preserved; 17 unit and five browser tests passed.

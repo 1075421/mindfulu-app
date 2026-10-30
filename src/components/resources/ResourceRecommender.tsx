@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { canRecommend, recommendResources } from "@/lib/resource-recommendations";
 import { Link } from "react-router-dom";
+import { StudentSafetyNotice } from "@/components/StudentSafetyNotice";
 
 export function ResourceRecommender() {
   const [concern, setConcern] = useState("");
@@ -50,7 +51,7 @@ export function ResourceRecommender() {
           <div className="mt-6 space-y-4" aria-live="polite">
             {result.crisis && (
               <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm">
-                If you're in crisis or thinking about harming yourself or others, in the US call or text <strong>988</strong> or text <strong>HOME</strong> to <strong>741741</strong>. If there's immediate danger, contact emergency services. Outside the US, contact your local crisis service.
+                Some words matched a fixed English phrase list, so we're showing a support reminder. This does not mean MindfulU has assessed your mental health or whether you are in danger. The list can flag negated or quoted phrases and miss indirect wording or other languages. You can use the support links below whether or not this reminder appears.
               </div>
             )}
             <p role="status" className="text-foreground">{result.matched ? "Here are some resources related to what you shared." : "We couldn't find a close topic match. These general wellness resources may be a starting point, or try another description."}</p>
@@ -82,6 +83,7 @@ export function ResourceRecommender() {
             <p className="text-xs text-muted-foreground">Suggestions are educational, not medical advice or a substitute for professional care. For urgent help, visit <Link to="/support" className="text-primary underline">Support</Link>.</p>
           </div>
         )}
+        <StudentSafetyNotice />
       </div>
     </section>
   );

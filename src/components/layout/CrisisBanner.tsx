@@ -21,10 +21,10 @@ export const CrisisBanner = () => {
       <div className="container mx-auto px-3 sm:px-4 flex items-center justify-center gap-2 sm:gap-3 py-1.5 sm:py-2 text-xs sm:text-sm">
         <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
         <span className="text-center">
-          <strong>In crisis?</strong> Call/text{" "}
+          <strong>US crisis support:</strong> Call{" "}
           <a href="tel:988" className="underline font-bold hover:opacity-80 transition-opacity">
             988
-          </a>{" "}
+          </a> or <a href="sms:988" className="underline font-bold">text 988</a>{" "}
           <span className="hidden xs:inline">(Suicide &amp; Crisis Lifeline) — </span>
           free, 24/7.
         </span>
