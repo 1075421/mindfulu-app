@@ -8,7 +8,7 @@ const db = new PGlite();
 const digest = (s: string) => createHash("sha256").update(s).digest("hex");
 beforeAll(async () => {
   await db.exec("CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;");
-  for (const name of ["0000_create_peer_stories.sql", "0001_peer_stories_least_privilege.sql", "0002_peer_story_private_receipts.sql"]) await db.exec(readFileSync(`drizzle/migrations/${name}`, "utf8"));
+  for (const name of ["0000_create_peer_stories.sql", "0001_peer_stories_least_privilege.sql", "0002_peer_story_private_receipts.sql", "0003_private_receipts_explicit_least_privilege.sql"]) await db.exec(readFileSync(`drizzle/migrations/${name}`, "utf8"));
 }, 30000);
 afterAll(async () => { await db.close(); });
 it("atomically issues one pending story per receipt, permits retries and rejects conflicting reuse", async () => {
@@ -63,6 +63,22 @@ it("rejects malformed and injected cursors", () => {
   expect(parseStoryRequest({ action: "list", cursor: { time: "bad", id: "bad" } })).toBeNull();
   expect(parseStoryRequest({ action: "list", cursor: { time: "2026-10-30T00:00:00Z", id: "00000000-0000-0000-0000-000000000001", extra: "unsafe" } })).toBeNull();
 });
+it("another submission's receipt can request only its own removal", async () => {
+  const hash = digest("receipt-two");
+  await db.query("SELECT submit_peer_story('Another fictional student shares a sleep routine.','Sleep',$1,true)", [hash]);
+  await db.query("SELECT request_peer_story_removal($1,'unpublish')", [hash]);
+  expect((await db.query("SELECT requested_action FROM peer_story_receipts WHERE receipt_hash=$1", [digest("receipt-one")])).rows).toEqual([{ requested_action: "delete" }]);
+  expect((await db.query("SELECT requested_action FROM peer_story_receipts WHERE receipt_hash=$1", [hash])).rows).toEqual([{ requested_action: "unpublish" }]);
+});
+it("paginates over 100 author requests across all story statuses", async () => {
+  await db.exec("INSERT INTO peer_story_receipts(story_id,receipt_hash,requested_action,requested_at) SELECT id,replace(id::text,'-','') || replace(id::text,'-',''),'delete',now() FROM peer_stories WHERE created_at='2020-01-01T00:00:00Z' LIMIT 125");
+  let cursor: { created_at: string; id: string } | undefined; const ids: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const { rows } = await db.query<{ id: string; created_at: string }>("SELECT * FROM owner_story_page('requests',$1,$2)", [cursor?.created_at ?? null, cursor?.id ?? null]);
+    const page = rows.slice(0, 50); ids.push(...page.map(s => s.id)); cursor = page.at(-1); if (rows.length <= 50) break;
+  }
+  expect(ids.length).toBe(127); expect(new Set(ids).size).toBe(127);
+});
 it("deleting the active story cascades its receipt and request, and replay cannot restore it", async () => {
   const hash = digest("receipt-one");
   await db.query("DELETE FROM peer_stories WHERE id=(SELECT story_id FROM peer_story_receipts WHERE receipt_hash=$1)", [hash]);
@@ -75,7 +91,7 @@ it("staged release cutover denies direct inserts and ID reads but preserves appr
   try {
     await expect(db.query("INSERT INTO peer_stories(body) VALUES('A fictional bypass attempt after cutover.')")).rejects.toThrow("permission denied");
     await expect(db.query("SELECT id FROM peer_stories")).rejects.toThrow("permission denied");
-    const { rows } = await db.query("SELECT report_ref,body,status FROM peer_stories");
+    const { rows } = await db.query<{ status: string }>("SELECT report_ref,body,status FROM peer_stories");
     expect(rows.length).toBe(125); expect(rows.every(r => r.status === "approved")).toBe(true);
   } finally { await db.exec("RESET ROLE"); }
 });
