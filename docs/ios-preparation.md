@@ -88,9 +88,9 @@ The Privacy page is an accurate interim disclosure of known flows and unknowns, 
 
 **Reviewer notes:** Core wellness tools require no account. Owner sign-in is for moderation/search analytics, not student access. Explain local versus online storage, on-device recommendations and useful native flows. Supply a controlled review account only if required, without including passwords in this repository. Keep online services available during review.
 
-**Support URL:** https://calm-inner-light.lovable.app/support
+**Support URL:** https://mindfulu-app.lovable.app/support
 
-**Privacy URL:** https://calm-inner-light.lovable.app/privacy (new page exists in preview; update the published website before listing it in App Store Connect).
+**Privacy URL:** https://mindfulu-app.lovable.app/privacy (new page exists in preview; update the published website before listing it in App Store Connect).
 
 **Age rating:** Complete Apple's current questionnaire based on actual mental wellness/crisis topics, UGC and recommendation behavior. No age rating has been selected or verified.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://calm-inner-light.lovable.app/sitemap.xml
+Sitemap: https://mindfulu-app.lovable.app/sitemap.xml
