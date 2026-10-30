@@ -119,7 +119,8 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1`}
                     title={video.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    referrerPolicy="no-referrer"
                     allowFullScreen
                     className="w-full h-full"
                   />
@@ -127,6 +128,7 @@ export const VideosSection = ({ searchQuery = "" }: VideosSectionProps) => {
                   <>
                     <img
                       src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                      referrerPolicy="no-referrer"
                       alt={video.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
