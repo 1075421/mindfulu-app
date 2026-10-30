@@ -44,7 +44,7 @@ const Auth = () => {
     <div className="min-h-screen bg-background flex items-center justify-center px-4 py-16">
       <Helmet>
         <title>Sign In — MindfulU Admin</title>
-        <meta name="description" content="Secure sign-in for MindfulU site owners to view Search Console performance data." />
+        <meta name="description" content="Owner sign-in for Search Console analytics and peer-story moderation in MindfulU." />
         <meta name="robots" content="noindex" />
       </Helmet>
 
@@ -58,8 +58,9 @@ const Auth = () => {
           <h1 className="text-xl font-serif font-bold text-foreground">Owner sign in</h1>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
-          Required only to view Search Console analytics. Your wellness data stays private on your device.
+          Approved owners sign in for Search Console analytics and peer-story moderation. Student wellness tools do not require sign-in.
         </p>
+        <p className="text-sm text-muted-foreground mb-6">Wellness records are stored in this browser's local storage or this installed app's storage. Anyone using the same browser profile or device may be able to read them. MindfulU does not encrypt or password-protect this storage; owner sign-in does not lock student wellness records. <Link to="/privacy" className="text-primary underline">Privacy details</Link></p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
