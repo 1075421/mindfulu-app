@@ -29,7 +29,11 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Who is MindfulU for?",
-        a: "High school and college students, including neurodivergent students and those supporting a friend. Younger students should seek support from a trusted adult or school counselor. There is no age verification or parent/guardian consent process currently implemented.",
+        a: "High school and college students, including neurodivergent students and those supporting a friend. Younger students should seek support from a trusted adult or school counselor.",
+      },
+      {
+        q: "Is there age verification or a parent/guardian consent process?",
+        a: "No. MindfulU does not currently check your age or ask for parent or guardian consent, and the story-sharing checkbox is not verified guardian consent. If you're a younger student, please involve a trusted adult. An appropriate age policy is still being reviewed.",
       },
     ],
   },
@@ -37,8 +41,28 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     title: "Privacy",
     items: [
       {
-        q: "Where do my mood check-ins and journal entries go?",
-        a: "They stay in this browser's local storage or installed app's storage and are not uploaded by MindfulU. Anyone using the same browser profile or device may be able to read them. MindfulU does not encrypt or password-protect this storage; owner sign-in does not lock wellness records. Protect access to your device and exported copies. Recommendations run locally without saving or sending your concern. Peer stories are stored online with your permission.",
+        q: "Are my journal entries private?",
+        a: "They are not uploaded by MindfulU, but they are not fully private. Entries are saved in this browser's local storage (or the installed app's storage), which MindfulU does not encrypt or password-protect. Anyone using the same browser profile or device may be able to read them, including through the Dashboard. Avoid saving sensitive details on a shared device.",
+      },
+      {
+        q: "Where are my mood check-ins stored?",
+        a: "In the same place as your journal: this browser's local storage or the installed app's storage. They are not sent to MindfulU's online service, and they are not encrypted or password-protected by MindfulU.",
+      },
+      {
+        q: "Can another person using my device see my wellness information?",
+        a: "Yes, possibly. Anyone who can open this browser profile or installed app can open MindfulU and see your journal, mood history and saved resources on the Dashboard. Protect access to your device, and use the Clear Wellness Data control on the Dashboard if you want to remove local records.",
+      },
+      {
+        q: "Does MindfulU use AI to analyze my emotions?",
+        a: "No. MindfulU does not use AI to analyze your journal, moods or anything you type. The resource recommender uses simple word matching that runs entirely on your device, and the keyword reminder in the journal is a fixed list of English phrases — not an assessment.",
+      },
+      {
+        q: "Can I permanently delete my information?",
+        a: "Local wellness records: yes — use Clear Wellness Data on the Dashboard. It deletes journal entries, mood check-ins, saved resources and local activity records from this browser or app only; it does not touch cookies, browser history, exports or online peer stories, and it is not secure erasure. Peer stories: email the owner to request unpublishing or permanent deletion. Permanent deletion removes the story from the active database, but backups, provider logs and copies others made may remain.",
+      },
+      {
+        q: "Are peer stories reviewed before publication?",
+        a: "Yes. Every story stays pending until an owner approves it, and only approved stories are shown publicly. Review is not a clinical assessment, approval does not guarantee accuracy or safety, and review timing is not guaranteed — stories are not monitored for emergencies.",
       },
       {
         q: "Will my entries disappear?",
@@ -46,7 +70,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Do you track me?",
-        a: "Wellness interaction counts stay on your device. The resource recommender matches your concern on this device without saving it or sending it online. Online stories and external videos/resources contact online services that may process technical request data. See Privacy for the feature-specific details.",
+        a: "Wellness interaction counts stay on your device. The resource recommender matches your concern on this device without saving it or sending it online. Online stories and external videos/resources contact online services that may process technical request data, and the site's hosting provider runs its own analytics scripts. See Privacy for the feature-specific details.",
       },
     ],
   },
