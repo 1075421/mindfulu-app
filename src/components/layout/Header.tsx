@@ -15,6 +15,7 @@ const navItems = [
   { label: "Support", to: "/support" },
   { label: "FAQ", to: "/faq" },
   { label: "Dashboard", to: "/dashboard" },
+  { label: "About", to: "/about" },
 ];
 
 export const Header = () => {
