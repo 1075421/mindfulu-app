@@ -37,15 +37,12 @@ Deno.serve(async (req) => {
   if (!body) return json({ error: "Invalid action or missing deletion confirmation" }, 400);
   const admin = createClient(url, serviceKey);
 
-  if (["list", "list-approved", "list-rejected"].includes(body.action)) {
-    const { data, error: e } = await admin
-      .from("peer_stories")
-      .select("id, body, topic, status, created_at")
-      .eq("status", body.action === "list-approved" ? "approved" : body.action === "list-rejected" ? "rejected" : "pending")
-      .order("created_at", { ascending: true })
-      .limit(100);
+  if (["list", "list-approved", "list-rejected", "list-requests"].includes(body.action)) {
+    const { data, error: e } = await admin.rpc("owner_story_page", { queue: body.action === "list-approved" ? "approved" : body.action === "list-rejected" ? "rejected" : body.action === "list-requests" ? "requests" : "pending", after_time: body.cursor?.time ?? null, after_id: body.cursor?.id ?? null });
     if (e) return json({ error: "Could not load stories" }, 500);
-    return json({ stories: data });
+    const stories = (data ?? []).slice(0, 50);
+    const last = stories.at(-1);
+    return json({ stories, nextCursor: data?.length > 50 && last ? { time: last.created_at, id: last.id } : null });
   }
 
   if (body.action === "delete" && body.id) {
@@ -63,6 +60,10 @@ Deno.serve(async (req) => {
       .eq("id", body.id).select("id");
     if (e) return json({ error: "Could not update story" }, 500);
     if (!data?.length) return json({ error: "Story not found" }, 404);
+    if (body.action === "unpublish") {
+      const { error: receiptError } = await admin.from("peer_story_receipts").update({ requested_action: null, requested_at: null }).eq("story_id", body.id).eq("requested_action", "unpublish");
+      if (receiptError) return json({ error: "Story unpublished; request could not be resolved. Retry." }, 500);
+    }
     return json({ ok: true });
   }
 

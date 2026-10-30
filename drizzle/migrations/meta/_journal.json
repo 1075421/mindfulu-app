@@ -15,6 +15,20 @@
       "when": 1793322220578,
       "tag": "0001_peer_stories_least_privilege",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793325715923,
+      "tag": "0002_peer_story_private_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793325902222,
+      "tag": "0003_private_receipts_explicit_least_privilege",
+      "breakpoints": true
     }
   ]
 }

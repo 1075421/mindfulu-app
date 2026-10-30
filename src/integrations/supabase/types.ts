@@ -19,6 +19,7 @@ export type Database = {
           body: string
           created_at: string
           id: string
+          report_ref: string
           reviewed_at: string | null
           status: string
           topic: string
@@ -27,6 +28,7 @@ export type Database = {
           body: string
           created_at?: string
           id?: string
+          report_ref?: string
           reviewed_at?: string | null
           status?: string
           topic?: string
@@ -35,18 +37,75 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
+          report_ref?: string
           reviewed_at?: string | null
           status?: string
           topic?: string
         }
         Relationships: []
       }
+      peer_story_receipts: {
+        Row: {
+          acknowledged_at: string
+          receipt_hash: string
+          requested_action: string | null
+          requested_at: string | null
+          story_id: string
+        }
+        Insert: {
+          acknowledged_at?: string
+          receipt_hash: string
+          requested_action?: string | null
+          requested_at?: string | null
+          story_id: string
+        }
+        Update: {
+          acknowledged_at?: string
+          receipt_hash?: string
+          requested_action?: string | null
+          requested_at?: string | null
+          story_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "peer_story_receipts_story_id_fkey"
+            columns: ["story_id"]
+            isOneToOne: true
+            referencedRelation: "peer_stories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      owner_story_page: {
+        Args: { after_id?: string; after_time?: string; queue: string }
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          report_ref: string
+          requested_action: string
+          status: string
+          topic: string
+        }[]
+      }
+      request_peer_story_removal: {
+        Args: { receipt_hash: string; requested: string }
+        Returns: undefined
+      }
+      submit_peer_story: {
+        Args: {
+          acknowledged: boolean
+          receipt_hash: string
+          story_body: string
+          story_topic: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

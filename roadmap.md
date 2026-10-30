@@ -1,9 +1,11 @@
 # MindfulU iOS preparation
 
-## Anonymous peer-story protections — awaiting approval
-- [ ] Review owner sign-in disclosure, anonymous removal verification, queue pagination and direct submission validation; present a plan.
-- [ ] After approval, implement and test author removal, complete owner queues and server-side checks without publishing or changing hosting settings.
-- [ ] Report exact changes, authorization tests and limitations; recommend abuse prevention and seek confirmation before any ad-hoc rate limit.
+## Anonymous peer-story protections
+- [x] Review and approve sign-in disclosures, private author receipts, pagination and submission validation.
+- [x] Implement preview author requests and all owner queues; deploy additive service protections without publishing pages or changing hosting settings.
+- [x] Verify real fictional submission → receipt → owner-confirmed deletion, isolated bulk pagination and public authorization checks; no live test rows remain.
+- [x] Report behavior, tests and abuse-prevention limitations; no ad-hoc rate limit added.
+- [ ] Release blocker: user chose to defer legacy INSERT and public ID restrictions until a later approved frontend release; staged SQL is in docs/peer-story-release-cutover.sql. Published old form still bypasses acknowledgement and receipt issuance, but cannot publish or modify stories.
 
 ## Final Steps 1–6 regression audit — October 30, 2026
 - [x] Inspect all six steps and verify student workflows, owner queues, disclosures, desktop/phone layouts and live permissions without publishing or modifying online stories.
