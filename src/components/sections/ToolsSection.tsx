@@ -7,7 +7,7 @@ const tools = [
   {
     icon: Wind,
     title: "Wellness Activities",
-    description: "Guided box breathing, 5-4-3-2-1 grounding, and a private journal.",
+    description: "Guided box breathing, 5-4-3-2-1 grounding, and an on-device journal.",
     action: "Start a practice",
     to: "/wellness",
   },
@@ -35,7 +35,7 @@ const tools = [
   {
     icon: LayoutDashboard,
     title: "Your Dashboard",
-    description: "Track your mood over time and revisit journal entries privately.",
+    description: "Track your mood over time and revisit journal entries saved in this browser or app.",
     action: "Open dashboard",
     to: "/dashboard",
   },
@@ -64,7 +64,7 @@ export const ToolsSection = () => {
             What you can do on MindfulU
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-            Everything is free, private, and made for students.
+            Free and made for students. Wellness records stay on this device, where other device users may be able to access them.
           </p>
         </motion.div>
 

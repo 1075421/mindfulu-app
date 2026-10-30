@@ -1,5 +1,10 @@
 # MindfulU iOS preparation
 
+## Shared-device privacy
+- [x] Inspect storage/clearing and clarify journal, mood, Dashboard, FAQ and Privacy notices.
+- [x] Verify all four wellness categories cleared and unrelated browser data preserved; 17 unit and five browser tests passed.
+- [x] Deliver exact notices, changed files, results and remaining limitations in Step 4 report.
+
 ## Analytics and tracking review
 - [x] Inspect published scripts, requests, storage, cookies, and interaction/replay behavior.
 - [x] Apply referrer, capture/masking and video-permission minimization; update verified privacy disclosures.

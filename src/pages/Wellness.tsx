@@ -6,11 +6,11 @@ import { JournalSection } from "@/components/sections/JournalSection";
 const Wellness = () => (
   <PageLayout
     title="Wellness — Mindfulness Activities | MindfulU"
-    description="Guided box breathing, 5-4-3-2-1 grounding, and a private journal to help you slow down between classes."
+    description="Guided box breathing, 5-4-3-2-1 grounding, and an on-device journal to help you slow down between classes."
     path="/wellness"
     eyebrow="Wellness"
     heading="Take a few minutes for yourself"
-    intro="Guided practices you can do anywhere. Everything you write stays private on your own device."
+    intro="Guided practices you can do anywhere. Saved journal entries stay in this browser or app, but are not encrypted by MindfulU."
   >
     <div id="wellness">
       <BreathingSection />

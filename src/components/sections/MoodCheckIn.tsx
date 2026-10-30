@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { moods, saveMoodEntry, getTodayMood, type MoodEntry } from "@/hooks/use-mood";
 import { STORAGE_ERROR } from "@/lib/wellness-storage";
 import { toast } from "@/hooks/use-toast";
+import { MOOD_PRIVACY_NOTICE } from "@/lib/wellness-privacy";
 
 export const MoodCheckIn = () => {
   const [todayMood, setTodayMood] = useState<MoodEntry | null>(null);
@@ -42,6 +43,7 @@ export const MoodCheckIn = () => {
             Take a moment to check in with yourself. Your feelings are valid.
           </p>
 
+          <p id="mood-storage-notice" className="mt-4 text-sm text-muted-foreground">{MOOD_PRIVACY_NOTICE}</p>
           <div className="mt-8 sm:mt-10 flex justify-center gap-2 sm:gap-4 md:gap-6">
             {moods.map((mood) => {
               const isSelected = todayMood?.mood === mood.value;
@@ -52,6 +54,7 @@ export const MoodCheckIn = () => {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleSelect(mood)}
                   aria-label={mood.label}
+                  aria-describedby="mood-storage-notice"
                   aria-pressed={isSelected}
                   className={`flex flex-col items-center gap-1.5 sm:gap-2 p-2 sm:p-3 md:p-4 rounded-2xl transition-colors ${
                     isSelected

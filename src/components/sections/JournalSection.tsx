@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { getJournalEntries as getEntries, localDay, writeRecords, STORAGE_ERROR } from "@/lib/wellness-storage";
+import { JOURNAL_PRIVACY_NOTICE } from "@/lib/wellness-privacy";
 
 const JOURNAL_KEY = "mindfulu-journal";
 
@@ -84,7 +85,7 @@ export const JournalSection = () => {
               Reflect & Recharge
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Writing helps process emotions. Your entries stay private on this device.
+              Writing helps process emotions. Save only what you feel comfortable keeping on this device.
             </p>
           </div>
 
@@ -116,8 +117,10 @@ export const JournalSection = () => {
             </div>
           )}
 
+          <p id="journal-storage-notice" className="text-sm text-muted-foreground mb-4">{JOURNAL_PRIVACY_NOTICE}</p>
           <Textarea
             aria-label="Journal entry"
+            aria-describedby="journal-storage-notice"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Write your thoughts here..."
