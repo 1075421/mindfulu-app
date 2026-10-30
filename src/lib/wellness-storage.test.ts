@@ -1,7 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { clearWellnessData, getJournalEntries, localDay, wellnessExport, writeRecords, WELLNESS_KEYS } from "./wellness-storage";
 import { getMoodEntries, saveMoodEntry, moods } from "@/hooks/use-mood";
-import { canSendConcern } from "./ai-consent";
 import { publicResourceUrl } from "./native";
 
 beforeEach(() => localStorage.clear());
@@ -45,11 +44,6 @@ describe("private wellness persistence", () => {
     for (const key of WELLNESS_KEYS) expect(localStorage.getItem(key)).toBeNull();
     expect(localStorage.getItem("owner-session")).toBe("preserve");
   });
-});
-it("requires explicit permission before AI concern text can be sent", () => {
-  expect(canSendConcern(false, "Exam stress", false)).toBe(false);
-  expect(canSendConcern(true, "Exam stress", false)).toBe(true);
-  expect(canSendConcern(true, "Exam stress", true)).toBe(false);
 });
 it("resource sharing accepts public web URLs, not executable or private local paths", () => {
   expect(publicResourceUrl("https://jedfoundation.org/")).toBe("https://jedfoundation.org/");

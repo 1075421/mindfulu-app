@@ -1,58 +1,18 @@
-import { useMemo, useState } from "react";
-import { Sparkles, ExternalLink, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+import { Sparkles, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { resourceCategories, type Resource } from "./resourceData";
-import { canSendConcern } from "@/lib/ai-consent";
+import { canRecommend, recommendResources } from "@/lib/resource-recommendations";
 import { Link } from "react-router-dom";
-import { Checkbox } from "@/components/ui/checkbox";
-
-const TYPES: Record<string, string> = { Books: "Book", "Articles & Guides": "Article", Podcasts: "Podcast" };
-
-type Pick = { id: number; reason: string };
 
 export function ResourceRecommender() {
-  const catalog = useMemo(() => {
-    const items: (Resource & { id: number; type: string })[] = [];
-    resourceCategories.forEach((c) => {
-      const type = TYPES[c.title];
-      if (!type) return;
-      c.resources.forEach((r) => items.push({ ...r, id: items.length, type }));
-    });
-    return items;
-  }, []);
-
   const [concern, setConcern] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ intro: string; crisis: boolean; picks: Pick[] } | null>(null);
+  const [result, setResult] = useState<ReturnType<typeof recommendResources> | null>(null);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSendConcern(consent, concern, loading)) return;
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    const { data, error: fnError } = await supabase.functions.invoke("recommend-resources", {
-      body: {
-        consent: true,
-        concern: concern.trim(),
-        catalog: catalog.map(({ id, name, type, description, tags }) => ({ id, name, type, description, tags })),
-      },
-    });
-    setLoading(false);
-    setConsent(false);
-    if (fnError || data?.error) {
-      let msg = data?.error as string | undefined;
-      try {
-        msg ??= (await (fnError as any)?.context?.json())?.error;
-      } catch { /* ignore */ }
-      setError(msg ?? "Something went wrong. Please try again.");
-      return;
-    }
-    setResult(data);
+    if (!canRecommend(concern)) return;
+    setResult(recommendResources(concern));
   };
 
   return (
@@ -60,51 +20,45 @@ export function ResourceRecommender() {
       <div className="max-w-2xl mx-auto rounded-2xl border border-border bg-card p-6 shadow-sm">
         <div className="flex items-center gap-2 text-primary mb-2">
           <Sparkles className="h-5 w-5" aria-hidden="true" />
-          <span className="text-sm font-medium">AI-powered</span>
+          <span className="text-sm font-medium">For you</span>
         </div>
         <h2 id="recommender-heading" className="text-2xl font-heading font-semibold mb-1">
           Find what fits you
         </h2>
         <p className="text-muted-foreground mb-4">
-          Describe what you're dealing with, and we'll suggest books, articles, and podcasts from our library. AI is optional; you can browse without sharing anything.
+          Describe what you're dealing with to find books, articles, and podcasts from our library.
         </p>
         <form onSubmit={submit} className="space-y-3">
           <label htmlFor="concern" className="sr-only">What are you dealing with?</label>
           <Textarea
             id="concern"
             value={concern}
-            onChange={(e) => setConcern(e.target.value.slice(0, 1000))}
+            onChange={(e) => { setConcern(e.target.value.slice(0, 1000)); setResult(null); }}
             placeholder="e.g. I can't sleep before exams and my mind keeps racing…"
             rows={4}
           />
-          <div className="flex items-start gap-3 rounded-lg border border-border p-3">
-            <Checkbox id="ai-sharing-permission" checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-1" />
-            <label htmlFor="ai-sharing-permission" className="text-sm text-muted-foreground">I agree to send this concern and the resource catalog through Lovable's AI Gateway to OpenAI for recommendations. My journal and check-ins aren't sent. Provider retention is not fully verified; I'll avoid identifying details. <Link to="/privacy" className="text-primary underline">Privacy</Link></label>
-          </div>
-          <div className="flex items-center justify-between">
+          <p className="text-sm text-muted-foreground">Your words stay on this device and aren't saved or sent online. <Link to="/privacy" className="text-primary underline">Privacy</Link></p>
+          <div className="flex flex-wrap gap-3 items-center justify-between">
             <span className="text-xs text-muted-foreground">{concern.length}/1000</span>
-            <Button type="submit" disabled={!canSendConcern(consent, concern, loading)}>
-              {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Finding…</> : "Get recommendations"}
+            <Button type="submit" disabled={!canRecommend(concern)}>
+              Get recommendations
             </Button>
           </div>
         </form>
-
-        {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
 
         {result && (
           <div className="mt-6 space-y-4" aria-live="polite">
             {result.crisis && (
               <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm">
-                If you're in crisis or thinking about harming yourself, please call or text <strong>988</strong> (Suicide & Crisis Lifeline) or text <strong>HOME</strong> to <strong>741741</strong> right now.
+                If you're in crisis or thinking about harming yourself or others, in the US call or text <strong>988</strong> or text <strong>HOME</strong> to <strong>741741</strong>. If there's immediate danger, contact emergency services. Outside the US, contact your local crisis service.
               </div>
             )}
-            {result.intro && <p className="text-foreground">{result.intro}</p>}
+            <p role="status" className="text-foreground">{result.matched ? "Here are some resources related to what you shared." : "We couldn't find a close topic match. These general wellness resources may be a starting point, or try another description."}</p>
             <ul className="space-y-3">
               {result.picks.map((p) => {
-                const r = catalog[p.id];
-                if (!r) return null;
+                const r = p.resource;
                 return (
-                  <li key={p.id} className="rounded-lg border border-border p-4">
+                  <li key={r.url} className="rounded-lg border border-border p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <span className="text-xs uppercase tracking-wide text-muted-foreground">{r.type}</span>
@@ -125,7 +79,7 @@ export function ResourceRecommender() {
                 );
               })}
             </ul>
-            <p className="text-xs text-muted-foreground">Suggestions are not medical advice.</p>
+            <p className="text-xs text-muted-foreground">Suggestions are educational, not medical advice or a substitute for professional care. For urgent help, visit <Link to="/support" className="text-primary underline">Support</Link>.</p>
           </div>
         )}
       </div>
