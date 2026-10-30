@@ -19,8 +19,14 @@ test("meet the team page shows the story, every member and contact details", asy
   await expect(team.getByRole("heading", { name: "Chanasya Joshi", level: 3 })).toBeVisible();
   await expect(team.getByRole("heading", { name: "Akshay", level: 3 })).toBeVisible();
 
-  await expect(team.getByText("11th grade, Briar Woods High School", { exact: false })).toBeVisible();
-  await expect(team.getByText("Freshman, John Champe / AOS", { exact: false })).toBeVisible();
+  await expect(team.getByText("Freshman, James Madison University", { exact: false })).toBeVisible();
+  await expect(team.getByText("Junior, John Champe / AOS", { exact: false })).toBeVisible();
+  await expect(team.getByText("Junior, high school", { exact: false })).toBeVisible();
+  await expect(team.getByText("I'm a freshman at James Madison University", { exact: false })).toBeVisible();
+  await expect(team.getByText("I am a junior at John Champe/AOS", { exact: false })).toBeVisible();
+  await expect(team.getByText("Hi, I'm Akshay, a junior in high school", { exact: false })).toBeVisible();
+  await expect(team.getByText("11th grade, Briar Woods High School", { exact: false })).toHaveCount(0);
+  await expect(team.getByText("Freshman, John Champe / AOS", { exact: false })).toHaveCount(0);
   await expect(team.getByText("I'm really glad my team and I are doing our best", { exact: false })).toBeVisible();
   await expect(team.getByText("even small initiatives can spark meaningful change", { exact: false })).toBeVisible();
   await expect(team.getByText("knowing you're not alone is the first step toward healing", { exact: false })).toBeVisible();
