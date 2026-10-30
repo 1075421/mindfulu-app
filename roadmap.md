@@ -1,5 +1,10 @@
 # MindfulU iOS preparation
 
+## Analytics and tracking review
+- [ ] Inspect published scripts, requests, storage, cookies, and interaction/replay behavior.
+- [ ] Apply supported data minimization without breaking hosting; update verified privacy disclosures.
+- [ ] Verify changes and deliver processor/retention confirmation report.
+
 ## Peer-story deletion
 - [x] Tighten public grants while preserving approved reads and pending submissions.
 - [x] Add distinct owner unpublish/delete actions, rejected queue, confirmation, and retention disclosures.
