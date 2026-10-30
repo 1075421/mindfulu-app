@@ -439,7 +439,7 @@ const Dashboard = () => {
 
         <WellnessDataControls />
         <p className="text-xs text-muted-foreground text-center mt-8">
-          Wellness data stays in your browser. Search performance is fetched securely from Google Search Console.
+          Wellness data is stored in this browser, not uploaded by MindfulU — but it is not encrypted, and anyone using this browser profile may be able to see it. Search performance is fetched from Google Search Console through an owner-only connection.
         </p>
       </main>
     </div>
