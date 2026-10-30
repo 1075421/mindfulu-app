@@ -38,7 +38,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "Where do my mood check-ins and journal entries go?",
-        a: "They stay in this browser or installed app's local storage and are not uploaded by MindfulU. They aren't encrypted by MindfulU or synced between devices; protect access to your device and exported copies. Peer stories and optional AI concerns are different: those are sent online with your permission.",
+        a: "They stay in this browser or installed app's local storage and are not uploaded by MindfulU. They aren't encrypted by MindfulU or synced between devices; protect access to your device and exported copies. Resource recommendations are generated locally: your concern is not saved or sent to an AI provider. Peer stories are different: those are stored online with your permission.",
       },
       {
         q: "Will my entries disappear?",
@@ -46,7 +46,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Do you track me?",
-        a: "Wellness interaction counts stay on your device. Online stories, optional AI requests and external videos/resources contact online services that may process technical request data. See Privacy for the feature-specific details.",
+        a: "Wellness interaction counts stay on your device. The resource recommender matches your concern on this device without saving it or sending it online. Online stories and external videos/resources contact online services that may process technical request data. See Privacy for the feature-specific details.",
       },
     ],
   },
@@ -64,6 +64,10 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       {
         q: "What's on the Resources page?",
         a: "Trusted organizations and hotlines plus real books, articles, podcasts and apps you can actually use, all filterable by topic like anxiety, sleep or focus.",
+      },
+      {
+        q: "How are resource recommendations generated?",
+        a: "The recommender matches words and topics in your description to our library on this device, without AI, an account or payment. Your concern is not saved, sent to a server or transmitted to an AI provider through this feature. Your journal and mood history are not used. Leaving or reloading the page clears the description. Suggestions are educational, not medical advice or a crisis assessment. Opening a suggested resource visits that provider's website without sending your concern.",
       },
       {
         q: "Can I make the text bigger or reduce animation?",
