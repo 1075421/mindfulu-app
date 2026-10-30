@@ -30,14 +30,49 @@ const highlights = [
   },
 ];
 
+const team = [
+  {
+    name: "Ekakshya Singh",
+    role: "Founder · Technology & app development lead",
+    school: "Senior, John Champe High School",
+    bio: "I started MindfulU as part of Sewa International's Design to Lead program, where our team researched why mental health support is so hard to reach in underserved communities. I led the technology and app development side, turning that research into a working platform with guided exercises, journaling, mood check-ins, and a resource library.",
+  },
+  {
+    name: "Abhiram Kasba",
+    role: "Team member",
+    school: "11th grade, Briar Woods High School",
+    bio: "My name is Abhiram, and I'm in 11th grade at Briar Woods High School. I joined this organization to help others, gain experience, and connect with people, and so far, it's been amazing. Since joining, I've really come to see how lucky we are in life and how the good things we have shouldn't be taken for granted. This organization made me realize how many problems exist in the world, even in places close to us. I'm really glad my team and I are doing our best to make a difference by raising awareness about mental health. So far, my team and I have done a great job helping me create this amazing website.",
+  },
+  {
+    name: "Chanasya Joshi",
+    role: "Team member",
+    school: "Freshman, John Champe / AOS",
+    bio: "I am a freshman at John Champe/AOS. When I first joined this group, I was skeptical about how far-reaching our project could become. However, through teamwork and dedicated research, we've achieved our goal of raising awareness about mental health issues in school settings. While our website has primarily made an impact at the local level, I'm excited to see where it leads us next. This experience has shown me that even small initiatives can spark meaningful change, and I'm proud to have been a part of it.",
+  },
+  {
+    name: "Akshay",
+    role: "Team member",
+    school: "Freshman, high school",
+    bio: "Hi, I'm Akshay, a freshman in high school, and I helped create this website as a way to help others who are going through difficult times. Whether it's struggling with mental health, adjusting to a new place, or just feeling overwhelmed, I wanted to build a space where people can share their stories and feel supported. So far, I've learned how powerful it can be to simply listen and connect with others. Sometimes, knowing you're not alone is the first step toward healing. This site is here to remind everyone that their experiences matter and that there's always someone who cares. This website is made only because of an amazing organization which put me through many experiences and helped everyone in it understand what goes on around the area in which we have to step in and help.",
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
 const About = () => (
   <PageLayout
-    title="About the Founder — Ekakshya Singh | MindfulU"
-    description="Meet Ekakshya Singh, the student founder behind MindfulU, and learn how a Sewa International Design to Lead research project on mental health access became this platform."
+    title="Meet the Team — Ekakshya Singh & the MindfulU Student Team | MindfulU"
+    description="Meet the student team behind MindfulU: founder Ekakshya Singh, Abhiram Kasba, Chanasya Joshi, and Akshay — and how a Sewa International Design to Lead research project became this mental health awareness platform."
     path="/about"
-    eyebrow="About the founder"
-    heading="Ekakshya Singh"
-    intro="Student founder of MindfulU. What started as a research project on mental health access in underserved communities became this platform."
+    eyebrow="Meet the team"
+    heading="Meet the team"
+    intro="MindfulU was built by students. Here's who we are, why we started it, and what we hope it does for you."
   >
     {/* Story */}
     <section className="container mx-auto px-4 py-8" aria-labelledby="story-heading">
@@ -51,6 +86,46 @@ const About = () => (
         <div className="mt-5 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
           {story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Team */}
+    <section className="container mx-auto px-4 py-8" aria-labelledby="team-heading">
+      <div className="max-w-3xl mx-auto">
+        <h2 id="team-heading" className="text-2xl sm:text-3xl font-serif font-semibold">
+          The people behind it
+        </h2>
+        <p className="mt-2 text-sm sm:text-base text-muted-foreground">
+          Everyone here is a student who joined Sewa International's Design to Lead program to
+          raise awareness about mental health.
+        </p>
+        <div className="mt-6 space-y-5">
+          {team.map((member) => (
+            <article
+              key={member.name}
+              className="rounded-2xl border border-border bg-card p-5 sm:p-6"
+            >
+              <div className="flex items-start gap-4">
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 w-12 h-12 rounded-full bg-sage/15 text-sage-dark flex items-center justify-center font-serif font-semibold"
+                >
+                  {initials(member.name)}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-lg sm:text-xl font-serif font-semibold text-foreground">
+                    {member.name}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-sage-dark">{member.role}</p>
+                  <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">{member.school}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {member.bio}
+              </p>
+            </article>
           ))}
         </div>
       </div>
