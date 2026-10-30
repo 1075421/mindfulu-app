@@ -1,5 +1,10 @@
 # MindfulU iOS preparation
 
+## Anonymous peer-story protections — awaiting approval
+- [ ] Review owner sign-in disclosure, anonymous removal verification, queue pagination and direct submission validation; present a plan.
+- [ ] After approval, implement and test author removal, complete owner queues and server-side checks without publishing or changing hosting settings.
+- [ ] Report exact changes, authorization tests and limitations; recommend abuse prevention and seek confirmation before any ad-hoc rate limit.
+
 ## Final Steps 1–6 regression audit — October 30, 2026
 - [x] Inspect all six steps and verify student workflows, owner queues, disclosures, desktop/phone layouts and live permissions without publishing or modifying online stories.
 - [x] Run all 45 unit tests and 15 browser tests (five analytics tests require an authenticated owner test session); complete basic and deep security scans.
