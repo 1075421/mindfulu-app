@@ -1,5 +1,12 @@
 # MindfulU iOS preparation
 
+## Final Steps 1–6 regression audit — October 30, 2026
+- [x] Inspect all six steps and verify student workflows, owner queues, disclosures, desktop/phone layouts and live permissions without publishing or modifying online stories.
+- [x] Run all 45 unit tests and 15 browser tests (five analytics tests require an authenticated owner test session); complete basic and deep security scans.
+- [x] Record published release identity before/after and deliver the final report with provider/policy limitations.
+- [ ] Verification blocker: a fresh production build result is unavailable from the automatic harness; manual builds are prohibited in this environment.
+- [ ] Verification blocker: fresh story submission/approval/hard-delete lifecycle needs isolated test data; preview and published website share the online story service.
+
 ## Step 5 student safety
 - [x] Review crisis resources, keyword limitations, moderation and age safeguards.
 - [x] Clarify non-monitoring and educational limits; keep crisis resources accessible in preview only.
