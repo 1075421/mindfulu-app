@@ -8,6 +8,13 @@
       "when": 1791414708961,
       "tag": "0000_create_peer_stories",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793322220578,
+      "tag": "0001_peer_stories_least_privilege",
+      "breakpoints": true
     }
   ]
 }

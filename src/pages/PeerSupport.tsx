@@ -78,6 +78,7 @@ const PeerSupport = () => {
           </p>
         </Card>
         <section aria-labelledby="community-rules"><h2 id="community-rules" className="text-lg font-semibold mb-2">Community care</h2><p className="text-sm text-muted-foreground">Share your own experience, not advice that diagnoses or treats others. No harassment, identifying details, graphic descriptions, or encouragement of self-harm. Every submission is reviewed. Report concerns to the owner; you can also hide a story on this device. Hiding does not block an anonymous author.</p><p className="mt-2 text-sm"><Link to="/privacy" className="text-primary underline">Story privacy and removal requests</Link></p></section>
+        <section aria-labelledby="story-retention"><h2 id="story-retention" className="text-lg font-semibold mb-2">Story retention and deletion</h2><p className="text-sm text-muted-foreground">Pending, rejected/unpublished and approved stories have no automatic expiry. Owners review requests and manage retention. Unpublishing hides a story from public view but keeps its text privately. Authorized permanent deletion removes the active record and text, not necessarily backups, provider logs or copies others made. Hiding on your device only changes what you see. To request unpublishing or permanent deletion, contact the owner with your story ID and desired action; authorization may require additional context.</p><p className="mt-2 text-sm"><a href="mailto:ekakshyas@gmail.com?subject=MindfulU%20story%20deletion%20request" className="text-primary underline">Request story unpublishing or deletion</a></p></section>
 
         <section aria-labelledby="share-heading">
           <h2 id="share-heading" className="text-2xl font-heading font-semibold mb-3">Share your story</h2>
@@ -147,6 +148,7 @@ const PeerSupport = () => {
                     <p className="whitespace-pre-line text-foreground">{s.body}</p>
                     <div className="flex flex-wrap gap-3 mt-4">
                       <Button variant="outline" size="sm" asChild><a href={storyReportUrl(s.id)}>Report story</a></Button>
+                      <Button variant="outline" size="sm" asChild><a href={`mailto:ekakshyas@gmail.com?subject=${encodeURIComponent(`MindfulU story deletion request: ${s.id}`)}&body=${encodeURIComponent(`Story ID: ${s.id}\nRequested action (unpublish or permanently delete):\nReason and authorization context:\nPlease avoid unnecessary private health details.`)}`}>Request removal / deletion</a></Button>
                       <Button variant="ghost" size="sm" onClick={() => {
                         const next = [...hidden, s.id];
                         if (writeRecords("mindfulu-hidden-stories", next)) setHidden(next);

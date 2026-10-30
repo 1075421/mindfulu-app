@@ -3,6 +3,6 @@ export function storyReportUrl(id: string): string {
 }
 export function approvedStoryAction(action: string): "approved" | "rejected" | null {
   if (action === "approve") return "approved";
-  if (action === "reject" || action === "remove") return "rejected";
+  if (action === "reject" || action === "remove" || action === "unpublish") return "rejected";
   return null;
 }

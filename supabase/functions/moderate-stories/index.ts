@@ -1,14 +1,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { parseStoryRequest, storyStatusForAction } from "./actions.ts";
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -31,31 +25,44 @@ Deno.serve(async (req) => {
   const email = String(claims.email ?? "").toLowerCase();
   if (!email || !owners.includes(email)) return json({ error: "Forbidden" }, 403);
 
-  let body: { action?: unknown; id?: unknown };
+  let input: unknown;
   try {
-    body = await req.json();
+    const text = await req.text();
+    if (text.length > 2048) return json({ error: "Request too large" }, 413);
+    input = JSON.parse(text);
   } catch {
     return json({ error: "Invalid request" }, 400);
   }
+  const body = parseStoryRequest(input);
+  if (!body) return json({ error: "Invalid action or missing deletion confirmation" }, 400);
   const admin = createClient(url, serviceKey);
 
-  if (body.action === "list" || body.action === "list-approved") {
+  if (["list", "list-approved", "list-rejected"].includes(body.action)) {
     const { data, error: e } = await admin
       .from("peer_stories")
       .select("id, body, topic, status, created_at")
-      .eq("status", body.action === "list-approved" ? "approved" : "pending")
+      .eq("status", body.action === "list-approved" ? "approved" : body.action === "list-rejected" ? "rejected" : "pending")
       .order("created_at", { ascending: true })
       .limit(100);
     if (e) return json({ error: "Could not load stories" }, 500);
     return json({ stories: data });
   }
 
-  if ((body.action === "approve" || body.action === "reject" || body.action === "remove") && typeof body.id === "string" && UUID.test(body.id)) {
-    const { error: e } = await admin
+  if (body.action === "delete" && body.id) {
+    const { data, error: e } = await admin.from("peer_stories").delete().eq("id", body.id).select("id");
+    if (e) return json({ error: "Could not permanently delete story" }, 500);
+    if (!data?.length) return json({ error: "Story not found" }, 404);
+    return json({ ok: true, deletedId: body.id });
+  }
+
+  const status = storyStatusForAction(body.action);
+  if (status && body.id) {
+    const { data, error: e } = await admin
       .from("peer_stories")
-      .update({ status: body.action === "approve" ? "approved" : "rejected", reviewed_at: new Date().toISOString() })
-      .eq("id", body.id);
+      .update({ status, reviewed_at: new Date().toISOString() })
+      .eq("id", body.id).select("id");
     if (e) return json({ error: "Could not update story" }, 500);
+    if (!data?.length) return json({ error: "Story not found" }, 404);
     return json({ ok: true });
   }
 
