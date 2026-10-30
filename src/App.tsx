@@ -78,6 +78,7 @@ const AnimatedRoutes = () => {
 };
 
 const App = () => (
+  <div data-lov-no-capture data-private data-lovable-mask>
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
     <AccessibilityProvider>
       <QueryClientProvider client={queryClient}>
@@ -92,6 +93,7 @@ const App = () => (
       </QueryClientProvider>
     </AccessibilityProvider>
   </ThemeProvider>
+  </div>
 );
 
 export default App;
