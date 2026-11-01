@@ -226,7 +226,7 @@ export const CampusSection = () => {
             Mental Health on Campus
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Find your college's counseling center, emergency contacts, and office hours — all in one place.
+            Find your college's counseling center, emergency contacts, and office hours — all in one place. Not at a college? The Support and Resources pages list help for middle school, high school, graduate, trade and online students too.
           </p>
         </motion.div>
 
@@ -402,7 +402,7 @@ export const CampusSection = () => {
             Can't find your campus?
           </h3>
           <p className="text-muted-foreground mb-6 max-w-lg mx-auto">
-            Most colleges and universities offer free mental health services. Search for your school's counseling center or wellness office.
+            Most schools, colleges and universities offer free mental health services. Search for your school's counseling center or wellness office.
           </p>
           <Button variant="hero" asChild>
             <a

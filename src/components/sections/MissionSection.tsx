@@ -4,7 +4,7 @@ import { Heart, ShieldCheck, Accessibility } from "lucide-react";
 const pillars = [
   { icon: Accessibility, title: "Accessible", text: "Text scaling, readable fonts, and reduced motion built in." },
   { icon: ShieldCheck, title: "Private", text: "Your moods and journal entries stay on your device." },
-  { icon: Heart, title: "Student-first", text: "Written for the pressures of college life, not clinical jargon." },
+  { icon: Heart, title: "Student-first", text: "Written for the pressures of student life, not clinical jargon." },
 ];
 
 export const MissionSection = () => {

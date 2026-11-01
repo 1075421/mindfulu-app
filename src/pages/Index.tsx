@@ -30,7 +30,7 @@ const Index = () => {
   return (
     <PageLayout
       title="MindfulU — Student Wellness, Mental Health & Community Resources"
-      description="Guided practices, mental health resources, neurodiversity support, and a peer community — built for students."
+      description="Guided practices, mental health resources, neurodiversity support, and a peer community — built for every student."
       path="/"
       withSpacer={false}
       rootClassName="home-cream"

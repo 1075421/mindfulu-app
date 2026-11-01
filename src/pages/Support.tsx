@@ -8,7 +8,7 @@ import { AccessibilitySection } from "@/components/sections/community/Accessibil
 const Support = () => (
   <PageLayout
     title="Support — Crisis Help & Contact | MindfulU"
-    description="Links to independent crisis services, campus help, accessibility settings, and contact information for MindfulU."
+    description="Links to independent crisis services, school and campus help, accessibility settings, and contact information for MindfulU."
     path="/support"
     eyebrow="Support"
     heading="Help when you need it"

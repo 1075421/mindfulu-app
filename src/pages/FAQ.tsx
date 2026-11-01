@@ -17,11 +17,11 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is MindfulU?",
-        a: "MindfulU is a free educational wellbeing space for high school and college students. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
+        a: "MindfulU is a free educational wellbeing space for every student — middle school, high school, college, university, graduate, trade school, online, part-time, returning or homeschooled. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
       },
       {
         q: "Is MindfulU a replacement for therapy?",
-        a: "No. MindfulU is for education, everyday coping skills and finding help — it is not treatment and it is not a substitute for a licensed professional. If you're struggling, your campus counseling center is the best first stop.",
+        a: "No. MindfulU is for education, everyday coping skills and finding help — it is not treatment and it is not a substitute for a licensed professional. If you're struggling, your school or campus counseling service is the best first stop.",
       },
       {
         q: "Does it cost anything, or do I need an account?",
@@ -29,7 +29,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Who is MindfulU for?",
-        a: "High school and college students, including neurodivergent students and those supporting a friend. Younger students should seek support from a trusted adult or school counselor.",
+        a: "Every student. Middle school, high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning or homeschooled — if you're learning somewhere, this space is for you. That includes neurodivergent students and anyone supporting a friend. Younger students should also seek support from a trusted adult or school counselor.",
       },
       {
         q: "Is there age verification or a parent/guardian consent process?",

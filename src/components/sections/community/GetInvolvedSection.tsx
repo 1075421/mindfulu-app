@@ -11,7 +11,7 @@ type Card = {
 const cards: Card[] = [
   {
     icon: Users,
-    title: "On campus",
+    title: "At your school",
     body: "Start or join a wellness club, host a mental health awareness week, or partner with your counseling center on a workshop.",
     link: { label: "Active Minds chapters", url: "https://www.activeminds.org/programs/chapter-network/" },
   },
@@ -24,7 +24,7 @@ const cards: Card[] = [
   {
     icon: HandHeart,
     title: "Volunteer",
-    body: "Peer listening lines, crisis text volunteering, and campus chapters all need students. A few hours a month is enough to help someone.",
+    body: "Peer listening lines, crisis text volunteering, and school or campus chapters all need students. A few hours a month is enough to help someone.",
     link: { label: "NAMI volunteering", url: "https://www.nami.org/volunteer/" },
   },
   {
