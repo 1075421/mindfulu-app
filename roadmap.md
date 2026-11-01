@@ -54,5 +54,6 @@
 
 ## Audience positioning — every student
 - [x] Widen audience wording from "high school and college students" to every student (middle school, high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning, homeschooled) across FAQ, Privacy, Home hero, Learn, Support, About, Community, campus and involvement sections, plus site metadata and llms.txt.
+- [x] Add elementary school to the audience: FAQ "What is MindfulU?"/"Who is MindfulU for?" lists, a new "I'm in elementary school. Can I use MindfulU?" answer with guardian-help and no-identifying-details guidance, Privacy audience line, campus-section list, and the younger-student safety notice.
 - [x] Verify with three browser tests (FAQ, Privacy, Home) and 61 unit tests; build OK.
 - [ ] Publish when requested; these copy changes are preview-only.
