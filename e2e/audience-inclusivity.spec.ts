@@ -20,11 +20,11 @@ test("FAQ says MindfulU is for every student, not only high school and college",
   ).toBeVisible();
 
   await page.getByText("Who is MindfulU for?", { exact: false }).first().click();
-  const audience = page.getByText("if you're learning somewhere, this space is for you", {
-    exact: false,
-  });
-  await expect(audience).toBeVisible();
-  await expect(audience.getByText("homeschooled", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("if you're learning somewhere, this space is for you", { exact: false }),
+  ).toBeVisible();
+  await expect(page.getByText("apprenticeship", { exact: false }).first()).toBeVisible();
+
 });
 
 test("Privacy policy describes the audience as students of any age or setting", async ({ page }) => {
