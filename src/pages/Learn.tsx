@@ -15,7 +15,7 @@ const Learn = () => {
   return (
     <PageLayout
       title="Learn — Mental Health Education | MindfulU"
-      description="Student-friendly mental health education: everyday tips, how to support a friend, and ways to get involved on campus."
+      description="Student-friendly mental health education: everyday tips, how to support a friend, and ways to get involved where you study."
       path="/learn"
       eyebrow="Learn"
       heading="Understand your mental health"

@@ -160,10 +160,10 @@ const About = () => (
         </h2>
         <p className="mt-3 text-sm sm:text-base text-muted-foreground">
           MindfulU is educational wellness support: guided exercises, journaling, mood
-          check-ins, a resource library, and links to campus and independent crisis services.
+          check-ins, a resource library, and links to school, campus and independent crisis services.
           It is not medical care, therapy, or a crisis-response service, and it is not a
-          substitute for a licensed professional. If you're struggling, your campus counseling
-          center is a good first stop.
+          substitute for a licensed professional. If you're struggling, your school or campus
+          counseling service is a good first stop.
         </p>
         <p className="mt-3 text-sm sm:text-base text-muted-foreground">
           Journal entries, mood check-ins and saved resources stay in this browser or app —

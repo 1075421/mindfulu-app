@@ -1,8 +1,8 @@
 # MindfulU
 
-> Student wellness platform with mental health resources, neurodiversity support, accessibility tools, and a peer community hub.
+> Wellness platform for every student, with mental health resources, neurodiversity support, accessibility tools, and a peer community hub.
 
-MindfulU helps students access guided practices, curated mental health resources, and educational content on neurodiversity and inclusion in a calm, accessible interface.
+MindfulU helps every student access guided practices, curated mental health resources, and educational content on neurodiversity and inclusion in a calm, accessible interface.
 
 ## Pages
 
