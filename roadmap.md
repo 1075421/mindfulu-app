@@ -51,3 +51,8 @@
 - [x] Add `/about` "Meet the Team": founder Ekakshya Singh plus Abhiram Kasba, Chanasya Joshi and Akshay in their own words; navbar-linked, no footer link.
 - [x] Verify content, non-clickable Instagram, and absence of nav/footer links with two browser tests; 61 unit tests pass.
 - [ ] Publish when requested; the page is preview-only, and sitemap/SEO listing was skipped with the no-link request.
+
+## Audience positioning — every student
+- [x] Widen audience wording from "high school and college students" to every student (middle school, high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning, homeschooled) across FAQ, Privacy, Home hero, Learn, Support, About, Community, campus and involvement sections, plus site metadata and llms.txt.
+- [x] Verify with three browser tests (FAQ, Privacy, Home) and 61 unit tests; build OK.
+- [ ] Publish when requested; these copy changes are preview-only.
