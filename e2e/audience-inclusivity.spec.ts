@@ -6,8 +6,9 @@ test("FAQ says MindfulU is for every student, not only high school and college",
   await page.goto("/faq");
 
   await expect(
-    page.getByRole("heading", { name: "Frequently asked questions", level: 1 }),
+    page.getByRole("heading", { name: "Questions, answered", level: 1 }),
   ).toBeVisible();
+
 
   // The narrow phrasing must be gone everywhere on the page.
   await expect(page.getByText("high school and college students", { exact: false })).toHaveCount(0);
