@@ -48,6 +48,9 @@ test("Privacy policy describes the audience as students of any age or setting", 
   await expect(
     page.getByText("intended for high school and college students", { exact: false }),
   ).toHaveCount(0);
+  await expect(
+    page.getByText("elementary school, middle school, high school", { exact: false }).first(),
+  ).toBeVisible();
 });
 
 test("Homepage hero welcomes every student", async ({ page }) => {
