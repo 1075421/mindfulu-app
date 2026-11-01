@@ -17,7 +17,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is MindfulU?",
-        a: "MindfulU is a free educational wellbeing space for every student — middle school, high school, college, university, graduate, trade school, online, part-time, returning or homeschooled. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
+        a: "MindfulU is a free educational wellbeing space for every student — elementary school, middle school, high school, college, university, graduate, trade school, online, part-time, returning or homeschooled. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
       },
       {
         q: "Is MindfulU a replacement for therapy?",
@@ -29,11 +29,15 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Who is MindfulU for?",
-        a: "Every student. Middle school, high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning or homeschooled — if you're learning somewhere, this space is for you. That includes neurodivergent students and anyone supporting a friend. Younger students should also seek support from a trusted adult or school counselor.",
+        a: "Every student. Elementary school, middle school, high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning or homeschooled — if you're learning somewhere, this space is for you. That includes neurodivergent students and anyone supporting a friend. Younger students should also seek support from a trusted adult or school counselor.",
+      },
+      {
+        q: "I'm in elementary school. Can I use MindfulU?",
+        a: "Yes, with a grown-up's help. The breathing, grounding and mood check-in tools are simple enough for younger students, and they stay on your device. A parent or guardian should help with anything that asks you to type about yourself, and should know you're using the device. Please don't share your name, school or photos, and don't post a peer story without a guardian's help — stories go online and other people read them. MindfulU is educational support, not counseling, and it is not monitored for emergencies. If you're upset or unsafe, tell a trusted adult, school counselor or doctor, or call or text 988.",
       },
       {
         q: "Is there age verification or a parent/guardian consent process?",
-        a: "No. MindfulU does not currently check your age or ask for parent or guardian consent, and the story-sharing checkbox is not verified guardian consent. If you're a younger student, please involve a trusted adult. An appropriate age policy is still being reviewed.",
+        a: "No. MindfulU does not currently check your age or ask for parent or guardian consent, and the story-sharing checkbox is not verified guardian consent. If you're an elementary or middle school student, please involve a parent, guardian or trusted adult. An appropriate age policy is still being reviewed.",
       },
     ],
   },

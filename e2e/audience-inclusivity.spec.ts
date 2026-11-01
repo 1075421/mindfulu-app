@@ -25,6 +25,17 @@ test("FAQ says MindfulU is for every student, not only high school and college",
     page.getByText("if you're learning somewhere, this space is for you", { exact: false }),
   ).toBeVisible();
   await expect(page.getByText("apprenticeship", { exact: false }).first()).toBeVisible();
+  await expect(
+    page.getByText("Elementary school, middle school, high school", { exact: false }).first(),
+  ).toBeVisible();
+
+  await page.getByText("I'm in elementary school. Can I use MindfulU?", { exact: false }).first().click();
+  await expect(
+    page.getByText("Yes, with a grown-up's help", { exact: false }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText("don't post a peer story without a guardian's help", { exact: false }).first(),
+  ).toBeVisible();
 
 });
 
@@ -37,6 +48,9 @@ test("Privacy policy describes the audience as students of any age or setting", 
   await expect(
     page.getByText("intended for high school and college students", { exact: false }),
   ).toHaveCount(0);
+  await expect(
+    page.getByText("elementary school, middle school, high school", { exact: false }).first(),
+  ).toBeVisible();
 });
 
 test("Homepage hero welcomes every student", async ({ page }) => {
