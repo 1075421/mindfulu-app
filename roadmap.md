@@ -57,3 +57,9 @@
 - [x] Add elementary school to the audience: FAQ "What is MindfulU?"/"Who is MindfulU for?" lists, a new "I'm in elementary school. Can I use MindfulU?" answer with guardian-help and no-identifying-details guidance, Privacy audience line, campus-section list, and the younger-student safety notice.
 - [x] Verify with three browser tests (FAQ, Privacy, Home) and 61 unit tests; build OK.
 - [ ] Publish when requested; these copy changes are preview-only.
+
+## Audience positioning — anyone
+- [x] Widen audience wording from "students" to "anyone" across site metadata (index.html, Index, Learn, Explore, Resources, Blog, Community, Peer Support, Support), Home hero, mission pillars, FAQ (What/Who/elementary/age), Privacy (audience + owner-account lines), Tools, Campus, Get Involved, Resource Hub, awareness copy, contact subject, safety notice, llms.txt and App Store copy.
+- [x] Keep factual school references untouched: team members' own schools, campus service names, partner-organization descriptions, and blog article content.
+- [x] Update the audience browser spec to assert the "anyone" phrasing and that the old "every student" phrasing is gone.
+- [ ] Publish when requested; these copy changes are preview-only.
