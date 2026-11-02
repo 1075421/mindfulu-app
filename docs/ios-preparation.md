@@ -76,13 +76,13 @@ The Privacy page is an accurate interim disclosure of known flows and unknowns, 
 
 **Name:** MindfulU (availability unverified)
 
-**Subtitle:** Student wellness, one day at a time (trim to App Store field limit; currently 35 characters and too long).
+**Subtitle:** Wellness for anyone, one day at a time (trim to App Store field limit; currently 36 characters and too long).
 
-**Suggested compliant subtitle:** Student wellness & support
+**Suggested compliant subtitle:** Wellness & support for everyone
 
-**Promotional text:** Take a moment for yourself with guided breathing, a private on-device journal, mood check-ins, and a library of student wellness resources.
+**Promotional text:** Take a moment for yourself with guided breathing, a private on-device journal, mood check-ins, and a library of wellness resources.
 
-**Description:** MindfulU brings everyday wellness support to high school and college students. Take a breathing or grounding break, reflect in your on-device journal, follow your mood history, and save helpful articles, books and podcasts. Core tools and resources are available without a student account. Optional on-device suggestions match your description without saving or sending it; anonymous peer stories are stored online and reviewed before publication. MindfulU offers educational support, not diagnosis, treatment or emergency care. Your journal, check-ins and bookmarks are not synced; protect your device and private exported copies. In the US, call or text 988 for crisis support.
+**Description:** MindfulU brings everyday wellness support to anyone. Take a breathing or grounding break, reflect in your on-device journal, follow your mood history, and save helpful articles, books and podcasts. Core tools and resources are available without an account. Optional on-device suggestions match your description without saving or sending it; anonymous peer stories are stored online and reviewed before publication. MindfulU offers educational support, not diagnosis, treatment or emergency care. Your journal, check-ins and bookmarks are not synced; protect your device and private exported copies. In the US, call or text 988 for crisis support.
 
 **Screenshot shot list:** Home/navigation; breathing in progress; journal with clearly fictional sample text; populated mood-history dashboard; filtered resource library; Privacy/data controls; moderated peer stories only after UGC release gates are resolved. Use accurate iOS device captures, no private real entries or owner tokens.
 
