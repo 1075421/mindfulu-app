@@ -24,13 +24,13 @@ const cards: Card[] = [
   {
     icon: HandHeart,
     title: "Volunteer",
-    body: "Peer listening lines, crisis text volunteering, and school or campus chapters all need students. A few hours a month is enough to help someone.",
+    body: "Peer listening lines, crisis text volunteering, and school or campus chapters all need people. A few hours a month is enough to help someone.",
     link: { label: "NAMI volunteering", url: "https://www.nami.org/volunteer/" },
   },
   {
     icon: Megaphone,
     title: "Advocate",
-    body: "Write for the student paper, push your school for accessible course materials, and stand up for neurodivergent classmates when it counts.",
+    body: "Write for your school paper or local blog, push your school for accessible course materials, and stand up for neurodivergent people around you when it counts.",
     link: { label: "JED student advocacy", url: "https://jedfoundation.org/students/" },
   },
 ];

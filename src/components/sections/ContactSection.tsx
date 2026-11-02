@@ -62,7 +62,7 @@ export const ContactSection = () => {
     const recipients = "ekakshyas@gmail.com,munnu1808@gmail.com";
     const subject = isAnonymous
       ? "MindfulU — Anonymous story / message"
-      : `MindfulU — Message from ${formData.name || "a student"}`;
+      : `MindfulU — Message from ${formData.name || "a visitor"}`;
     const body = [
       isAnonymous ? "From: Anonymous" : `From: ${formData.name}`,
       isAnonymous ? "" : `Email: ${formData.email}`,

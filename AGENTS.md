@@ -4,7 +4,7 @@
 - Persist wellness, interaction, and consent preferences only in localStorage; use validated, failure-aware helpers and never report a save that failed. Peer stories are the sole online student-content exception.
 - Use local calendar dates for daily wellness records; share the date helper across journaling, check-ins, and history.
 - Native release builds bundle dist and omit the preview server; preview-server mode must be explicitly selected for local development.
-- Keep owner authorization enforced in server functions; public core resources must not require student registration.
+- Keep owner authorization enforced in server functions; public core resources must not require visitor registration.
 - Peer-story erasure uses an authenticated owner function with explicit confirmation and an ID-scoped hard delete; public roles have only SELECT/INSERT, while unpublishing remains a distinct status change.
 - Issue anonymous author receipts through an atomic service-only submission RPC; keep only hashes and requests in a private cascading table, never URLs or public rows, to verify possession without student accounts. Legacy direct INSERT/id reads remain temporarily enabled for published-client compatibility until the separately approved release cutover.
 - Paginate owner story queues with a validated composite timestamp/ID cursor and generation-guarded requests so every status and author-request queue is accessible without unbounded reads.

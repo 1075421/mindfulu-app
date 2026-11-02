@@ -4,7 +4,7 @@ import { Heart, ShieldCheck, Accessibility } from "lucide-react";
 const pillars = [
   { icon: Accessibility, title: "Accessible", text: "Text scaling, readable fonts, and reduced motion built in." },
   { icon: ShieldCheck, title: "Private", text: "Your moods and journal entries stay on your device." },
-  { icon: Heart, title: "Student-first", text: "Written for the pressures of student life, not clinical jargon." },
+  { icon: Heart, title: "Everyone-first", text: "Written for the pressures of everyday life, not clinical jargon." },
 ];
 
 export const MissionSection = () => {
@@ -25,7 +25,7 @@ export const MissionSection = () => {
             <p className="mt-4 text-sm sm:text-base text-muted-foreground">
               Mental health information is often hard to find, hard to read, or hidden behind a cost.
               MindfulU brings awareness, wellness practices, and trusted resources into one calm,
-              free place — so students can get support the moment they need it.
+              free place — so anyone can get support the moment they need it.
             </p>
           </motion.div>
 

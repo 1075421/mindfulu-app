@@ -68,12 +68,12 @@ const PeerSupport = () => {
 
   return (
     <PageLayout
-      title="Peer Support — Anonymous Student Stories | MindfulU"
-      description="Read anonymous stories from other students and share your own. Every story is reviewed before it's posted."
+      title="Peer Support — Anonymous Stories from Real People | MindfulU"
+      description="Read anonymous stories from other people and share your own. Every story is reviewed before it's posted."
       path="/peer-support"
       eyebrow="Peer Support"
       heading="You're not the only one"
-      intro="Share what you're going through, no name attached, and read what other students have been through."
+      intro="Share what you're going through, no name attached, and read what other people have been through."
     >
       <div className="container mx-auto px-4 py-8 max-w-3xl space-y-10">
         <Card className="p-4 border-border bg-card text-sm text-muted-foreground flex gap-3">
@@ -132,7 +132,7 @@ const PeerSupport = () => {
         </section>
 
         <section aria-labelledby="stories-heading">
-          <h2 id="stories-heading" className="text-2xl font-heading font-semibold mb-3">Stories from students</h2>
+          <h2 id="stories-heading" className="text-2xl font-heading font-semibold mb-3">Stories from the community</h2>
           <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter by topic">
             {["All", ...STORY_TOPICS].map((t) => (
               <Button key={t} size="sm" variant={filter === t ? "default" : "outline"} aria-pressed={filter === t} onClick={() => setFilter(t)}>

@@ -58,9 +58,9 @@ const Auth = () => {
           <h1 className="text-xl font-serif font-bold text-foreground">Owner sign in</h1>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
-          Approved owners sign in for Search Console analytics and peer-story moderation. Student wellness tools do not require sign-in.
+          Approved owners sign in for Search Console analytics and peer-story moderation. Wellness tools do not require sign-in.
         </p>
-        <p className="text-sm text-muted-foreground mb-6">Wellness records are stored in this browser's local storage or this installed app's storage. Anyone using the same browser profile or device may be able to read them. MindfulU does not encrypt or password-protect this storage; owner sign-in does not lock student wellness records. <Link to="/privacy" className="text-primary underline">Privacy details</Link></p>
+        <p className="text-sm text-muted-foreground mb-6">Wellness records are stored in this browser's local storage or this installed app's storage. Anyone using the same browser profile or device may be able to read them. MindfulU does not encrypt or password-protect this storage; owner sign-in does not lock wellness records. <Link to="/privacy" className="text-primary underline">Privacy details</Link></p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">

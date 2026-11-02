@@ -226,7 +226,7 @@ export const CampusSection = () => {
             Mental Health on Campus
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Find your college's counseling center, emergency contacts, and office hours — all in one place. Not at a college? The Support and Resources pages list help for elementary, middle school, high school, graduate, trade and online students too.
+            Find your college's counseling center, emergency contacts, and office hours — all in one place. Not at a college? The Support and Resources pages list help for elementary, middle school, high school, graduate, trade and online students — and for people who aren't in school at all.
           </p>
         </motion.div>
 

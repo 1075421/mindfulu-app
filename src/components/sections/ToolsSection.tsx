@@ -21,7 +21,7 @@ const tools = [
   {
     icon: Video,
     title: "Educational Videos",
-    description: "Short, student-friendly videos on stress, anxiety, and support.",
+    description: "Short, plain-language videos on stress, anxiety, and support.",
     action: "Watch videos",
     to: "/explore",
   },
@@ -64,7 +64,7 @@ export const ToolsSection = () => {
             What you can do on MindfulU
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-            Free and made for students. Wellness records stay on this device, where other device users may be able to access them.
+            Free and made for anyone. Wellness records stay on this device, where other device users may be able to access them.
           </p>
         </motion.div>
 
