@@ -15,11 +15,11 @@ const Learn = () => {
   return (
     <PageLayout
       title="Learn — Mental Health Education | MindfulU"
-      description="Student-friendly mental health education: everyday tips, how to support a friend, and ways to get involved where you study."
+      description="Plain-language mental health education: everyday tips, how to support a friend, and ways to get involved in your community."
       path="/learn"
       eyebrow="Learn"
       heading="Understand your mental health"
-      intro="Practical, student-friendly explanations and habits you can actually use — plus how to show up for friends."
+      intro="Practical, plain-language explanations and habits you can actually use — plus how to show up for friends."
     >
       <div className="py-6">
         <SearchBar value={searchQuery} onChange={setSearchQuery} />
@@ -29,7 +29,7 @@ const Learn = () => {
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="text-2xl md:text-3xl font-serif font-semibold">Keep exploring</h2>
           <p className="mt-3 text-muted-foreground">
-            Read full articles on the blog, or browse our library of books, podcasts and apps hand-picked for students.
+            Read full articles on the blog, or browse our library of books, podcasts and apps hand-picked for anyone.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button variant="outline" asChild>

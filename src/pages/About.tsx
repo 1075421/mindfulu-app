@@ -72,7 +72,7 @@ const About = () => (
     path="/about"
     eyebrow="Meet the team"
     heading="Meet the team"
-    intro="MindfulU was built by students. Here's who we are, why we started it, and what we hope it does for you."
+    intro="MindfulU was built by students, and it's for anyone. Here's who we are, why we started it, and what we hope it does for you."
   >
     {/* Story */}
     <section className="container mx-auto px-4 py-8" aria-labelledby="story-heading">
@@ -213,7 +213,7 @@ const About = () => (
         <div className="flex-1">
           <h2 className="text-lg font-serif font-semibold">Start with the basics</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Try a guided exercise, browse the resource library, or read what other students
+            Try a guided exercise, browse the resource library, or read what other people
             have shared.
           </p>
         </div>

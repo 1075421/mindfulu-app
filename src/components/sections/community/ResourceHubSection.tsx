@@ -7,7 +7,7 @@ type Category = { title: string; icon: typeof Brain; blurb: string; guidance: st
 
 const categories: Category[] = [
   {
-    title: "Mental Health Support for Students",
+    title: "Mental Health Support for Everyone",
     icon: Brain,
     blurb: "Trusted organizations that focus on student and young-adult mental health.",
     guidance: "Start with JED for campus-focused tools, Active Minds for peer-led events, or the Steve Fund for culturally specific support.",
@@ -32,7 +32,7 @@ const categories: Category[] = [
   {
     title: "Neurodiversity & Autism Support",
     icon: Sparkles,
-    blurb: "Resources written by and for neurodivergent students and allies.",
+    blurb: "Resources written by and for neurodivergent people and allies.",
     guidance: "Understood.org covers ADHD and dyslexia; ASAN is autistic-led advocacy; Embrace Autism offers research-based self-exploration.",
     resources: [
       {
