@@ -46,7 +46,7 @@ export const AwarenessSection = () => {
           >
             <h3 className="font-serif text-xl font-semibold mb-3">Why peer support matters</h3>
             <p className="text-muted-foreground leading-relaxed">
-              Most students reach out to a friend before they ever reach out to a counselor.
+              Most people reach out to a friend before they ever reach out to a counselor.
               That makes everyday conversations one of the most powerful tools we have for
               reducing stigma around mental health.
             </p>

@@ -8,11 +8,11 @@ const Blog = () => {
   return (
     <PageLayout
       title="Blog — Mental Health Articles & Tips | MindfulU"
-      description="Short, practical articles on student mental health: stress resets, sleep, asking for help on campus, and everyday wellbeing habits."
+      description="Short, practical articles on mental health: stress resets, sleep, asking for help on campus, and everyday wellbeing habits."
       path="/blog"
       eyebrow="Blog"
       heading="Articles & tips"
-      intro="Short, practical reads on stress, sleep, focus and getting support — written for students."
+      intro="Short, practical reads on stress, sleep, focus and getting support — written for anyone."
     >
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4">
