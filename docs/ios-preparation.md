@@ -86,7 +86,7 @@ The Privacy page is an accurate interim disclosure of known flows and unknowns, 
 
 **Screenshot shot list:** Home/navigation; breathing in progress; journal with clearly fictional sample text; populated mood-history dashboard; filtered resource library; Privacy/data controls; moderated peer stories only after UGC release gates are resolved. Use accurate iOS device captures, no private real entries or owner tokens.
 
-**Reviewer notes:** Core wellness tools require no account. Owner sign-in is for moderation/search analytics, not student access. Explain local versus online storage, on-device recommendations and useful native flows. Supply a controlled review account only if required, without including passwords in this repository. Keep online services available during review.
+**Reviewer notes:** Core wellness tools require no account. Owner sign-in is for moderation/search analytics, not visitor access. Explain local versus online storage, on-device recommendations and useful native flows. Supply a controlled review account only if required, without including passwords in this repository. Keep online services available during review.
 
 **Support URL:** https://mindfulu-app.lovable.app/support
 
