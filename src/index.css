@@ -166,10 +166,16 @@ html {
   /* Campus section body text: darkened to clear WCAG AA 4.5:1 on cream and card surfaces */
   .campus-section {
     --muted-foreground: 150 12% 38%;
+    --destructive: 0 70% 38%;
   }
 
   .dark .campus-section {
     --muted-foreground: 45 20% 65%;
+    --destructive: 0 85% 68%;
+  }
+
+  .dark .campus-section .section-badge {
+    color: hsl(var(--sage));
   }
 }
 
