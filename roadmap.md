@@ -63,3 +63,11 @@
 - [x] Keep factual school references untouched: team members' own schools, campus service names, partner-organization descriptions, and blog article content.
 - [x] Update the audience browser spec to assert the "anyone" phrasing and that the old "every student" phrasing is gone.
 - [ ] Publish when requested; these copy changes are preview-only.
+
+## Campus section text contrast
+- [x] Darken campus-section body text from 4.05:1 to 5.19:1 on cream/card (light mode) via a section-scoped `--muted-foreground`; dark mode left at 7.84:1.
+- [x] Un-fade the "Walk-in:" line (was `muted-foreground/70`) to full strength.
+- [x] Darken the "Emergency" label to 6.97:1 in light mode and lighten it to 5.71:1 in dark mode (was 1.67:1); lighten the "Campus Support" badge to 6.91:1 in dark mode (was 3.94:1).
+- [x] Strengthen the campus-photo scrim (was `from-foreground/50`, which inverted to a light wash in dark mode) so white names and subtitles stay readable in both modes.
+- [x] Add `e2e/campus-contrast.spec.ts` asserting every campus-section text line clears 4.5:1 in light and dark; 2 new browser tests + 61 unit tests pass, build OK.
+- [ ] Publish when requested; these changes are preview-only.
