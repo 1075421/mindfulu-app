@@ -208,7 +208,7 @@ export const CampusSection = () => {
   };
 
   return (
-    <section id="campus" className="py-16 sm:py-24 bg-background">
+    <section id="campus" className="campus-section py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -344,12 +344,12 @@ export const CampusSection = () => {
                       alt={campus.college}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
                     <div className="absolute bottom-3 left-4">
                       <h4 className="font-serif font-semibold text-lg text-white drop-shadow-md">
                         {campus.college}
                       </h4>
-                      <p className="text-sm text-white/80 drop-shadow-md">
+                      <p className="text-sm text-white/90 drop-shadow-md">
                         {campus.name}
                       </p>
                     </div>
@@ -370,7 +370,7 @@ export const CampusSection = () => {
                       <div>
                         <span className="text-muted-foreground">{campus.hours}</span>
                         {campus.walkInHours && (
-                          <p className="text-xs text-muted-foreground/70 mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             Walk-in: {campus.walkInHours}
                           </p>
                         )}
