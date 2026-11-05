@@ -208,7 +208,7 @@ export const CampusSection = () => {
   };
 
   return (
-    <section id="campus" className="py-16 sm:py-24 bg-background">
+    <section id="campus" className="campus-section py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -370,7 +370,7 @@ export const CampusSection = () => {
                       <div>
                         <span className="text-muted-foreground">{campus.hours}</span>
                         {campus.walkInHours && (
-                          <p className="text-xs text-muted-foreground/70 mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             Walk-in: {campus.walkInHours}
                           </p>
                         )}

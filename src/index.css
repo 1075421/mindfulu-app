@@ -162,6 +162,15 @@ html {
     --gradient-hero: linear-gradient(135deg, hsl(150 15% 10%) 0%, hsl(150 15% 14%) 50%, hsl(150 20% 12%) 100%);
     --gradient-card: linear-gradient(145deg, hsl(150 15% 14%) 0%, hsl(150 15% 12%) 100%);
   }
+
+  /* Campus section body text: darkened to clear WCAG AA 4.5:1 on cream and card surfaces */
+  .campus-section {
+    --muted-foreground: 150 12% 38%;
+  }
+
+  .dark .campus-section {
+    --muted-foreground: 45 20% 65%;
+  }
 }
 
 
