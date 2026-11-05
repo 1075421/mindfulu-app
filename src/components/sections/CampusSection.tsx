@@ -344,12 +344,12 @@ export const CampusSection = () => {
                       alt={campus.college}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
                     <div className="absolute bottom-3 left-4">
                       <h4 className="font-serif font-semibold text-lg text-white drop-shadow-md">
                         {campus.college}
                       </h4>
-                      <p className="text-sm text-white/80 drop-shadow-md">
+                      <p className="text-sm text-white/90 drop-shadow-md">
                         {campus.name}
                       </p>
                     </div>
