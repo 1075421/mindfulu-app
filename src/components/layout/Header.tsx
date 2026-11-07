@@ -15,7 +15,7 @@ const navItems = [
   { label: "Support", to: "/support" },
   { label: "FAQ", to: "/faq" },
   { label: "Dashboard", to: "/dashboard" },
-  { label: "Meet the Team", to: "/about" },
+  { label: "Team", to: "/about", ariaLabel: "Meet the Team" },
 ];
 
 export const Header = () => {
@@ -64,7 +64,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main">
             {navItems.map((item) => {
               const active = isActive(item.to);
               return (
