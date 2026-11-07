@@ -15,7 +15,7 @@ const navItems = [
   { label: "Support", to: "/support" },
   { label: "FAQ", to: "/faq" },
   { label: "Dashboard", to: "/dashboard" },
-  { label: "Meet the Team", to: "/about" },
+  { label: "Team", to: "/about", ariaLabel: "Meet the Team" },
 ];
 
 export const Header = () => {
@@ -64,7 +64,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main">
             {navItems.map((item) => {
               const active = isActive(item.to);
               return (
@@ -81,11 +81,15 @@ export const Header = () => {
                     size="sm"
                     asChild
                     className={
-                      "relative z-10 transition-colors " +
+                      "relative z-10 transition-colors px-2 lg:px-4 text-[13px] lg:text-sm " +
                       (active ? "text-foreground font-medium hover:bg-transparent" : "")
                     }
                   >
-                    <Link to={item.to} aria-current={active ? "page" : undefined}>
+                    <Link
+                      to={item.to}
+                      aria-current={active ? "page" : undefined}
+                      aria-label={"ariaLabel" in item ? item.ariaLabel : undefined}
+                    >
                       {item.label}
                     </Link>
                   </Button>
@@ -94,7 +98,7 @@ export const Header = () => {
             })}
           </nav>
 
-          <div className="hidden lg:flex">
+          <div className="hidden md:flex">
             <ThemeToggle />
           </div>
 
@@ -102,7 +106,7 @@ export const Header = () => {
             ref={toggle}
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="md:hidden"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -118,7 +122,7 @@ export const Header = () => {
             ref={menu}
             id="mobile-navigation"
             initial={false}
-            className="mobile-menu lg:hidden py-3 border-t border-border/50 bg-background"
+            className="mobile-menu md:hidden py-3 border-t border-border/50 bg-background"
             aria-label="Main"
           >
             <div className="flex flex-col gap-1">
