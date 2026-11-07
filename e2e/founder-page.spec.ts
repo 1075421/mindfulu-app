@@ -65,3 +65,32 @@ test("team page is linked from the navbar as 'Meet the Team' and not from the fo
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator("footer a[href='/about']")).toHaveCount(0);
 });
+
+test("full top menu fits at 808px without the hamburger button", async ({ page }) => {
+  await page.setViewportSize({ width: 808, height: 722 });
+  await page.goto("/");
+
+  await expect(page.getByRole("button", { name: "Open menu" })).toHaveCount(0);
+
+  const nav = page.getByRole("navigation", { name: "Main" });
+  for (const name of [
+    "Home",
+    "Learn",
+    "Explore",
+    "Wellness",
+    "Resources",
+    "Support",
+    "FAQ",
+    "Dashboard",
+    "Meet the Team",
+  ]) {
+    await expect(nav.getByRole("link", { name })).toBeVisible();
+  }
+
+  // Nothing in the header may overflow the viewport width.
+  const overflow = await page.evaluate(() => {
+    const header = document.querySelector("header");
+    return header ? header.scrollWidth - header.clientWidth : 0;
+  });
+  expect(overflow).toBeLessThanOrEqual(0);
+});
