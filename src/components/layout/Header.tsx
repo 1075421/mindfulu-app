@@ -81,7 +81,7 @@ export const Header = () => {
                     size="sm"
                     asChild
                     className={
-                      "relative z-10 transition-colors px-1.5 lg:px-4 text-xs lg:text-sm " +
+                      "relative z-10 transition-colors px-1.5 lg:px-3 xl:px-4 text-xs lg:text-sm " +
                       (active ? "text-foreground font-medium hover:bg-transparent" : "")
                     }
                   >

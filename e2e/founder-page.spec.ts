@@ -60,6 +60,8 @@ test("team page is linked from the navbar as 'Meet the Team' and not from the fo
   const link = page
     .getByRole("navigation", { name: "Main" })
     .getByRole("link", { name: "Meet the Team" });
+  // The accessible name must also be what people actually see on screen.
+  await expect(link).toHaveText("Meet the Team");
   await expect(link).toHaveAttribute("href", "/about");
   await link.click();
   await expect(page).toHaveURL(/\/about$/);
@@ -85,6 +87,7 @@ test("full top menu fits at 808px without the hamburger button", async ({ page }
     "Meet the Team",
   ]) {
     await expect(nav.getByRole("link", { name })).toBeVisible();
+    await expect(nav.getByRole("link", { name })).toHaveText(name);
   }
 
   // Nothing in the header may overflow the viewport width.
