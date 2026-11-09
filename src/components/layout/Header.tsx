@@ -15,7 +15,7 @@ const navItems = [
   { label: "Support", to: "/support" },
   { label: "FAQ", to: "/faq" },
   { label: "Dashboard", to: "/dashboard" },
-  { label: "Team", to: "/about", ariaLabel: "Meet the Team" },
+  { label: "Meet the Team", to: "/about" },
 ];
 
 export const Header = () => {
@@ -64,7 +64,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main">
+          <nav className="hidden md:flex items-center gap-0 lg:gap-1" aria-label="Main">
             {navItems.map((item) => {
               const active = isActive(item.to);
               return (
@@ -81,14 +81,13 @@ export const Header = () => {
                     size="sm"
                     asChild
                     className={
-                      "relative z-10 transition-colors px-2 lg:px-4 text-[13px] lg:text-sm " +
+                      "relative z-10 transition-colors px-1.5 lg:px-3 xl:px-4 text-xs lg:text-sm " +
                       (active ? "text-foreground font-medium hover:bg-transparent" : "")
                     }
                   >
                     <Link
                       to={item.to}
                       aria-current={active ? "page" : undefined}
-                      aria-label={"ariaLabel" in item ? item.ariaLabel : undefined}
                     >
                       {item.label}
                     </Link>
