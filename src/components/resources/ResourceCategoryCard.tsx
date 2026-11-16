@@ -81,6 +81,9 @@ export const ResourceCategoryCard = ({ category, delay, isSaved, onToggleSave }:
               <p className="mt-1 text-sm text-muted-foreground">
                 {resource.description}
               </p>
+              {resource.eligibilityNote && (
+                <p className="mt-1.5 text-xs text-muted-foreground">{resource.eligibilityNote}</p>
+              )}
             </a>
             <div className="flex flex-col items-center gap-1 mt-1">
               <BookmarkButton name={resource.name} url={resource.url} />
