@@ -129,7 +129,7 @@ export const ContactSection = () => {
 
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-background">
+    <section id="contact" className="py-16 sm:py-24 bg-background overflow-x-clip">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
