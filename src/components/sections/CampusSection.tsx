@@ -18,7 +18,7 @@ const campusFeatures = [
   {
     icon: Users,
     title: "Counseling Centers",
-    description: "Free confidential sessions with licensed therapists for enrolled students.",
+    description: "Explore counseling, mental health services, and student wellness resources offered by university support centers.",
   },
   {
     icon: BookOpen,
