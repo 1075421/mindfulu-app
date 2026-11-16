@@ -7,7 +7,7 @@ type Category = { title: string; icon: typeof Brain; blurb: string; guidance: st
 
 const categories: Category[] = [
   {
-    title: "Mental Health Support for Everyone",
+    title: "Mental Health Support for Ages 13+",
     icon: Brain,
     blurb: "Trusted organizations that focus on student and young-adult mental health.",
     guidance: "Start with JED for campus-focused tools, Active Minds for peer-led events, or the Steve Fund for culturally specific support.",

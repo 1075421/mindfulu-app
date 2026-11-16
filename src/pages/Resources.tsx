@@ -13,7 +13,7 @@ const Resources = () => {
 
   return (
     <PageLayout
-      title="Resources — Mental Health Library for Everyone | MindfulU"
+      title="Resources — Mental Health Library for Ages 13+ | MindfulU"
       description="An organized library of trusted mental health organizations, hotlines, campus services, and neurodiversity resources for ages 13+."
       path="/resources"
       eyebrow="Resources"

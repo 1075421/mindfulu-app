@@ -147,7 +147,7 @@ export const ContactSection = () => {
             <p className="mt-4 text-base sm:text-lg text-muted-foreground">
               Have questions, feedback, or want to tell us something? We'd love to hear from you.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">This opens an email draft; it does not submit a public peer story. Messages are not monitored for emergencies and replies are not guaranteed. Public peer-story submissions are temporarily unavailable. For urgent help, use <Link to="/support" className="text-primary underline">crisis support</Link> rather than waiting for email.</p>
+            <p className="mt-3 text-sm text-muted-foreground">For ages 13+ only: if you are under 13, please do not send us personal information. This opens an email draft; it does not submit a public peer story. Messages are not monitored for emergencies and replies are not guaranteed. Public peer-story submissions are temporarily unavailable. For urgent help, use <Link to="/support" className="text-primary underline">crisis support</Link> rather than waiting for email.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
