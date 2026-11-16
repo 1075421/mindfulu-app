@@ -48,7 +48,9 @@ describe("retired resource listings", () => {
   });
 
   it("does not crash on malformed stored urls", () => {
-    seed([valid("Broken", "not a url")]);
-    expect(getSavedResources().map((r) => r.name)).toEqual(["Broken"]);
+    seed([valid("Broken", "not a url"), valid("Wysa", "https://www.wysa.io/")]);
+    // the storage validator already rejects non-http urls; host parsing must not throw either
+    expect(() => getSavedResources()).not.toThrow();
+    expect(getSavedResources().map((r) => r.name)).toEqual(["Wysa"]);
   });
 });
