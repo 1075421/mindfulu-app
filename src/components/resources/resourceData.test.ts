@@ -19,7 +19,7 @@ describe("resource library contents", () => {
   });
 
   it("keeps the AI Support category with at least one working listing", () => {
-    const ai = RESOURCE_CATEGORIES.find((c) => c.title === "AI Support");
+    const ai = resourceCategories.find((c) => c.title === "AI Support");
     expect(ai).toBeDefined();
     expect(ai!.resources.length).toBeGreaterThan(0);
     for (const r of ai!.resources) {
@@ -35,7 +35,7 @@ describe("resource library contents", () => {
       expect(r.description.trim().length, r.name).toBeGreaterThan(0);
       expect(r.url, r.name).toMatch(/^https?:\/\//);
     }
-    for (const category of RESOURCE_CATEGORIES) {
+    for (const category of resourceCategories) {
       expect(category.resources.length, category.title).toBeGreaterThan(0);
     }
   });
