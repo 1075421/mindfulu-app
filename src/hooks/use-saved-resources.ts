@@ -14,10 +14,19 @@ const RETIRED_RESOURCES: Array<{ name: string; host: string }> = [
   { name: "Woebot", host: "woebothealth.com" },
 ];
 
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
 function isRetiredResource(record: SavedResource): boolean {
   const name = record.name.trim().toLowerCase();
+  const host = hostOf(record.url);
   return RETIRED_RESOURCES.some(
-    (r) => name === r.name.toLowerCase() || record.url.toLowerCase().includes(r.host),
+    (r) => name === r.name.toLowerCase() || (host !== "" && (host === r.host || host.endsWith(`.${r.host}`))),
   );
 }
 
