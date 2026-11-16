@@ -3,14 +3,12 @@ import { motion } from "framer-motion";
 import {
   GraduationCap,
   MapPin,
-  Phone,
-  Clock,
   Users,
   BookOpen,
   Heart,
   Shield,
   Search,
-  AlertTriangle,
+  ExternalLink,
   Navigation,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -34,8 +32,8 @@ const campusFeatures = [
   },
   {
     icon: Shield,
-    title: "Crisis Intervention",
-    description: "24/7 emergency support for urgent mental health situations.",
+    title: "Urgent Support Info",
+    description: "Many schools list urgent-help options on their counseling page. In an emergency, call 911 or call/text 988.",
   },
 ];
 
@@ -44,25 +42,24 @@ type Campus = {
   college: string;
   location: string;
   state: string;
-  phone: string;
-  emergencyPhone: string;
-  hours: string;
-  walkInHours?: string;
+  description: string;
+  linkLabel: string;
   url: string;
   image: string;
 };
 
-const campuses: Campus[] = [
+// Every URL below was opened on the university's own domain and confirmed to be
+// its counseling / mental health page (checked 2026-11-16). Phone numbers and
+// hours are intentionally not copied here; students get them from the official page.
+export const campuses: Campus[] = [
   {
     name: "Counseling & Psychological Services (CAPS)",
     college: "UCLA",
     location: "Los Angeles, CA",
     state: "CA",
-    phone: "(310) 825-0768",
-    emergencyPhone: "(310) 825-9989",
-    hours: "Mon–Fri: 8AM–5PM",
-    walkInHours: "Mon–Fri: 9AM–4PM",
-    url: "https://www.counseling.ucla.edu/",
+    description: "Counseling, therapy and wellness resources for UCLA students, plus crisis contacts listed on the CAPS site.",
+    linkLabel: "Visit Counseling Services",
+    url: "https://counseling.ucla.edu/",
     image: "https://images.unsplash.com/photo-1562774053-701939374585?w=400&h=300&fit=crop",
   },
   {
@@ -70,78 +67,69 @@ const campuses: Campus[] = [
     college: "Stanford University",
     location: "Stanford, CA",
     state: "CA",
-    phone: "(650) 723-3785",
-    emergencyPhone: "(650) 723-3785 (press 2)",
-    hours: "Mon–Fri: 8:30AM–5PM",
-    walkInHours: "Mon–Fri: 10AM–3PM",
-    url: "https://vaden.stanford.edu/caps",
+    description: "Mental health support through Vaden Health Services, including counseling and options for other kinds of care.",
+    linkLabel: "Visit Counseling Services",
+    url: "https://caps.stanford.edu/",
     image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&h=300&fit=crop",
   },
   {
-    name: "Counseling & Psychological Services (CAPS)",
+    name: "University Health & Counseling (UHC)",
     college: "University of Michigan",
     location: "Ann Arbor, MI",
     state: "MI",
-    phone: "(734) 764-8312",
-    emergencyPhone: "(734) 996-4747",
-    hours: "Mon–Fri: 8AM–5PM",
-    url: "https://caps.umich.edu/",
+    description: "Combined health and counseling services (including CAPS), with most services free for students.",
+    linkLabel: "Visit Counseling Services",
+    url: "https://uhc.umich.edu/",
     image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&h=300&fit=crop",
   },
   {
-    name: "Wellness Exchange",
+    name: "Counseling Services",
     college: "NYU",
     location: "New York, NY",
     state: "NY",
-    phone: "(212) 443-9999",
-    emergencyPhone: "(212) 443-9999",
-    hours: "24/7 Support Available",
-    url: "https://www.nyu.edu/students/health-and-wellness.html",
+    description: "Counseling options for NYU students, including same-day urgent counseling sessions and the Wellness Exchange.",
+    linkLabel: "Visit Counseling Services",
+    url: "https://www.nyu.edu/students/wellbeing/clinical-services/counseling-services.html",
     image: "https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=400&h=300&fit=crop",
   },
   {
-    name: "Counseling & Psychological Services",
+    name: "University Health Services — Student Mental Health",
     college: "UC Berkeley",
     location: "Berkeley, CA",
     state: "CA",
-    phone: "(510) 642-9494",
-    emergencyPhone: "(855) 817-5667",
-    hours: "Mon–Fri: 8AM–5PM",
-    walkInHours: "Mon–Fri: 10AM–4PM",
-    url: "https://uhs.berkeley.edu/caps",
+    description: "Ways to learn, build skills, connect with others and talk to a mental health professional, for all UC Berkeley students.",
+    linkLabel: "Visit Mental Health Services",
+    url: "https://uhs.berkeley.edu/student-mental-health",
     image: "https://images.unsplash.com/photo-1523050854058-8df90110c476?w=400&h=300&fit=crop",
   },
   {
-    name: "Counseling Center",
+    name: "Counseling and Mental Health Center (CMHC)",
     college: "University of Texas at Austin",
     location: "Austin, TX",
     state: "TX",
-    phone: "(512) 471-3515",
-    emergencyPhone: "(512) 471-2255",
-    hours: "Mon–Fri: 8AM–5PM",
-    url: "https://cmhc.utexas.edu/",
+    description: "Counseling and mental health support for UT students; the center's site lists its crisis line.",
+    linkLabel: "Visit Counseling Services",
+    url: "https://healthyhorns.utexas.edu/cmhc/",
     image: "https://images.unsplash.com/photo-1559135197-8a45ea74d367?w=400&h=300&fit=crop",
   },
   {
-    name: "Counseling & Psychological Services",
+    name: "Counseling and Wellness Center (CWC)",
     college: "University of Florida",
     location: "Gainesville, FL",
     state: "FL",
-    phone: "(352) 392-1575",
-    emergencyPhone: "(352) 392-1575 (press 1)",
-    hours: "Mon–Fri: 8AM–5PM",
+    description: "Individual and group counseling, workshops and wellness events for UF students.",
+    linkLabel: "Visit Counseling Services",
     url: "https://counseling.ufl.edu/",
     image: "https://images.unsplash.com/photo-1580537659466-0a9bfa916a54?w=400&h=300&fit=crop",
   },
   {
-    name: "Counseling & Wellness Center",
+    name: "Student Health Services — Mental Health",
     college: "Boston University",
     location: "Boston, MA",
     state: "MA",
-    phone: "(617) 353-3569",
-    emergencyPhone: "(617) 353-3569",
-    hours: "Mon–Fri: 8:30AM–5PM",
-    url: "https://www.bu.edu/shs/behavioral-medicine/",
+    description: "Mental health care through BU Student Health Services, with how to reach them listed on the page.",
+    linkLabel: "Visit Mental Health Services",
+    url: "https://www.bu.edu/shs/mental-health/",
     image: "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&h=300&fit=crop",
   },
 ];
@@ -226,7 +214,7 @@ export const CampusSection = () => {
             Mental Health on Campus
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Find your college's counseling center, emergency contacts, and office hours — all in one place. Not at a college? The Support and Resources pages list help for high school, graduate, trade and online students — and for people 13+ who aren't in school at all.
+            Find your college's official counseling or mental health page. Each link goes straight to the university's own site for current phone numbers and hours. Not at a college? The Support and Resources pages list help for high school, graduate, trade and online students — and for people 13+ who aren't in school at all.
           </p>
         </motion.div>
 
@@ -355,34 +343,18 @@ export const CampusSection = () => {
                     </div>
                   </div>
 
-                  {/* Info Grid */}
-                  <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {/* Info */}
+                  <div className="p-5 space-y-3">
                     <div className="flex items-start gap-2 text-sm">
                       <MapPin className="w-4 h-4 text-sage mt-0.5 flex-shrink-0" />
                       <span className="text-muted-foreground">{campus.location}</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm">
-                      <Phone className="w-4 h-4 text-sage mt-0.5 flex-shrink-0" />
-                      <span className="text-muted-foreground">{campus.phone}</span>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm">
-                      <Clock className="w-4 h-4 text-sage mt-0.5 flex-shrink-0" />
-                      <div>
-                        <span className="text-muted-foreground">{campus.hours}</span>
-                        {campus.walkInHours && (
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            Walk-in: {campus.walkInHours}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm">
-                      <AlertTriangle className="w-4 h-4 text-destructive mt-0.5 flex-shrink-0" />
-                      <div>
-                        <span className="text-xs font-medium text-destructive">Emergency</span>
-                        <p className="text-muted-foreground">{campus.emergencyPhone}</p>
-                      </div>
-                    </div>
+                    <p className="text-sm text-muted-foreground">{campus.description}</p>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-dark group-hover:underline">
+                      {campus.linkLabel}
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      <span className="sr-only">(opens {campus.college} website in a new tab)</span>
+                    </span>
                   </div>
                 </motion.a>
               ))}
