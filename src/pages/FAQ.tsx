@@ -17,7 +17,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is MindfulU?",
-        a: "MindfulU is a free educational wellbeing space for anyone — whether you're in elementary school, middle school, high school, college, university, graduate or trade school, learning online, part-time, returning, homeschooled, or not in school at all. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
+        a: "MindfulU is a free educational wellbeing space for high school students and older (ages 13+) — whether you're in high school, college, university, graduate or trade school, learning online, part-time, returning, homeschooled, or not in school at all. People under 13 are not permitted to use it. It brings together guided exercises, an on-device wellness dashboard, a resource library, and links to campus and independent crisis services. It is not medical care or a crisis-response service.",
       },
       {
         q: "Is MindfulU a replacement for therapy?",
@@ -29,15 +29,15 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Who is MindfulU for?",
-        a: "Anyone. Elementary school, middle school, high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning or homeschooled — and anyone outside school too: working, at home, between things, or just looking for calm. That includes neurodivergent people and anyone supporting a friend. Younger people should also seek support from a trusted adult or school counselor.",
+        a: "High school students and older, ages 13 and up. That includes high school, college, university, graduate, trade school, apprenticeship, online, part-time, returning or homeschooled learners — and people 13+ outside school too: working, at home, between things, or just looking for calm. It includes neurodivergent people and anyone 13+ supporting a friend. Teens can also get support from a trusted adult or school counselor.",
       },
       {
-        q: "I'm in elementary school. Can I use MindfulU?",
-        a: "Yes, with a grown-up's help. The breathing, grounding and mood check-in tools are simple enough for younger people, and they stay on your device. A parent or guardian should help with anything that asks you to type about yourself, and should know you're using the device. Please don't share your name, school or photos, and don't post a peer story without a guardian's help — stories go online and other people read them. MindfulU is educational support, not counseling, and it is not monitored for emergencies. If you're upset or unsafe, tell a trusted adult, school counselor or doctor, or call or text 988.",
+        q: "I'm under 13. Can I use MindfulU?",
+        a: "No. MindfulU is for ages 13 and up, so users under 13 are not permitted to use it — including the journal, mood check-ins and sharing peer stories. If you're younger and having a hard time, please talk to a parent, guardian, teacher or school counselor. If you're upset or unsafe right now, tell a trusted adult or, in the US, call or text 988.",
       },
       {
         q: "Is there age verification or a parent/guardian consent process?",
-        a: "No. MindfulU does not currently check your age or ask for parent or guardian consent, and the story-sharing checkbox is not verified guardian consent. If you're in elementary or middle school, please involve a parent, guardian or trusted adult. An appropriate age policy is still being reviewed.",
+        a: "No. MindfulU is for ages 13+, but it does not check or verify anyone's age and does not ask for parent or guardian consent. The story-sharing checkbox is not age verification or guardian consent. We rely on you to follow the 13+ rule. If you're 13–17, consider talking with a parent, guardian or trusted adult about what you share.",
       },
     ],
   },

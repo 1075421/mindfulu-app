@@ -44,7 +44,7 @@ export const HeroSection = () => {
             className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto"
           >
             Free, accessible mental health awareness, wellness practices, and educational
-            resources — made for anyone.
+            resources — made for ages 13+.
           </motion.p>
 
           {/* CTAs */}

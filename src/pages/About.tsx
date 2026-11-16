@@ -72,7 +72,7 @@ const About = () => (
     path="/about"
     eyebrow="Meet the team"
     heading="Meet the team"
-    intro="MindfulU was built by students, and it's for anyone. Here's who we are, why we started it, and what we hope it does for you."
+    intro="MindfulU was built by students, and it's for high school students and older (ages 13+). Here's who we are, why we started it, and what we hope it does for you."
   >
     {/* Story */}
     <section className="container mx-auto px-4 py-8" aria-labelledby="story-heading">

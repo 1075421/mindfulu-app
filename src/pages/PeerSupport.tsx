@@ -99,6 +99,7 @@ const PeerSupport = () => {
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3">
+              <p className="text-sm text-muted-foreground">Story sharing is only for people 13 and older. If you are under 13, please don't submit a story — talk to a trusted adult instead. MindfulU does not verify ages.</p>
               <label htmlFor="story-topic" className="block text-sm font-medium">Topic</label>
               <select
                 id="story-topic"
@@ -124,7 +125,7 @@ const PeerSupport = () => {
                   {sending ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : "Share anonymously"}
                 </Button>
               </div>
-              <label className="flex items-start gap-3 text-sm text-muted-foreground"><input type="checkbox" checked={storyPermission} onChange={(e) => setStoryPermission(e.target.checked)} className="mt-1" />I understand this story is stored online and may be published after review. I haven't included identifying details.</label>
+              <label className="flex items-start gap-3 text-sm text-muted-foreground"><input type="checkbox" checked={storyPermission} onChange={(e) => setStoryPermission(e.target.checked)} className="mt-1" />I am 13 or older. I understand this story is stored online and may be published after review. I haven't included identifying details.</label>
               {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
               {!sent && receipt && <StoryReceipt code={receipt} />}
             </form>

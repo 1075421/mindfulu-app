@@ -29,7 +29,7 @@ const Learn = () => {
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="text-2xl md:text-3xl font-serif font-semibold">Keep exploring</h2>
           <p className="mt-3 text-muted-foreground">
-            Read full articles on the blog, or browse our library of books, podcasts and apps hand-picked for anyone.
+            Read full articles on the blog, or browse our library of books, podcasts and apps hand-picked for ages 13+.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button variant="outline" asChild>

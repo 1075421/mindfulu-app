@@ -10,7 +10,7 @@ const Explore = () => {
   return (
     <PageLayout
       title="Explore — Videos & Interactive Content | MindfulU"
-      description="Watch short mental health videos made for anyone and check in with your mood in seconds."
+      description="Watch short mental health videos made for ages 13+ and check in with your mood in seconds."
       path="/explore"
       eyebrow="Explore"
       heading="Watch, listen, check in"
