@@ -12,7 +12,7 @@ const Blog = () => {
       path="/blog"
       eyebrow="Blog"
       heading="Articles & tips"
-      intro="Short, practical reads on stress, sleep, focus and getting support — written for anyone."
+      intro="Short, practical reads on stress, sleep, focus and getting support — written for ages 13+."
     >
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4">

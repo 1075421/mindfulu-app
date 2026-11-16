@@ -76,7 +76,7 @@ The Privacy page is an accurate interim disclosure of known flows and unknowns, 
 
 **Name:** MindfulU (availability unverified)
 
-**Subtitle:** Wellness for anyone, one day at a time (trim to App Store field limit; currently 36 characters and too long).
+**Subtitle:** Wellness for ages 13+, one day at a time (trim to App Store field limit; currently 36 characters and too long).
 
 **Suggested compliant subtitle:** Wellness & support for everyone
 
