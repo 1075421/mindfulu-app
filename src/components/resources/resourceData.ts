@@ -5,7 +5,6 @@ export type Resource = {
   description: string;
   url: string;
   tags?: string[];
-  copyOnly?: boolean;
 };
 
 export type ResourceCategory = {
