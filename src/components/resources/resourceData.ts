@@ -108,23 +108,10 @@ export const resourceCategories: ResourceCategory[] = [
     icon: Bot,
     resources: [
       {
-        name: "Woebot",
-        description: "AI-powered mental health companion using cognitive behavioral therapy techniques.",
-        url: "https://woebothealth.com/",
-        tags: ["AI Tools", "Anxiety", "Depression"],
-      },
-      {
         name: "Wysa",
         description: "Emotionally intelligent AI chatbot for anxiety, stress, and emotional support.",
         url: "https://www.wysa.io/",
         tags: ["AI Tools", "Anxiety", "Stress"],
-      },
-      {
-        name: "ChatGPT",
-        description: "General AI assistant that can help brainstorm solutions and provide information.",
-        url: "https://chatgpt.com/",
-        copyOnly: true,
-        tags: ["AI Tools", "Focus"],
       },
     ],
   },
