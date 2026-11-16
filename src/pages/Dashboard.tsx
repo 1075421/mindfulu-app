@@ -1,3 +1,4 @@
+import { AGE_ELIGIBILITY_NOTICE } from "@/components/StudentSafetyNotice";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -148,6 +149,7 @@ const Dashboard = () => {
       </header>
 
       <main className="container mx-auto px-4 py-6 sm:py-12 max-w-5xl">
+        <p className="text-xs text-muted-foreground mb-4">{AGE_ELIGIBILITY_NOTICE}</p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
