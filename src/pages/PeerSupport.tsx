@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, MessageCircleHeart, ShieldCheck } from "lucide-react";
+import { MessageCircleHeart, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
-import { STORY_MAX, STORY_TOPICS, validateStory } from "@/lib/peer-stories";
+import { STORY_TOPICS } from "@/lib/peer-stories";
 import { storyReportUrl } from "@/lib/story-safety";
 import { safeGet } from "@/lib/safe-storage";
 import { writeRecords } from "@/lib/wellness-storage";
 import { StudentSafetyNotice } from "@/components/StudentSafetyNotice";
-import { StoryAuthorControls, StoryReceipt } from "@/components/StoryAuthorControls";
+import { StoryAuthorControls } from "@/components/StoryAuthorControls";
 
 type Story = { report_ref: string; body: string; topic: string; created_at: string };
 

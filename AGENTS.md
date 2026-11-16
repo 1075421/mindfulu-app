@@ -6,7 +6,7 @@
 - Native release builds bundle dist and omit the preview server; preview-server mode must be explicitly selected for local development.
 - Keep owner authorization enforced in server functions; public core resources must not require visitor registration.
 - Peer-story erasure uses an authenticated owner function with explicit confirmation and an ID-scoped hard delete; public roles have only SELECT/INSERT, while unpublishing remains a distinct status change.
-- Issue anonymous author receipts through an atomic service-only submission RPC; keep only hashes and requests in a private cascading table, never URLs or public rows, to verify possession without student accounts. Legacy direct INSERT/id reads remain temporarily enabled for published-client compatibility until the separately approved release cutover.
+- Issue anonymous author receipts through an atomic service-only submission RPC; keep only hashes and requests in a private cascading table, never URLs or public rows, to verify possession without student accounts. New peer-story submissions are paused at every layer (no public INSERT, submit-story returns 503, INSERT trigger refuses) so no client version can add stories; re-enable only by reversing all three.
 - Paginate owner story queues with a validated composite timestamp/ID cursor and generation-guarded requests so every status and author-request queue is accessible without unbounded reads.
 - Resource recommendations use a pure on-device catalog matcher, not a deployed AI endpoint, so concern text never leaves the device and recommendation requests cannot spend AI credits.
 - Use the existing semantic design tokens and shared controls; safe-area layout measurements are shared CSS variables, not page-specific fixed guesses.
