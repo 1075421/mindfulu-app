@@ -4,6 +4,32 @@ import { toast } from "@/hooks/use-toast";
 
 const STORAGE_KEY = "mindfulu-saved-resources";
 
+/**
+ * Listings retired from the Resource Library. Anyone who bookmarked them while
+ * they were still listed should not keep seeing them on Saved Resources or the
+ * Dashboard, so they are dropped when bookmarks are read back.
+ */
+const RETIRED_RESOURCES: Array<{ name: string; host: string }> = [
+  { name: "ChatGPT", host: "chatgpt.com" },
+  { name: "Woebot", host: "woebothealth.com" },
+];
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function isRetiredResource(record: SavedResource): boolean {
+  const name = record.name.trim().toLowerCase();
+  const host = hostOf(record.url);
+  return RETIRED_RESOURCES.some(
+    (r) => name === r.name.toLowerCase() || (host !== "" && (host === r.host || host.endsWith(`.${r.host}`))),
+  );
+}
+
 export interface SavedResource {
   name: string;
   url: string;
@@ -16,7 +42,7 @@ export function getSavedResources(): SavedResource[] {
     if (!v || typeof v !== "object") return false;
     const r = v as Record<string, unknown>;
     return typeof r.name === "string" && typeof r.url === "string" && /^https?:\/\//.test(r.url) && typeof r.category === "string" && typeof r.savedAt === "number" && Number.isFinite(r.savedAt);
-  });
+  }).filter((record) => !isRetiredResource(record));
 }
 
 export function isResourceSaved(name: string): boolean {
