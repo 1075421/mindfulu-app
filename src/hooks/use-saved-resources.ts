@@ -33,7 +33,7 @@ export function getSavedResources(): SavedResource[] {
     if (!v || typeof v !== "object") return false;
     const r = v as Record<string, unknown>;
     return typeof r.name === "string" && typeof r.url === "string" && /^https?:\/\//.test(r.url) && typeof r.category === "string" && typeof r.savedAt === "number" && Number.isFinite(r.savedAt);
-  });
+  }).filter((record) => !isRetiredResource(record));
 }
 
 export function isResourceSaved(name: string): boolean {
