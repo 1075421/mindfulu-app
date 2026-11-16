@@ -129,7 +129,7 @@ export const ContactSection = () => {
 
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-background">
+    <section id="contact" className="py-16 sm:py-24 bg-background overflow-x-clip">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -250,15 +250,15 @@ export const ContactSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               onSubmit={handleSubmit}
-              className="space-y-5 sm:space-y-6 min-w-0"
+              className="space-y-5 sm:space-y-6"
             >
               {/* Anonymous Toggle */}
-              <div className="flex items-center justify-between gap-3 p-3 sm:p-4 rounded-lg bg-secondary/50 border border-border/50">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center justify-between p-3 sm:p-4 rounded-lg bg-secondary/50 border border-border/50">
+                <div className="flex items-center gap-3">
                   {isAnonymous ? (
-                    <EyeOff className="w-5 h-5 shrink-0 text-sage-dark" />
+                    <EyeOff className="w-5 h-5 text-sage-dark" />
                   ) : (
-                    <ShieldCheck className="w-5 h-5 shrink-0 text-sage-dark" />
+                    <ShieldCheck className="w-5 h-5 text-sage-dark" />
                   )}
                   <div>
                     <p className="text-sm font-medium text-foreground">
