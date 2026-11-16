@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { RESOURCE_CATEGORIES } from "./resourceData";
+import { resourceCategories } from "./resourceData";
 
-const allResources = RESOURCE_CATEGORIES.flatMap((category) =>
+const allResources = resourceCategories.flatMap((category) =>
   category.resources.map((resource) => ({ ...resource, category: category.title })),
 );
 
