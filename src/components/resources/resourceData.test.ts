@@ -40,3 +40,13 @@ describe("resource library contents", () => {
     }
   });
 });
+
+describe("Wysa eligibility note", () => {
+  it("shows the 13+ note only on Wysa", () => {
+    const all = resourceCategories.flatMap((c) => c.resources);
+    expect(all.find((r) => r.name === "Wysa")?.eligibilityNote).toBe(
+      "Age requirement: 13+. Users under 18 may require parent or guardian consent depending on applicable local laws. Wysa is not a crisis service or a replacement for professional mental health care.",
+    );
+    expect(all.filter((r) => r.eligibilityNote).length).toBe(1);
+  });
+});

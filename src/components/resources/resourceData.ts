@@ -5,6 +5,7 @@ export type Resource = {
   description: string;
   url: string;
   tags?: string[];
+  eligibilityNote?: string;
 };
 
 export type ResourceCategory = {
@@ -110,6 +111,8 @@ export const resourceCategories: ResourceCategory[] = [
         name: "Wysa",
         description: "Emotionally intelligent AI chatbot for anxiety, stress, and emotional support.",
         url: "https://www.wysa.io/",
+        eligibilityNote:
+          "Age requirement: 13+. Users under 18 may require parent or guardian consent depending on applicable local laws. Wysa is not a crisis service or a replacement for professional mental health care.",
         tags: ["AI Tools", "Anxiety", "Stress"],
       },
     ],
