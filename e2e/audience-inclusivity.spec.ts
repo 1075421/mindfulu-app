@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 
 test("FAQ states 13+ eligibility and no age verification", async ({ page }) => {
   await page.goto("/faq");
+  await page.getByText("What is MindfulU?").first().click();
+  await page.getByText("age verification or a parent").first().click();
   await expect(page.getByText("high school students and older (ages 13+)", { exact: false }).first()).toBeAttached();
   await expect(page.getByText("I'm under 13. Can I use MindfulU?", { exact: false })).toBeAttached();
   await expect(page.getByText("Elementary school", { exact: false })).toHaveCount(0);
