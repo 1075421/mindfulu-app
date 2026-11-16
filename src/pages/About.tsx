@@ -169,7 +169,7 @@ const About = () => (
           Journal entries, mood check-ins and saved resources stay in this browser or app —
           they are not uploaded by MindfulU, and they are not encrypted or password-protected,
           so anyone using the same device may be able to see them. Anonymous peer stories are
-          the one exception: they are stored online and reviewed before anything is published.
+          the one exception: stories already submitted are stored online, and new submissions are temporarily paused.
         </p>
       </div>
     </section>

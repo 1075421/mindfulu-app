@@ -22,7 +22,8 @@ test("Home and footer show 13+", async ({ page }) => {
   await expect(page.getByText("users under 13 are not permitted", { exact: false }).first()).toBeAttached();
 });
 
-test("Peer story form requires 13+ confirmation", async ({ page }) => {
+// The 13+ story-form checkbox returns with the form; while submissions are paused there is no form to offer anyone.
+test("Peer story form is not offered while submissions are paused", async ({ page }) => {
   await page.goto("/peer-support");
-  await expect(page.getByText("I am 13 or older.", { exact: false })).toBeAttached();
+  await expect(page.getByLabel("Your story", { exact: true })).toHaveCount(0);
 });

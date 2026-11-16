@@ -61,7 +61,7 @@ export const ContactSection = () => {
     // mail client — nothing is stored on a server, keeping stories private.
     const recipients = "ekakshyas@gmail.com,munnu1808@gmail.com";
     const subject = isAnonymous
-      ? "MindfulU — Anonymous story / message"
+      ? "MindfulU — Anonymous message"
       : `MindfulU — Message from ${formData.name || "a visitor"}`;
     const body = [
       isAnonymous ? "From: Anonymous" : `From: ${formData.name}`,
@@ -69,7 +69,7 @@ export const ContactSection = () => {
       "",
       formData.message,
       "",
-      "— Sent from the MindfulU “Share Your Story” form",
+      "— Sent from the MindfulU contact form",
     ].join("\n");
 
     const mailto = `mailto:${recipients}?subject=${encodeURIComponent(
@@ -142,12 +142,12 @@ export const ContactSection = () => {
           >
             <span className="section-badge">Connect</span>
             <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-serif font-semibold">
-              Share Your Story
+              Get in Touch
             </h2>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-              Have questions, feedback, or want to share your experience? We'd love to hear from you.
+              Have questions, feedback, or want to tell us something? We'd love to hear from you.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">This opens an email draft; it does not submit a public peer story. Messages are not monitored for emergencies and replies are not guaranteed. For public stories, visit <Link to="/peer-support" className="text-primary underline">Peer Support</Link>. For urgent help, use <Link to="/support" className="text-primary underline">crisis support</Link> rather than waiting for email.</p>
+            <p className="mt-3 text-sm text-muted-foreground">This opens an email draft; it does not submit a public peer story. Messages are not monitored for emergencies and replies are not guaranteed. Public peer-story submissions are temporarily unavailable. For urgent help, use <Link to="/support" className="text-primary underline">crisis support</Link> rather than waiting for email.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">

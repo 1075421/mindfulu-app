@@ -18,7 +18,7 @@ const Support = () => (
       <div className="max-w-3xl mx-auto rounded-2xl border border-border bg-card p-6 flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="flex-1">
           <h2 className="text-xl font-heading font-semibold">Peer Support</h2>
-          <p className="text-sm text-muted-foreground">Read anonymous stories from other people, or share your own.</p>
+          <p className="text-sm text-muted-foreground">Read anonymous stories from other people. New submissions are temporarily paused.</p>
         </div>
         <Button asChild><Link to="/peer-support">Visit Peer Support</Link></Button>
       </div>

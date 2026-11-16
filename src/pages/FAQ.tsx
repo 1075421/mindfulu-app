@@ -116,7 +116,7 @@ const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Can I contribute an article or share my story?",
-        a: "The Support contact form prepares an email draft that you must send through your email service; it is not anonymous to that service or recipient. Public peer stories use the separate Peer Support form and require owner approval. Neither email nor stories are monitored for emergencies, and response times are not guaranteed.",
+        a: "The Support contact form prepares an email draft that you must send through your email service; it is not anonymous to that service or recipient. New peer-story submissions are temporarily unavailable. Neither email nor stories are monitored for emergencies, and response times are not guaranteed.",
       },
     ],
   },
