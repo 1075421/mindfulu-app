@@ -4,6 +4,23 @@ import { toast } from "@/hooks/use-toast";
 
 const STORAGE_KEY = "mindfulu-saved-resources";
 
+/**
+ * Listings retired from the Resource Library. Anyone who bookmarked them while
+ * they were still listed should not keep seeing them on Saved Resources or the
+ * Dashboard, so they are dropped when bookmarks are read back.
+ */
+const RETIRED_RESOURCES: Array<{ name: string; host: string }> = [
+  { name: "ChatGPT", host: "chatgpt.com" },
+  { name: "Woebot", host: "woebothealth.com" },
+];
+
+function isRetiredResource(record: SavedResource): boolean {
+  const name = record.name.trim().toLowerCase();
+  return RETIRED_RESOURCES.some(
+    (r) => name === r.name.toLowerCase() || record.url.toLowerCase().includes(r.host),
+  );
+}
+
 export interface SavedResource {
   name: string;
   url: string;
