@@ -1,61 +1,26 @@
 import { test, expect } from "@playwright/test";
 
-test.use({ viewport: { width: 1280, height: 1800 } });
-
-test("FAQ says MindfulU is for anyone, not only students", async ({ page }) => {
+test("FAQ states 13+ eligibility and no age verification", async ({ page }) => {
   await page.goto("/faq");
-
-  await expect(
-    page.getByRole("heading", { name: "Questions, answered", level: 1 }),
-  ).toBeVisible();
-
-  // The narrow phrasing must be gone everywhere on the page.
-  await expect(page.getByText("high school and college students", { exact: false })).toHaveCount(0);
-  await expect(page.getByText("for every student", { exact: false })).toHaveCount(0);
-
-  await page.getByText("What is MindfulU?", { exact: false }).first().click();
-  await expect(
-    page.getByText("a free educational wellbeing space for anyone", { exact: false }).first(),
-  ).toBeVisible();
-  await expect(
-    page.getByText("or not in school at all", { exact: false }).first(),
-  ).toBeVisible();
-
-  await page.getByText("Who is MindfulU for?", { exact: false }).first().click();
-  await expect(
-    page.getByText("Anyone. Elementary school, middle school, high school", { exact: false }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("and anyone outside school too", { exact: false }).first(),
-  ).toBeVisible();
-  await expect(page.getByText("apprenticeship", { exact: false }).first()).toBeVisible();
-
-  await page.getByText("I'm in elementary school. Can I use MindfulU?", { exact: false }).first().click();
-  await expect(
-    page.getByText("Yes, with a grown-up's help", { exact: false }).first(),
-  ).toBeVisible();
-  await expect(
-    page.getByText("don't post a peer story without a guardian's help", { exact: false }).first(),
-  ).toBeVisible();
+  await expect(page.getByText("high school students and older (ages 13+)", { exact: false }).first()).toBeAttached();
+  await expect(page.getByText("I'm under 13. Can I use MindfulU?", { exact: false })).toBeAttached();
+  await expect(page.getByText("Elementary school", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("does not check or verify anyone's age", { exact: false })).toBeAttached();
 });
 
-test("Privacy policy describes the audience as anyone of any age or setting", async ({ page }) => {
+test("Privacy says under 13 not permitted", async ({ page }) => {
   await page.goto("/privacy");
-
-  await expect(
-    page.getByText("intended for anyone of any age or setting", { exact: false }).first(),
-  ).toBeVisible();
-  await expect(
-    page.getByText("intended for students of any age or setting", { exact: false }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByText("elementary school, middle school, high school", { exact: false }).first(),
-  ).toBeVisible();
+  await expect(page.getByText("Users under 13 are not permitted", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("any age or setting", { exact: false })).toHaveCount(0);
 });
 
-test("Homepage hero welcomes anyone", async ({ page }) => {
+test("Home and footer show 13+", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByText("made for ages 13+", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("users under 13 are not permitted", { exact: false }).first()).toBeAttached();
+});
 
-  await expect(page.getByText("made for anyone", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("made for every student", { exact: false })).toHaveCount(0);
+test("Peer story form requires 13+ confirmation", async ({ page }) => {
+  await page.goto("/peer-support");
+  await expect(page.getByText("I am 13 or older.", { exact: false })).toBeAttached();
 });
