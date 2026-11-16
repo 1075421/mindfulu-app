@@ -23,14 +23,12 @@ test("invalid removal codes never reach the service", async ({ page }) => {
   await page.getByRole("button", { name: "Send removal request", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "64-character" })).toBeVisible(); expect(calls).toBe(0);
 });
-test("submission receipt is generated securely and never stored automatically", async ({ page }) => {
-  let received: Record<string, unknown> | undefined;
-  await page.route("**/functions/v1/submit-story", async route => { received = route.request().postDataJSON(); await route.fulfill({ json: { ok: true } }); });
-  await page.goto("/peer-support"); await page.getByLabel("Your story", { exact: true }).fill("A fictional student takes study breaks during exams.");
-  await page.getByText("I understand this story is stored online", { exact: false }).click();
-  await page.getByRole("button", { name: "Share anonymously" }).click();
-  await expect(page.getByLabel("Your private removal code", { exact: true })).toBeVisible();
-  const code = await page.getByLabel("Your private removal code", { exact: true }).inputValue();
-  expect(code).toMatch(/^[a-f0-9]{64}$/); expect(received?.receipt).toBe(code); expect(received?.consent).toBe(true);
-  expect(await page.evaluate(c => Object.values(localStorage).some(v => v.includes(c)), code)).toBe(false);
+test("peer-story submissions are paused: no form, no submit request", async ({ page }) => {
+  let calls = 0; await page.route("**/functions/v1/submit-story", async route => { calls++; await route.abort(); });
+  await page.route("**/rest/v1/peer_stories**", async route => { if (route.request().method() !== "GET") calls++; await route.continue(); });
+  await page.goto("/peer-support");
+  await expect(page.getByText("Peer-story submissions are temporarily unavailable.")).toBeVisible();
+  await expect(page.getByLabel("Your story", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Share anonymously" })).toHaveCount(0);
+  expect(calls).toBe(0);
 });
