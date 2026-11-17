@@ -86,7 +86,11 @@ it("deleting the active story cascades its receipt and request, and replay canno
   expect((await db.query("SELECT count(*)::int AS n FROM peer_story_receipts WHERE receipt_hash=$1", [hash])).rows).toEqual([{ n: 0 }]);
 });
 it("staged release cutover denies direct inserts and ID reads but preserves approved public content", async () => {
-  const cutover = readFileSync("docs/peer-story-release-cutover.sql", "utf8"); await db.exec(cutover);
+  // Staged cutover SQL (previously docs/peer-story-release-cutover.sql, kept private outside the repo).
+  const cutover = `REVOKE INSERT ON public.peer_stories FROM anon, authenticated;
+REVOKE SELECT ON public.peer_stories FROM anon, authenticated;
+GRANT SELECT (report_ref, body, topic, created_at, status) ON public.peer_stories TO anon, authenticated;`;
+  await db.exec(cutover);
   await db.exec("SET ROLE anon");
   try {
     await expect(db.query("INSERT INTO peer_stories(body) VALUES('A fictional bypass attempt after cutover.')")).rejects.toThrow("permission denied");
