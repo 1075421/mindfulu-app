@@ -1,21 +1,166 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { WELLNESS_CLEAR_SCOPE, WELLNESS_CLEAR_EXCLUSIONS, WELLNESS_CLEAR_LIMITATIONS } from "@/lib/wellness-privacy";
 import { STUDENT_SAFETY_NOTICE, YOUNGER_STUDENT_NOTICE, AGE_ELIGIBILITY_NOTICE } from "@/components/StudentSafetyNotice";
 
-const Privacy = () => <PageLayout title="Privacy — MindfulU" description="How MindfulU handles private wellness records, anonymous stories, and on-device resource recommendations." path="/privacy" heading="Your privacy matters" intro="Different parts of MindfulU handle information differently.">
-  <div className="container mx-auto max-w-3xl px-4 py-10 space-y-8 text-foreground">
-    <p className="text-sm text-muted-foreground">Updated October 30, 2026</p>
-    <section><h2 className="text-xl font-semibold mb-2">Your wellness records</h2><p>Journal entries, mood check-ins, saved resources, accessibility settings and local interaction counts are kept in this browser's local storage or this installed app's storage. MindfulU does not send those records to its online service. Anyone using the same browser profile or device may be able to access them, including through MindfulU's Dashboard. MindfulU does not encrypt or password-protect this storage; owner sign-in does not lock wellness records. Same-origin scripts can also access browser storage. Browser and installed-app records are separate, not cross-device backups.</p><p className="mt-3">You can export or clear your local wellness records from <Link to="/dashboard" className="text-primary underline">Dashboard</Link>. Exports contain unencrypted personal information and must be protected separately. Avoid saving sensitive details on a shared device.</p><p className="mt-3">{WELLNESS_CLEAR_SCOPE}</p><p className="mt-3">{WELLNESS_CLEAR_EXCLUSIONS}</p><p className="mt-3">{WELLNESS_CLEAR_LIMITATIONS}</p><p className="mt-3">For a broader cleanup, clear this site's cookies and site data in your browser settings, and clear browsing history separately. This can sign you out and reset preferences. Downloads and online records require separate deletion.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Anonymous peer stories</h2><p>New peer-story submissions are temporarily unavailable; stories already submitted remain stored as described here. When a story was submitted, its text, topic, submission time and review status are stored online in Lovable Cloud. No name or account is required, but your words can identify you: do not include names, contacts, school identifiers, or details that identify others. Approved stories become public; pending and rejected stories are not publicly displayed.</p><p className="mt-3">Retention is owner-managed: pending, rejected/unpublished and approved stories have no automatic expiry and remain stored until an authorized owner permanently deletes them. Unpublishing removes a story from public display but retains its text in the private rejected list. Permanent deletion removes the entire story record, including its text, from the active database and owner review lists. Hiding a story on your device does neither.</p><p className="mt-3">This version provides a private removal code for new submissions. Only its cryptographic hash, storage acknowledgement time and any removal request/action time are retained in a non-public record linked to your story. The code is not automatically saved in browser storage; copy or download it privately before leaving. Downloads are unencrypted. Possession of the code verifies the receipt, not your identity; anyone with it can request removal. Codes cannot be recovered anonymously. Use the <Link to="/peer-support" className="text-primary underline">author removal form</Link> to request unpublishing or permanent deletion. A matching code queues a request for owner review, without automatically changing or deleting the story. Repeating the same request does not create multiple queue entries. The response does not confirm whether a code matched.</p><p className="mt-3">Public reporting references cannot authorize removal. For older submissions without a receipt or a lost code, contact <a href="mailto:ekakshyas@gmail.com" className="text-primary underline">ekakshyas@gmail.com</a> for manual review. Do not email removal codes or sensitive health details. Matching story text alone cannot prove authorship, and removal cannot be guaranteed without adequate authorization. Emails reveal your address to the provider and recipient. There is no guaranteed review time; reports are not emergency support. No application-level submission rate limit is implemented. Contact-detail checks can miss identifying details and do not replace owner review.</p><p className="mt-3">Permanent deletion also deletes the associated active receipt and request record. It does not guarantee immediate erasure from database backups, provider logs, email reports or copies others made. Those may remain under separate retention practices, which have not been fully verified. Restoring an older backup may reintroduce deleted records and requires the owner to reapply deletion requests.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">On-device resource recommendations</h2><p>The recommender matches words and topics in your description to books, articles and podcasts in the resource library on this device. Your description is not saved or sent online: this feature does not transmit it to a server or an AI provider, and no AI service is used. Your journal and mood history are not used. The description disappears when you leave or reload the page.</p><p className="mt-3">Matching can miss context and is not a crisis assessment. Suggestions are educational, may not fit your situation, and are not medical advice, diagnosis or treatment. You can also browse the whole library without entering a description. Opening a recommended resource visits that external provider's website, but your concern is not included in the link.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Hosting analytics and technical telemetry</h2><p>MindfulU is hosted by Lovable, with Cloudflare observed delivering the published website. A review of the published site on October 30, 2026 found two hosting-injected scripts: /~flock.js and /__l5e/events. They are not the local Dashboard counters. Flock sends page hits to /~api/analytics on this site's domain, including the full current URL (which may include query parameters and fragments), referring URL, browser user agent, language, time and a session identifier. Its code also derives a country estimate from the browser timezone when available. It sets a session-id cookie with a rolling 30-minute lifetime.</p><p className="mt-3">The events script sends page paths, navigation and engagement timing, performance measurements, resource-load failures and identifiers for sessions, page views and traces to /__l5e/trackevents on this site's domain. Its code can report sanitized error messages and stacks, referring host/path and selected campaign tags. No session replay or automatic click capture was enabled in the inspected published configuration; no replay recorder requests were observed. This is a dated observation, not a guarantee about future hosting settings.</p><p className="mt-3">Requests expose your IP address to the receiving hosting or external service even when an event body does not contain it. We have not verified whether these providers retain raw IP addresses, how long they retain analytics events or logs, their storage regions, or the downstream processing chain for these endpoints. Lovable's current analytics documentation describes cookieless visits, but the session cookie observed on this deployment differs; confirmation of the applicable implementation is still required. Hosting analytics have not been verified as disabled.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Cookies, local storage and privacy controls</h2><p>The published-site review observed the analytics session-id cookie and a __dpl cookie with approximately seven days until expiry. A separate hosting response also set Cloudflare's __cf_bm cookie with a 30-minute expiry. The purpose and necessity of __dpl require provider confirmation; Cloudflare documents __cf_bm as bot-management protection. Cookie expiry is not a promise of server-side deletion. Owner sign-in also keeps an account session in browser storage. Local wellness records, interaction counts and preferences are separate from these hosting cookies and generally remain until cleared.</p><p className="mt-3">This version asks the browser not to send a Referer header for page-initiated requests and marks the app content to exclude it from the inspected platform's optional click capture and to mask/block it from optional replay. These safeguards do not disable hosting page analytics, hide destination URLs or IP addresses, stop initial incoming referrers, or delete provider records. Clearing wellness data in Dashboard clears the local interaction counts, but future visits can create new counts. Clearing browser site data removes local cookies and records; hosting may create new cookies on later visits. There is not currently a verified in-app opt-out for the hosting scripts.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Online services and external content</h2><p>Videos load Google/YouTube thumbnails before playback; the privacy-enhanced YouTube player loads only when you choose a video. This does not guarantee cookie-free or tracking-free playback. Campus photos contact Unsplash. These services receive network requests and may process browser information and their own cookies under their policies. Fonts and core reviewed exercises are bundled with the app; online videos, stories and external resources still require internet access.</p><p className="mt-3">Choosing campus location lookup requests browser permission and sends latitude and longitude to OpenStreetMap's Nominatim reverse-geocoding service to find your state. You can use manual campus search instead without sending coordinates. Opening external articles, apps, podcasts or email uses those providers' services and privacy practices. Gmail draft links include the draft's recipients, subject and message. Email is not anonymous to the email provider or recipient. We have not verified these services' applicable retention periods.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Owner accounts</h2><p>Visitor registration is not available. The private wellness dashboard does not require sign-in. Approved owners use email/password accounts for moderation and site analytics; the online account service processes account details and sessions. Owners can request account deletion at the contact below. The applicability and complete processing of in-app account deletion for an App Store release still need verification; this request is not an automated deletion feature.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Phone permissions</h2><p>In the installed app, reminders are optional local notifications. Permission is requested only when you enable them; you can turn reminders off. The native share sheet shares only a resource link you choose, not journal or mood data. Any location request in campus-resource tools is optional; review the device permission prompt before allowing access.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Age and safety</h2><p className="font-medium">{AGE_ELIGIBILITY_NOTICE}</p><p className="mt-3">{STUDENT_SAFETY_NOTICE}</p><p className="mt-3">{YOUNGER_STUDENT_NOTICE}</p><p className="mt-3">MindfulU is intended for high school students and older (ages 13+) — in high school, college, university, graduate or trade school, online or homeschooled, or not in school at all. Users under 13 are not permitted to use MindfulU, including the journal, mood check-ins and peer stories. Some users aged 13–17 are minors. MindfulU does not verify ages: no age verification, age gate or parent/guardian consent process is currently implemented, so this rule depends on users following it. If we learn a peer story was submitted by someone under 13, we will remove it. The story-storage checkbox is not verified guardian consent. Avoid sharing identifying details about yourself or other people. Appropriate age limits, consent requirements and child-safety procedures still require review; no legal compliance is claimed.</p><p className="mt-3">The recommender's fixed English phrase list is not a crisis assessment. It can flag negated or quoted phrases and miss indirect descriptions or non-English expressions. No warning does not mean someone is safe. In the US, call or text 988 or text HOME to 741741 for crisis support. If there is immediate danger, use your local emergency number (911 in the US). Elsewhere, contact your local crisis service.</p></section>
-    <section><h2 className="text-xl font-semibold mb-2">Questions and requests</h2><p>Contact <a href="mailto:ekakshyas@gmail.com" className="text-primary underline">ekakshyas@gmail.com</a> for privacy questions, story concerns, and owner account deletion requests. Do not email urgent crisis information. Provider retention, regional legal requirements and final App Store privacy disclosures must be confirmed before an iOS release.</p></section>
+const PRIMARY_EMAIL = "ekakshyas@gmail.com";
+const SECOND_EMAIL = "munnu1808@gmail.com";
+const Mail = ({ to }: { to: string }) => <a href={`mailto:${to}`} className="text-primary underline break-all">{to}</a>;
+
+const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+  <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 space-y-3">
+    <h2 id={`${id}-title`} className="text-xl font-semibold">{title}</h2>
+    {children}
+  </section>
+);
+const Sub = ({ children }: { children: ReactNode }) => <h3 className="font-semibold pt-1">{children}</h3>;
+
+const GLANCE: { title: string; text: ReactNode }[] = [
+  { title: "Stays on your device", text: "Journal entries, mood check-ins, reminder settings, saved resources and display settings stay in this browser or app. They are not sent to MindfulU, are not encrypted, and anyone using the same device may see them." },
+  { title: "You can clear it", text: <>Export or clear your journal, moods and saved items from <Link to="/dashboard" className="text-primary underline">Dashboard</Link>. Turn reminders off in settings. Clear this site's data in your browser for the rest.</> },
+  { title: "Contact form", text: "MindfulU does not save what you type. The form opens your own email app or a Gmail draft, and the message is sent like any normal email." },
+  { title: "Peer stories", text: "New stories are paused. Stories already shared are stored online with Lovable Cloud, and only approved ones are public. MindfulU's authorized owners can review, approve, reject, unpublish or permanently delete them. Copies in backups or logs may remain for a time." },
+  { title: "Services we use", text: "Lovable hosts the site and counts visits (no cookies, no identifying you). YouTube loads when you play a video. Google Search Console shows owners summary search data. Outside links follow their own policies." },
+  { title: "Not fully known", text: "How long some providers keep server logs and backups, and how long Google and email providers keep their own data." },
+  { title: "Ages 13+ only", text: "Users under 13 are not permitted to use MindfulU. Ages are not checked." },
+];
+
+const TOC = [
+  ["collect", "What MindfulU collects"], ["local", "Your wellness records (on your device)"], ["contact", "Contact form and email"],
+  ["stories", "Anonymous peer stories"], ["owners", "Who can moderate"], ["analytics", "Visitor statistics"],
+  ["cookies", "Cookies and browser storage"], ["services", "Other services and outside content"], ["recommender", "On-device resource recommendations"],
+  ["phone", "Phone permissions"], ["delete", "What you can clear or delete"], ["unknown", "What is still unknown"],
+  ["age", "Age and safety"], ["questions", "Questions and requests"],
+] as const;
+
+const Privacy = () => <PageLayout title="Privacy — MindfulU" description="Plain-language summary and full policy: what MindfulU keeps on your device, what is stored online, and which services are used." path="/privacy" heading="Your privacy matters" intro="Different parts of MindfulU handle information differently. Start with the summary, then read the details.">
+  <div className="container mx-auto max-w-3xl px-4 py-10 space-y-10 text-foreground">
+    <p className="text-sm text-muted-foreground">Updated November 24, 2026</p>
+
+    <section aria-labelledby="glance-title" className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+      <h2 id="glance-title" className="text-2xl font-semibold mb-1">Privacy at a glance</h2>
+      <p className="text-muted-foreground mb-4">MindfulU does collect some information, and nothing online is completely private. Here is the short version.</p>
+      <ul className="space-y-3">
+        {GLANCE.map(item => <li key={item.title} className="leading-relaxed"><span className="font-semibold">{item.title}: </span>{item.text}</li>)}
+      </ul>
+    </section>
+
+    <nav aria-label="Privacy policy sections" className="rounded-xl bg-muted/50 p-4">
+      <h2 className="font-semibold mb-2">Full privacy policy</h2>
+      <ol className="grid gap-1 sm:grid-cols-2 list-decimal list-inside text-sm">
+        {TOC.map(([id, label]) => <li key={id}><a href={`#${id}`} className="text-primary underline">{label}</a></li>)}
+      </ol>
+    </nav>
+
+    <Section id="collect" title="1. What MindfulU collects">
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>On your device only:</strong> wellness records and preferences you create (see section 2). MindfulU does not receive them.</li>
+        <li><strong>Online, with Lovable Cloud:</strong> peer stories already submitted, private removal-code records, and sign-in details for MindfulU's authorized owners.</li>
+        <li><strong>Visitor statistics from Lovable:</strong> pages visited, where visitors came from, country, browser, operating system, device type, time on page, page speed and errors (see section 6).</li>
+        <li><strong>By other services:</strong> YouTube, Unsplash, OpenStreetMap, email providers and outside websites receive what you send them when you use them.</li>
+      </ul>
+      <p>Visitors do not create accounts. MindfulU does not ask for your name to use the site.</p>
+    </Section>
+
+    <Section id="local" title="2. Your wellness records (on your device)">
+      <p>Journal entries, mood check-ins, saved resources, reminder settings, accessibility and theme settings, and local interaction counts are kept in this browser's local storage or in the installed app's storage. MindfulU does not send these records to its online service, and <strong>MindfulU's owners cannot see them</strong>.</p>
+      <p>This storage is not encrypted or password-protected. Anyone using the same browser profile or device may be able to see it, including through Dashboard. Owner sign-in does not lock it. Scripts running on this site can also read browser storage. Browser and app records are separate and are not backed up across devices.</p>
+      <p>Avoid saving sensitive details on a shared device. Exported files contain unencrypted personal information, so keep them safe.</p>
+    </Section>
+
+    <Section id="contact" title="3. Contact form and email">
+      <p>The Support contact form does not store submissions on MindfulU's servers. When you send it, it builds a message to MindfulU's team (<Mail to={PRIMARY_EMAIL} /> and <Mail to={SECOND_EMAIL} />) and opens your own email app, or a Gmail draft if you choose that option. Nothing is sent until you send it from your email.</p>
+      <p>Email is not anonymous. Your email provider and the recipients see your address and message, and keep them under their own policies. Gmail draft links include the recipients, subject and message. Please don't email crisis information or sensitive health details.</p>
+    </Section>
+
+    <Section id="stories" title="4. Anonymous peer stories">
+      <p>New peer-story submissions are paused. Stories already submitted stay stored as described here.</p>
+      <Sub>What is stored</Sub>
+      <p>For each story: its text, topic, submission time and review status, stored online in Lovable Cloud. No name or account was required, but your words can still identify you.</p>
+      <Sub>What is shown</Sub>
+      <p>Only approved stories are public. Pending and rejected stories are not shown publicly. Hiding a story on your device only hides it for you.</p>
+      <Sub>How long it is kept</Sub>
+      <p>There is no automatic expiry. Stories stay stored until an authorized owner permanently deletes them. Unpublishing removes a story from public view but keeps its text in a private list. Permanent deletion removes the story, its removal-code record and any request from the active database.</p>
+      <p>Permanent deletion does not guarantee immediate removal from database backups, provider logs, email reports or copies other people made. How long these are kept has not been fully verified. Restoring an older backup could bring back deleted records, and the owners would need to delete them again.</p>
+      <Sub>Removal codes</Sub>
+      <p>Newer submissions received a private removal code. MindfulU keeps only a scrambled (hashed) version of it, plus when it was stored and when any removal was requested or carried out. The code is not saved in your browser and cannot be recovered. Anyone who has the code can use the <Link to="/peer-support" className="text-primary underline">author removal form</Link> to ask for unpublishing or deletion. A request goes to the owners for review and does not change the story automatically. The reply does not confirm whether a code matched.</p>
+      <p>For older stories or lost codes, email <Mail to={PRIMARY_EMAIL} /> for manual review. Don't email your code or health details. Matching story text alone does not prove you wrote it, so removal can't be guaranteed. There is no guaranteed response time, and reports are not emergency support.</p>
+    </Section>
+
+    <Section id="owners" title="5. Who can moderate">
+      <p>Only MindfulU's authorized owners can sign in to moderate. They can review, approve, reject, unpublish and permanently delete peer stories, and view removal requests. Visitor sign-up is not available. The online service checks each owner action.</p>
+      <p>Owners cannot see the journal entries, mood check-ins or other records stored on your device.</p>
+    </Section>
+
+    <Section id="analytics" title="6. Visitor statistics">
+      <p>Lovable, which hosts MindfulU, adds a small script to the published site to count visits. It records the pages visited, where visitors came from, their country, browser, operating system and device type (desktop, mobile or tablet), how long they stay, how fast pages load, and errors. Click tracking is turned off.</p>
+      <p>Lovable's visitor statistics use no cookies, store nothing on your device, don't keep IP addresses and don't identify visitors. Each visit is counted separately. Detailed data is kept for 90 days and daily summaries for a year. This is recorded for every visitor; there is no in-app opt-out. Lovable collects this data for us. <a href="https://lovable.dev/privacy" className="text-primary underline" target="_blank" rel="noopener noreferrer">Lovable's privacy policy</a> explains how it handles it.</p>
+      <p>Like any website, your browser's requests reveal your IP address to the hosting and network providers that deliver the site. We have not verified how long those server logs are kept.</p>
+      <Sub>Google Search Console</Sub>
+      <p>MindfulU's owners use Google Search Console to see summary search information, such as which Google searches showed MindfulU, how many clicks and impressions it got, and which pages appeared. This comes from Google, not from MindfulU. Google's own privacy and retention policies apply.</p>
+    </Section>
+
+    <Section id="cookies" title="7. Cookies and browser storage">
+      <p>MindfulU does not use advertising or tracking cookies, and Lovable's visitor statistics use none. A review on October 30, 2026 observed two hosting cookies: Cloudflare's <code>__cf_bm</code> (bot protection, about 30 minutes) and <code>__dpl</code> (about seven days, purpose not yet confirmed by the provider). Hosting settings may change.</p>
+      <p>Owner sign-in keeps a session in browser storage. Wellness records and preferences are stored separately in local storage until cleared. The site asks browsers not to send a Referer header on its own requests, but this doesn't hide your IP address or the addresses you visit.</p>
+    </Section>
+
+    <Section id="services" title="8. Other services and outside content">
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>Lovable:</strong> hosts the website and provides the backend (Lovable Cloud) that stores peer stories and owner sign-ins, plus visitor statistics.</li>
+        <li><strong>YouTube:</strong> video thumbnails load from Google/YouTube. The privacy-enhanced player loads only when you choose a video. This doesn't guarantee cookie-free or tracking-free playback.</li>
+        <li><strong>Unsplash:</strong> campus photos load from Unsplash.</li>
+        <li><strong>OpenStreetMap:</strong> if you choose location lookup, your browser asks permission and your coordinates are sent to OpenStreetMap's Nominatim service to find your state. Manual search sends no coordinates.</li>
+        <li><strong>Google Search Console:</strong> used by owners only (see section 6).</li>
+        <li><strong>Outside resources and email:</strong> opening articles, apps, podcasts or email uses those providers' services and policies.</li>
+      </ul>
+      <p>These services receive your network requests and may use their own cookies. Fonts and core exercises are bundled with the app. We have not verified these services' retention periods.</p>
+    </Section>
+
+    <Section id="recommender" title="9. On-device resource recommendations">
+      <p>The recommender matches words in your description to resources on this device. Your description is not saved or sent online, no AI service is used, and your journal and moods are not used. It disappears when you leave or reload the page.</p>
+      <p>Matching can miss context and is not a crisis assessment. Suggestions are educational, not medical advice, diagnosis or treatment.</p>
+    </Section>
+
+    <Section id="phone" title="10. Phone permissions">
+      <p>In the installed app, reminders are optional notifications scheduled on your phone. Permission is asked only when you turn them on, and you can turn them off. The share button shares only a resource link you choose, never journal or mood data. Location access is optional.</p>
+    </Section>
+
+    <Section id="delete" title="11. What you can clear or delete">
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>Dashboard:</strong> export or clear your local wellness records. {WELLNESS_CLEAR_SCOPE}</li>
+        <li><strong>Not cleared by Dashboard:</strong> {WELLNESS_CLEAR_EXCLUSIONS}</li>
+        <li><strong>Reminders:</strong> turn them off in settings.</li>
+        <li><strong>Browser:</strong> clear this site's cookies and site data in browser settings, and clear history separately. This may reset preferences.</li>
+        <li><strong>Peer stories:</strong> use your removal code, or email the owners (section 4). You cannot delete a story yourself.</li>
+        <li><strong>Emails:</strong> delete sent emails from your own email account. Copies the recipients received stay with them.</li>
+      </ul>
+      <p>{WELLNESS_CLEAR_LIMITATIONS}</p>
+      <p>You cannot delete Lovable's visitor statistics, Google's data, provider logs or backups from within MindfulU.</p>
+    </Section>
+
+    <Section id="unknown" title="12. What is still unknown">
+      <ul className="list-disc pl-5 space-y-2">
+        <li>How long hosting and backend server logs are kept, and whether they include IP addresses.</li>
+        <li>Exactly when deleted stories leave database backups.</li>
+        <li>The purpose of the <code>__dpl</code> hosting cookie.</li>
+        <li>How long Google, YouTube, Unsplash, OpenStreetMap and email providers keep their own data.</li>
+        <li>Final legal and App Store privacy requirements, which still need review. No legal compliance is claimed.</li>
+      </ul>
+    </Section>
+
+    <Section id="age" title="13. Age and safety">
+      <p className="font-medium">{AGE_ELIGIBILITY_NOTICE}</p>
+      <p>{STUDENT_SAFETY_NOTICE}</p>
+      <p>{YOUNGER_STUDENT_NOTICE}</p>
+      <p>MindfulU is intended for high school students and older (ages 13+): in high school, college, university, graduate or trade school, online or homeschooled, or not in school. Users under 13 are not permitted to use MindfulU, including the journal, mood check-ins and peer stories. Some users aged 13–17 are minors. MindfulU does not verify ages: there is no age check or parent/guardian consent process, so this rule depends on users following it. If we learn a peer story came from someone under 13, we will unpublish it and delete it from the active database. Backups and logs may keep copies for a time.</p>
+      <p>The recommender's phrase list is not a crisis assessment and can miss things. No warning does not mean someone is safe. In the US, call or text 988, or text HOME to 741741. If there is immediate danger, call your local emergency number (911 in the US). Elsewhere, contact your local crisis service.</p>
+    </Section>
+
+    <Section id="questions" title="14. Questions and requests">
+      <p>For privacy questions, story concerns or owner account deletion, email <Mail to={PRIMARY_EMAIL} /> or <Mail to={SECOND_EMAIL} />. Do not email urgent crisis information. Account deletion for owners is handled by request, not automatically.</p>
+    </Section>
   </div>
 </PageLayout>;
 export default Privacy;
