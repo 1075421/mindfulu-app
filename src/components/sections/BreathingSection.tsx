@@ -79,8 +79,12 @@ export const BreathingSection = () => {
             Box Breathing Exercise
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            A simple technique used by Navy SEALs and therapists to calm anxiety and improve focus. 
+            A simple breathing pattern many people use to feel calmer and refocus. 
             Follow the circle — 4 seconds each: inhale, hold, exhale, hold.
+          </p>
+          <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+            Box breathing is a widely used relaxation technique, described here in our own words. For more general self-care ideas, see{" "}
+            <a href="https://www.nhs.uk/every-mind-matters/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">NHS Every Mind Matters</a>.
           </p>
         </motion.div>
 

@@ -160,6 +160,13 @@ export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
           ))}
         </div>
 
+        <p className="mt-10 text-center text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+          General tips written by the MindfulU student team, drawing on information from{" "}
+          <a href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">NIMH</a>{" "}
+          and the{" "}
+          <a href="https://www.apa.org/topics/stress" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">American Psychological Association</a>. Not reviewed by a clinician and not medical advice.
+        </p>
+
         {filteredCategories.length === 0 && filteredQuickWins.length === 0 && (
           <p className="text-center text-muted-foreground mt-12">
             No tips match your search.

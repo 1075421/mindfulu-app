@@ -71,6 +71,10 @@ export const GroundingSection = () => {
             A one-minute sensory exercise to bring you back to the present moment.
             Focus on each sense, one step at a time.
           </p>
+          <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+            5-4-3-2-1 grounding is a widely used relaxation technique, described here in our own words. For more general self-care ideas, see{" "}
+            <a href="https://www.nhs.uk/every-mind-matters/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">NHS Every Mind Matters</a>.
+          </p>
         </motion.div>
 
         <motion.div

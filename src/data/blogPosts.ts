@@ -7,11 +7,14 @@ export type BlogPost = {
   tags: string[];
   /** Paragraphs and headings. Strings starting with "## " render as subheadings. */
   body: string[];
+  /** General background reading from established organizations. */
+  sources?: { label: string; url: string }[];
 };
 
 export const blogPosts: BlogPost[] = [
   {
     slug: "five-minute-reset-between-classes",
+    sources: [{ label: "American Psychological Association: Stress", url: "https://www.apa.org/topics/stress" }, { label: "NIMH: Caring for Your Mental Health", url: "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" }],
     title: "The 5-Minute Reset You Can Do Between Classes",
     excerpt:
       "You don't need an hour and a yoga mat. Here's a short reset that fits in the walk from one building to the next.",
@@ -35,6 +38,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-ask-for-help-on-campus",
+    sources: [{ label: "NIMH: Caring for Your Mental Health", url: "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" }],
     title: "How to Actually Ask for Help on Campus",
     excerpt:
       "Counseling centers, deans, professors, friends — who to ask for what, and the exact words to use when you freeze.",
@@ -61,6 +65,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "sleep-is-a-study-strategy",
+    sources: [{ label: "CDC: About Sleep", url: "https://www.cdc.gov/sleep/about/index.html" }, { label: "Sleep Foundation: Sleep Hygiene", url: "https://www.sleepfoundation.org/sleep-hygiene" }],
     title: "Sleep Is a Study Strategy, Not a Reward",
     excerpt:
       "Why the all-nighter costs more than it buys, and a realistic sleep plan for people with 9 a.m. classes and 1 a.m. brains.",
@@ -79,11 +84,12 @@ export const blogPosts: BlogPost[] = [
       "If you can't sleep after about twenty minutes, get up and do something dull in low light, then return. Lying awake trains your brain to associate bed with frustration.",
       "## About all-nighters",
       "If you must, protect the morning after: no big decisions, plan a real nap after the exam, and don't stack a second one. Two nights in a row is where mood and judgment fall off a cliff.",
-      "If you're sleeping poorly for weeks despite doing all of this, it's worth talking to a doctor or your counseling center — persistent insomnia is treatable, and CBT-I works better than most people expect.",
+      "If you're sleeping poorly for weeks despite doing all of this, it's worth talking to a doctor or your counseling center — persistent sleep problems are worth getting checked, and a doctor can explain options such as CBT-I (cognitive behavioral therapy for insomnia).",
     ],
   },
   {
     slug: "test-anxiety-before-the-exam",
+    sources: [{ label: "Anxiety & Depression Association of America", url: "https://adaa.org/" }, { label: "American Psychological Association: Stress", url: "https://www.apa.org/topics/stress" }],
     title: "What to Do About Test Anxiety Before the Exam",
     excerpt:
       "Blanking on material you know is a body response, not a knowledge problem. Here's how to work with it in the week before and the hour before.",
@@ -108,6 +114,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "feeling-lonely-in-a-crowded-dorm",
+    sources: [{ label: "NIMH: Caring for Your Mental Health", url: "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" }],
     title: "Feeling Lonely in a Crowded Dorm",
     excerpt:
       "Being surrounded by people and still feeling alone is one of the most common — and least talked about — parts of college. It's also fixable.",
@@ -125,11 +132,12 @@ export const blogPosts: BlogPost[] = [
       "## Use the phone differently",
       "Scrolling other people's social lives when you're lonely reliably makes it worse. Use the same device to message one actual person — an old friend, a cousin, someone from home — with something specific: \"thinking of you, how's your week?\" Reaching out first feels risky; almost everyone is glad to receive it.",
       "## When loneliness won't lift",
-      "If it's been weeks, you're withdrawing from things you used to enjoy, or the loneliness comes with heavy hopelessness, that's worth more than tips — your counseling center sees this every single day, and it's one of the most treatable problems they handle.",
+      "If it's been weeks, you're withdrawing from things you used to enjoy, or the loneliness comes with heavy hopelessness, that's worth more than tips — your counseling center sees this every single day, and it's something counseling centers often help with.",
     ],
   },
   {
     slug: "focus-when-your-brain-wont-cooperate",
+    sources: [{ label: "NIMH: ADHD", url: "https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd" }, { label: "CDC: About Sleep", url: "https://www.cdc.gov/sleep/about/index.html" }],
     title: "How to Focus When Your Brain Won't Cooperate",
     excerpt:
       "You sit down to study and twenty minutes vanish. Focus is a setup problem more than a willpower problem — here's how to set it up.",
@@ -141,7 +149,7 @@ export const blogPosts: BlogPost[] = [
       "## Fix the inputs before blaming yourself",
       "Sleep, food, and movement set the ceiling on attention. A brain on five hours of sleep cannot be disciplined into focus. If you're consistently foggy, the highest-leverage fix is boring: a regular wake time and a real breakfast.",
       "## Design out the distraction",
-      "Willpower loses to a visible phone every time — studies show even a face-down, silent phone on the desk measurably drains attention. Put it in another room or a bag. Not silenced: gone. If you need it for two-factor logins, log in first, then exile it.",
+      "Willpower loses to a visible phone every time — some research suggests even a face-down, silent phone on the desk can pull at your attention. Put it in another room or a bag. Not silenced: gone. If you need it for two-factor logins, log in first, then exile it.",
       "## Work in sprints with a real finish line",
       "Pick one specific task — \"outline the introduction,\" not \"work on the paper\" — and set a timer for 25 minutes. When it rings, stop and take five minutes away from the screen. The timer works because starting is the hard part, and starting is easier when there's a guaranteed end.",
       "## Capture, don't chase",
@@ -149,11 +157,12 @@ export const blogPosts: BlogPost[] = [
       "## Match the task to the hour",
       "Most people have one or two genuinely sharp windows a day — find yours and defend it for hard thinking. Save email, laundry and easy reading for the slump hours. Rearranging when you work often beats trying to change how you work.",
       "## When it's more than distraction",
-      "If focus has always been a struggle everywhere — not just studying — and comes with losing things, restlessness or unfinished everything, it's worth asking your campus health or counseling service about an ADHD evaluation. And if the fog arrived alongside low mood or anxiety, treating that often restores concentration on its own.",
+      "If focus has always been a struggle everywhere — not just studying — and comes with losing things, restlessness or unfinished everything, it's worth asking your campus health or counseling service about an ADHD evaluation. And if the fog arrived alongside low mood or anxiety, getting support for that may also help concentration.",
     ],
   },
   {
     slug: "managing-homesickness-first-semester",
+    sources: [{ label: "NIMH: Caring for Your Mental Health", url: "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" }, { label: "American Psychological Association: Stress", url: "https://www.apa.org/topics/stress" }],
     title: "Managing Homesickness in Your First Semester",
     excerpt:
       "Missing home doesn't mean college was the wrong choice. It means you're attached to people and places — and that's something you can work with.",

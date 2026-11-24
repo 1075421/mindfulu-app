@@ -22,7 +22,7 @@ const videos = [
   },
   {
     id: "inpok4MKVLM",
-    title: "How to Practice Mindfulness",
+    title: "5-Minute Meditation You Can Do Anywhere",
     description: "A five-minute guided meditation that can help reduce stress, improve focus, and support well-being.",
     category: "Mindfulness",
     duration: "5:16",
@@ -38,7 +38,7 @@ const videos = [
   },
   {
     id: "F2hc2FLOdhI",
-    title: "Why We All Need to Practice Emotional First Aid",
+    title: "How to Practice Emotional First Aid",
     description: "Psychologist Guy Winch makes the case for practicing emotional hygiene and taking care of our minds.",
     category: "Mental Health",
     duration: "17:26",

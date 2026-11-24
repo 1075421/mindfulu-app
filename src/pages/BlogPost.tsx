@@ -76,6 +76,26 @@ const BlogPost = () => {
           )}
         </div>
 
+        {post.sources && post.sources.length > 0 && (
+          <section aria-labelledby="sources-heading" className="mt-10 border-t border-border pt-6">
+            <h2 id="sources-heading" className="text-base font-serif font-semibold">
+              Sources and further reading
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Written by the MindfulU student team for general education, drawing on information from these organizations. Not reviewed by a clinician and not medical advice.
+            </p>
+            <ul className="mt-3 space-y-1.5 text-sm">
+              {post.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <div className="mt-12 p-6 rounded-xl bg-sage/10 border border-sage/20 text-center">
           <p className="text-foreground">
             Need something more than a read? Visit{" "}

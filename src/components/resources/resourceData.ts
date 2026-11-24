@@ -37,7 +37,7 @@ export const resourceCategories: ResourceCategory[] = [
     resources: [
       {
         name: "National Institute of Mental Health",
-        description: "Science-backed information on mental disorders, research, and treatment options.",
+        description: "Information from the U.S. National Institute of Mental Health on mental health conditions, research and treatment options.",
         url: "https://www.nimh.nih.gov/",
         tags: ["Anxiety", "Depression", "Stress"],
       },
@@ -76,6 +76,7 @@ export const resourceCategories: ResourceCategory[] = [
         description: "Articles on social skills, therapy resources, and finding mental health professionals.",
         url: "https://www.psychologytoday.com/",
         tags: ["Relationships", "Anxiety", "Depression"],
+        eligibilityNote: "Intended for older teens and adults. Its therapist directory is a listing service; MindfulU does not review or recommend individual providers.",
       },
     ],
   },
@@ -88,6 +89,7 @@ export const resourceCategories: ResourceCategory[] = [
         description: "Guided meditation and mindfulness exercises for focus and motivation.",
         url: "https://www.headspace.com/",
         tags: ["Meditation", "Focus", "Sleep", "Stress"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
       {
         name: "TED Talks - Motivation",
@@ -124,7 +126,7 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "The Anxiety and Phobia Workbook — Edmund Bourne",
         description: "A practical, exercise-based workbook widely used for panic, worry and phobias.",
-        url: "https://www.newharbinger.com/9781684034833/the-anxiety-and-phobia-workbook/",
+        url: "https://www.newharbinger.com/9781648485572/the-anxiety-and-phobia-workbook/",
         tags: ["Books", "Anxiety", "Stress"],
       },
       {
@@ -162,10 +164,11 @@ export const resourceCategories: ResourceCategory[] = [
         description: "The landmark book on how stress and trauma live in the body, and how people heal.",
         url: "https://www.penguinrandomhouse.com/books/313183/the-body-keeps-the-score-by-bessel-van-der-kolk-md/",
         tags: ["Books", "Stress", "Anxiety"],
+        eligibilityNote: "Content note: discusses trauma and abuse in detail. Written for adult readers.",
       },
       {
         name: "Lost Connections — Johann Hari",
-        description: "A journalist's investigation into the real causes of depression — and reconnection as treatment.",
+        description: "A journalist's investigation into the real causes of depression — and the author's argument for reconnection as part of recovery.",
         url: "https://thelostconnections.com/",
         tags: ["Books", "Depression", "Relationships"],
       },
@@ -202,7 +205,7 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "Active Minds — Student Mental Health Resources",
         description: "Peer-led guidance for talking about mental health on campus.",
-        url: "https://www.activeminds.org/about-mental-health/",
+        url: "https://activeminds.org/resources/yvyp/mental-health/",
         tags: ["Articles", "Relationships"],
       },
       {
@@ -226,7 +229,7 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "Anxiety Canada — Anxiety 101",
         description: "Clear explanations of how anxiety works, plus step-by-step CBT tools you can try yourself.",
-        url: "https://www.anxietycanada.com/learn-about-anxiety/anxiety-101/",
+        url: "https://www.anxietycanada.com/",
         tags: ["Articles", "Anxiety", "Stress"],
       },
       {
@@ -261,8 +264,8 @@ export const resourceCategories: ResourceCategory[] = [
       },
       {
         name: "Ten Percent Happier",
-        description: "Interviews and practical meditation advice for skeptics and beginners.",
-        url: "https://www.tenpercent.com/podcast",
+        description: "Interviews and practical meditation advice for skeptics and beginners, now from the Meditate Happier team.",
+        url: "https://www.meditatehappier.com/",
         tags: ["Podcasts", "Meditation", "Anxiety"],
       },
       {
@@ -279,9 +282,10 @@ export const resourceCategories: ResourceCategory[] = [
       },
       {
         name: "Huberman Lab — Mental Health Episodes",
-        description: "Stanford neuroscience on sleep, focus, stress and mood regulation.",
+        description: "A Stanford neuroscientist's podcast on sleep, focus, stress and mood.",
         url: "https://www.hubermanlab.com/",
         tags: ["Podcasts", "Sleep", "Focus"],
+        eligibilityNote: "Intended for older teens and adults. Episodes are general information, not personal medical advice.",
       },
       {
         name: "Sleepy — Bedtime Stories",
@@ -292,7 +296,8 @@ export const resourceCategories: ResourceCategory[] = [
       {
         name: "The Hilarious World of Depression",
         description: "Comedians talk honestly about living with depression — proof you're not the only one.",
-        url: "https://www.apmpodcasts.org/thwod/",
+        url: "https://www.johnmoe.website/the-hilarious-world-of-depression",
+        eligibilityNote: "Archived series: past episodes remain available but new episodes may no longer be released.",
         tags: ["Podcasts", "Depression"],
       },
       {
@@ -324,36 +329,42 @@ export const resourceCategories: ResourceCategory[] = [
         description: "Huge free library of guided meditations, sleep tracks and breathing sessions.",
         url: "https://insighttimer.com/",
         tags: ["Apps", "Meditation", "Sleep"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
       {
         name: "Calm",
         description: "Sleep stories, breathing programs and daily meditations; many campuses offer free access.",
         url: "https://www.calm.com/",
         tags: ["Apps", "Sleep", "Meditation"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
       {
         name: "Finch — Self Care Pet",
         description: "Gentle daily self-care goals wrapped in a game — good if habit apps feel like a chore.",
         url: "https://finchcare.com/",
         tags: ["Apps", "Focus", "Depression"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
       {
         name: "Daylio",
         description: "Fast, private mood and habit journal — tap to log, see patterns over time.",
         url: "https://daylio.net/",
         tags: ["Apps", "Depression", "Focus"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
       {
         name: "MindShift CBT",
         description: "Free CBT-based app from Anxiety Canada for worry, panic and avoidance.",
-        url: "https://www.anxietycanada.com/resources/mindshift-cbt/",
+        url: "https://www.anxietycanada.com/",
         tags: ["Apps", "Anxiety", "Stress"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
       {
         name: "Forest",
         description: "Grow a virtual tree while you study — a simple way to stay off your phone.",
         url: "https://www.forestapp.cc/",
         tags: ["Apps", "Focus"],
+        eligibilityNote: "Check the app's own age requirements, costs and privacy policy before signing up; some need a parent or guardian's permission for users under 18.",
       },
     ],
   },
