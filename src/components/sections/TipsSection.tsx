@@ -160,7 +160,7 @@ export const TipsSection = ({ searchQuery = "" }: TipsSectionProps) => {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-10 text-center text-sm text-muted-foreground max-w-2xl mx-auto">
           General tips written by the MindfulU student team, drawing on information from{" "}
           <a href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">NIMH</a>{" "}
           and the{" "}
