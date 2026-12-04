@@ -1,6 +1,7 @@
 import { Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Logo } from "@/components/brand/Logo";
+import { BrowserOpeningCounter } from "./BrowserOpeningCounter";
 
 function GmailIcon({ className }: { className?: string }) {
   return (
@@ -94,6 +95,8 @@ export const Footer = () => {
             </a>
           </div>
         </div>
+
+        <BrowserOpeningCounter />
 
         {/* Crisis reminder */}
         <div className="mt-6 sm:mt-8 pt-6 border-t border-border text-center">

@@ -13,3 +13,4 @@
 - Keep a document-wide no-referrer policy and platform-recognized capture/masking guards on the app root; do not represent these as disabling hosting analytics, server logs, or all future recording.
 - Share wellness storage warnings and clearing scope through one copy module; clearing attempts and verifies only the four wellness keys and reports partial failure rather than success.
 - Keep shared student-safety resources independent of keyword results; phrase matching never gates access to crisis links or authorizes peer publication.
+- Count browser openings once per document using a validated, read-back-verified localStorage number shared across footer remounts; this prevents route changes from inflating the count and never implies unique people or site-wide totals.
