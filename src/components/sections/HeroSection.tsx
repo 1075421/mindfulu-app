@@ -54,7 +54,10 @@ export const HeroSection = () => {
             className="mt-7 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
           >
             <Button variant="hero" asChild className="w-full sm:w-auto">
-              <a href="#tools">Get Started</a>
+              <Link to="/wellness#breathing">Start here: Breathing exercise</Link>
+            </Button>
+            <Button variant="heroOutline" asChild className="w-full sm:w-auto">
+              <Link to="/learn">Learn the basics</Link>
             </Button>
             <Button variant="heroOutline" asChild className="w-full sm:w-auto">
               <Link to="/resources">Explore Resources</Link>

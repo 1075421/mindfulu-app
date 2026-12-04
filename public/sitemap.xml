@@ -1,89 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mindfulu-app.lovable.app/</loc>
+    <loc>https://mindfuljourneys.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/dashboard</loc>
+    <loc>https://mindfuljourneys.app/dashboard</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/saved</loc>
+    <loc>https://mindfuljourneys.app/saved</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/community</loc>
+    <loc>https://mindfuljourneys.app/community</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/learn</loc>
+    <loc>https://mindfuljourneys.app/learn</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/explore</loc>
+    <loc>https://mindfuljourneys.app/explore</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/wellness</loc>
+    <loc>https://mindfuljourneys.app/wellness</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/resources</loc>
+    <loc>https://mindfuljourneys.app/resources</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/support</loc>
+    <loc>https://mindfuljourneys.app/support</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/faq</loc>
+    <loc>https://mindfuljourneys.app/faq</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog</loc>
+    <loc>https://mindfuljourneys.app/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog/five-minute-reset-between-classes</loc>
+    <loc>https://mindfuljourneys.app/blog/five-minute-reset-between-classes</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog/how-to-ask-for-help-on-campus</loc>
+    <loc>https://mindfuljourneys.app/blog/how-to-ask-for-help-on-campus</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog/sleep-is-a-study-strategy</loc>
+    <loc>https://mindfuljourneys.app/blog/sleep-is-a-study-strategy</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog/test-anxiety-before-the-exam</loc>
+    <loc>https://mindfuljourneys.app/blog/test-anxiety-before-the-exam</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog/feeling-lonely-in-a-crowded-dorm</loc>
+    <loc>https://mindfuljourneys.app/blog/feeling-lonely-in-a-crowded-dorm</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mindfulu-app.lovable.app/blog/focus-when-your-brain-wont-cooperate</loc>
+    <loc>https://mindfuljourneys.app/blog/focus-when-your-brain-wont-cooperate</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://mindfulu-app.lovable.app/peer-support</loc></url>
+  <url><loc>https://mindfuljourneys.app/peer-support</loc></url>
+  <url>
+    <loc>https://mindfuljourneys.app/share</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>

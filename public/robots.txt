@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mindfulu-app.lovable.app/sitemap.xml
+Sitemap: https://mindfuljourneys.app/sitemap.xml
